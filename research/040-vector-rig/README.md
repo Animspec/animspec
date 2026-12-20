@@ -34,11 +34,46 @@ What it does, all as a closed form of time and the signal (any frame renders alo
 Compared with the puppet mesh on the same character and motion (left in the GIF): no smear under the raised arm,
 true overlap, a face that blinks and talks, crisp at any size.
 
+## Any character from a rig file (the requirement: a model can draw whatever it wants)
+
+![Two different characters from rig files, same engine and motion](rigs.gif)
+
+The first experiment hard-coded its character. `rig.mjs` is a second, generic engine (`ext:rigspike/character`)
+that draws any character described as data in `rigs/<name>.json`, and supplies the motion every rig shares:
+
+- **Parts** are SVG path strings drawn in the character's rest pose, each naming the bone it hangs from, a draw
+  order (`z`), a colour name and an outline width.
+- **Bones** are pivot points with a parent; a bone can take a named control from the spec (`armR`, `foreR`,
+  `handR`, `armL`, `foreL`, `handL`, `head`, `lean`, `legR`, `legL`), a rest angle, sway (degrees and phase) or the
+  breathing stretch.
+- **Swap slots**: parts tagged `slot: "eyes"` (`open`/`closed`) blink every 3.7 s; `slot: "mouth"` (`0`, `1`, `2`)
+  follow the signal level.
+- **Groups**: parts sharing a `group` are drawn outlines first, fills second, so joints merge.
+- **Colours** map a name to a creative colour and a palette role, so every rig passes the palette check.
+- **Validation**: at most 32 bones and 600 parts, path data at most 6,000 characters; a bone with an unknown
+  parent, a part on an unknown bone or a path that does not parse is skipped, never fatal. Nothing in a rig runs.
+
+Two original characters, written as rig files with no change to the engine:
+
+| Rig | What it is | Parts | Measured |
+|---|---|---|---|
+| `clover` | a plump ginger-and-cream rabbit: one floppy ear, freckles, teal scarf, mitten paws, tail | 44 | 66 ops, 1.8 ms (verifier default layer) |
+| `tinker` | a teal robot: screen face with glowing eyes and LED mouth, antenna, claw hands | 35 | about 60 ops |
+
+Both play `clover.json` / `tinker.json`, which differ only in the `rig` name: the same controls wave, tilt and
+breathe both bodies. The floppy ear is a bone with a rest angle; the antenna, tail and scarf end are bones with
+sway.
+
+Where it strains, for the spec to settle: a body unlike a standing biped (four legs, wings, a tail that matters)
+needs controls the shared set does not have; slots are fixed to eyes and mouth; colours are flat (no gradients).
+
 ## What a spec for 040 still has to decide
 
-- **How a rig is described.** This experiment hard-codes its shapes in code. A real rig needs a description of
-  parts, the bone each hangs from, draw order and swap slots (mouths, eyes), which is the rig-file idea (#253),
-  and a way to keep it within the spec rules (numbers, enums, short strings).
+- **The rig format.** `rig.mjs` shows one that works (rest-pose SVG parts, pivot bones, named controls, slots,
+  groups, colour roles). A spec has to fix it, version it, and decide how a spec refers to a rig: probably as a
+  declared asset with a sha256, like images (the rig-file idea, #253), since spec strings are short. This spike
+  reads rigs from a folder next to the engine, which is not how a real host would supply them.
+- **The shared controls.** Enough for a standing biped; other bodies need more.
 - **Where it lives.** New `rig` values in core (item 040, an enum change: a maintainer decision) or a plugin.
 - **Roles.** Which palette roles a filled rig uses (item 040 mentions fg, fg2 and bg fallbacks).
 
