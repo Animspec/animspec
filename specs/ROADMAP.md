@@ -4,7 +4,7 @@ Which feature specs the project needs, in what order, and what each one waits on
 intent lives in the "AnimSpec Core — PRD"; this file only maps it onto specs. Update it when a
 spec is written, shipped, or re-ordered.
 
-Last updated: 2026-12-07 (v1.0 redefined; spec 034 released in 1.0.0)
+Last updated: 2026-12-20 (spec status moved to `.specify/memory/roadmap.md`)
 
 ## Milestones and their gates
 
@@ -23,44 +23,11 @@ when it passes the new-primitive rule and the gates; the count follows from that
 
 ## Specs
 
-| # | Spec | Milestone | Status | Write it when |
-| --- | --- | --- | --- | --- |
-| 001 | [Complete the primitive vetting gates](001-primitive-vetting-gates/spec.md) | M0 | Shipped 2026-10-01 and merged to `main`; first published in 0.1.2. All four gates enforced (29 of 29 primitives then, 38 of 38 as of 0.4.0); 0.4.0 added the whole-composition budget gate | Done |
-| 002 | [Reference frames match on every machine](002-cross-machine-frames/spec.md) | Before M1 | Shipped: merged to `main` 2026-10-09 (PR #1) and first published in 0.1.2. Three shipped fonts, a reference set per processor type, the cross-type tolerance check and a one-command refresh | Done |
-| 003 | [Vocabulary version and tiers](003-vocab-version-tiers/spec.md) (PRD F7) | Before M1 | Shipped 2026-10-09: every spec records a vocabulary version; primitives carry a tier (core, extended, contrib, legacy); replaced primitives keep rendering identically; tiers and the version are checked by the registry gate | Done |
-| 004 | [Publishable npm package](004-publishable-npm-package/spec.md) (PRD F6) | M1 | Shipped 2026-10-09: the library builds to an installable package named `animspec` that reproduces the golden hashes; release and dependency-update machinery in place; the public launch is deferred to 005 | Done |
-| 005 | [Go-public readiness](005-go-public-readiness/spec.md) | M1 | Shipped 2026-10-09 in 0.1.2: contribution rules and CLA gate, security policy and code of conduct, automatic CI and secret scan, and the gallery. The legal review is recorded and the repository is public | Done |
-| 006 | [Community pages site](006-community-pages/spec.md) | M1 | Shipped 2026-10-09: a VitePress site on GitHub Pages with the promise, an animated gallery of every primitive, the contribution path and the rendered docs, deployed by a paths-filtered workflow; the constitution baseline amended to 2.4.0 | Written on request, right after 005 put the gallery and the contribution path in place |
-| 007 | [Copilot primitive agent](007-copilot-primitive-agent/spec.md) | M2 | Implemented 2026-10-10 and shipped with 0.2.0: the agent PR guard, `AGENTS.md`, the `primitive-proposal` skill and the setup workflow. The trial (T017 to T021, issues #15 to #19) has not been run yet | Written on request, to let vocabulary grow from proposals (including the ones AnimSpec Live will raise) |
-| 008 | [SignalFrame track format](008-signalframe-format/spec.md) | M1 | Shipped 2026-10-17: a documented, versioned on-disk format for a whole `SignalFrame` sequence plus a byte-level codec (`encodeSignalTrack` / `decodeSignalTrack`) and a round-trip gate; a prerequisite for the command-line renderer | Written on request, ahead of the command-line renderer so the same file feeds the library, the CLI and Motion Studio |
-| 009 | [Caption params](009-caption-params/spec.md) | M1 | Shipped 2026-10-17: four optional params on `caption` (`case`, `box`, `position`, `maxLines`) with defaults that keep today's frames byte-for-byte, plus the `palette.bg`/`palette.fg` fix; a vocabulary change | Written on request, for burned-in sentence-case captions on long-form episodes |
-| 010 | [Command-line renderer](010-command-line-renderer/spec.md) (PRD F5) | M1 or later | Shipped in 0.2.0 (2026-10-18), from branch `feature/010-command-line-renderer`: `animspec render` renders any half-open frame range of a spec + `.asft` track to raw RGBA on stdout or a PNG folder, with JSON reports and stable exit codes; a boundary move (image-frame writing joins the scope), baseline amended to 2.11.0 | Decided by the maintainer via issue #30, with Motion Studio as the named consumer |
-| 011 | [SignalFrame per-frame reader](011-signalframe-reader/spec.md) | M1 | Shipped in 0.2.0 (2026-10-18), from branch `feature/011-signalframe-reader`: `readSignalTrackHeader` / `readSignalFrame` / `indexSignalTrackSidecar` over any byte view, the committed `golden/signalframe/sample.asft` conformance fixture pinned by SHA-256, and the sidecar unknown-field rule stated plainly; a boundary change, baseline amended to 2.10.0 | Written on request (issue #54), for Motion Studio's parallel chunk workers and its Rust writer |
-| 012 | [type-reveal primitive](012-type-reveal/spec.md) | M2 | Shipped in 0.2.0 (2026-10-18): the `type-reveal` primitive (sequential word/line text reveal with an accent emphasis span) — a primitive taken through spec kit by maintainer decision to settle its text-source and emphasis decisions (issue #23) | Written on request, ahead of the data-viz/text categories |
-| 013 | [Per-layer signal bindings](013-signal-bindings/spec.md) | M1 or later | Shipped in 0.3.0 (2026-10-18), from branch `feature/013-signal-bindings`: the optional per-layer `bind` map drives any numeric param from a SignalFrame feature (`amplitude`/`energy`/`band:<n>`/`osc`) — a contract change, baseline amended to 2.12.0 | Written on request (issue #71), for lip-sync, beat-sync and idle motion |
-| 014 | [Camera moves and layer parallax](014-camera/spec.md) | M1 or later | Shipped in 0.3.0 (2026-10-18), from branch `feature/014-camera`: a spec-level `camera` (pan/zoom/push/parallax) with per-layer `depth` as a closed-form transform — a contract change, baseline amended to 2.13.0 | Written on request (issue #73), for Ken Burns pan/zoom and multi-plane parallax |
-| 015 | [SignalFrame viseme and beat](015-signalframe-viseme-beat/spec.md) | M1 or later | Shipped in 0.3.0 (2026-10-18), from branch `feature/015-signalframe-viseme-beat`: optional `viseme`/`beat` fields on `SignalFrame`, an optional ASFT extras chunk, and the two join the binding sources — a contract change, baseline amended to 2.14.0 | Written on request (issue #72), for real lip-sync and beat-sync |
-| 016 | [Camera shake and wider camera range](016-camera-shake-range/spec.md) (#87, the camera-range part of #111); amends 014 | 0.5.0 | Shipped in 0.5.0 | Now |
-| 017 | [Transparent background](017-transparent-background/spec.md) (#100) | 0.5.0 | Shipped in 0.5.0 | Now |
-| 018 | [Designed grid patterns](018-designed-grid-patterns/spec.md) (#96, #101) | 0.6.0 | Shipped in 0.6.0 | Now |
-| 019 | [Second tone](019-second-tone/spec.md) (#97): pattern letter `b` on grid and checker draws the `fg2` role (mid grey in monochrome); reuses 020's roles contract, no amendment | 0.7.0 | Shipped in 0.7.0 | Now |
-| 020 | [Sprite palette roles](020-sprite-palette-roles/spec.md) (#103): Principle III amended to palette roles, a spec-level `roles` map, sprite format v2 and the `hero` character; constitution 4.0.0 | 0.7.0 | Shipped in 0.7.0 | Now |
-| 021 | [VGA dither scenes](021-vga-dither/spec.md) (#107, native path): `dither` primitive, `caption.margin`, `pixelAspect`; post-process effects stay out (#90) | 0.7.0 | Shipped in 0.7.0 | Now |
-| 022 | [Image assets](022-image-assets/spec.md) (#108, #109; #113 duplicate): `image` primitive, declared digest-pinned `assets`, CLI asset loading and `--creative`; constitution 5.0.0 | 0.8.0 | Shipped in 0.8.0 | Now |
-| 023 | [Sprite sheets](023-sprite-sheets/spec.md) (#110): `sheetCols`, `sheetRows`, `frames`, `fps`, `frameStart` on `image` | 0.8.0 | Shipped in 0.8.0 | Now |
-| 024 | [Plugin slot](024-plugin-slot/spec.md) (#92): `registerPlugin`, `plugins` and `ext:` layers, `animspec/verify` and `verify-plugin`; contract reviewed by Motion Studio (PR #148); constitution 6.0.0 | 0.8.0 | Shipped in 0.8.0 | Now |
-| 025 | [Clip sequences](025-clip-sequences/spec.md) (#91): `sequence` of clips with cut, wipe, iris and fade transitions; constitution 6.1.0 | 0.8.0 | Shipped in 0.8.0 | Now |
-| 026 | [Pixel mode and two-tone bars/rings](026-pixel-mode/spec.md) (#111, #158, #159): spec-level `pixelMode` (whole-pixel, palette-exact `bars`, `hbars`, `rings`, `emitter`, `particles`, `image`; rounded camera offsets) and `tone2` on `bars` and `rings`; constitution 6.2.0 | 0.9.0 | Shipped in 0.9.0 | Now |
-| 027 | [Arcade HUD](027-arcade-hud/spec.md) (#105, #106): `versus-bars` and `hud-score`, data-bound from frame `coords` and `labels`; CPS II and tate style profiles and showcase loops | 0.9.0 | Shipped in 0.9.0 | Now |
-| 028 | [Palette profiles](028-palette-profiles/spec.md) (#102, #104): spec-level `profile` (`gameboy-dmg`, `genesis`), profile-aware fixed greys, `dither` `matrix: "2"`, `tetris` in pixel mode; Game Boy and Genesis render profiles and showcase loops; constitution 6.3.0 | 0.10.0 | Shipped in 0.10.0 | Now |
-| 029 | [Fighter, poses and variants](029-fighter-poses/spec.md): the `fighter` character, `sprite` `pose` (punch, hit, ko) and `variant` (player-two palette swap); `cps2-versus` restaged and an `arcade-attract` loop | 0.10.0 | Shipped in 0.10.0 | Now |
-| 030 | [Stickman, the default avatar](030-stickman-avatar/spec.md): a core `stickman` primitive with 15 actions, targets, speech, coords-driven moves, single-layer crowds and six styles; in the data-viz, minimal and arcade kits; presenter, fight and dance showcase loops | 0.11.0 | Shipped in 0.11.0 | Now |
-| 031 | [Stickman spin, bow and off-frame position](031-stickman-spin-bow/spec.md) (#179, #182): `bow` and `spin` actions; `x` from -0.5 to 1.5 for walk-ins; extends 030 | 0.12.0 | Shipped in 0.12.0 | Now |
-| 032 | [Place anything](032-place-anything/spec.md) (#205, #204, #197, #172, #195, #198): placed and sized `grid`s with `gap` and a 15-colour palette; x/y on the centred primitives and `led`; `rings` radius and period; `emitter` colour and point | 0.13.0 | Shipped in 0.13.0 | Now |
-| 033 | [Print-art styles](033-print-art/spec.md) (#143): the `pop` palette profile, `halftone` (Ben-Day, tone, offset, manga screentone) and `burst` (static, level or beat, with a rate-limited inversion); constitution 6.4.0 | 0.18.0 | Released in 0.18.0 | Now |
-| — | Primitive batches, one spec per category (numbered when written) | M2 | Started: 7 primitives through accepted proposals in 0.14.0 (#209, #210, #135, #136, #137, #138, #142); `bullet-list` in 0.15.0 (#216); `code-block` and `pie` in 0.16.0 (#218, #219); layout and fit params in 0.17.0 (#222, #202, #173) | Once outside contributions can start |
-| 034 | [Pose export](034-pose-export/spec.md): the `stickman` primitive's pose helpers (`STICK_ACTIONS`, `STICK_TARGET_ACTIONS`, `STICK_CYCLES`, `stickPose`, `stickBones`) on the public surface; no frame changes; constitution 6.5.0 | 1.0.0 (M3) | Released in 1.0.0 | Now |
-| later | Kit re-tuning and spec format freeze review | M4 | Not started | After the 50-primitive LLM evaluation |
+Status for every spec now lives in [`.specify/memory/roadmap.md`](../.specify/memory/roadmap.md), in the format
+`spec status` reads (one `### NNN — Title [status: …]` item per spec, with its spec folder, the issues it addresses
+and the release that shipped it). This file keeps the milestones, the v1.0 definition, the notes on each spec, the
+planned clusters and the history. The unnumbered rows that used to sit here are items 035 (primitive batches),
+036 (legacy-tier drill, #94) and 037 (kit re-tuning and spec format freeze review).
 
 ### Notes on each
 

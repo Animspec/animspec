@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "extensions": {
+    "spec-status": {
+      "version": "0.6.1",
+      "source": "local",
+      "manifest_hash": "sha256:2ca9c22cb8bfdfe9379f1446565c565dfd749161bf22f30860eabe7f60d78d3d",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.spec-status.review",
+          "speckit.spec-status.explain",
+          "speckit.spec-status.reconcile",
+          "speckit.spec-status.unblock",
+          "speckit.spec-status.verify-readiness",
+          "speckit.spec-status.close-gap",
+          "speckit.spec-status.issues"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-20T16:07:05.706305+00:00"
+    },
+    "roadmap": {
+      "version": "0.1.1",
+      "source": "local",
+      "manifest_hash": "sha256:44f0a2de47237031011dc7ea60b1a4ebf88bb715311327cf1e44539afbac60eb",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.roadmap.write",
+          "speckit.roadmap.brief",
+          "speckit.roadmap.debrief",
+          "speckit.roadmap.sync"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-20T16:09:14.809624+00:00"
+    }
+  }
+}

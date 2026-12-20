@@ -40,6 +40,12 @@ proposal. If a request needs more than one new primitive, a boundary change, or 
 param or enum change on an existing primitive, comment that a maintainer must decide
 and may use speckit, and stop.
 
+## Roadmap
+
+`.specify/memory/roadmap.md` records every spec's status. A maintainer pull request that writes, releases or
+re-orders a spec updates that spec's item in the same pull request and runs `spec status --color=never`. Mark an
+item `verified` only on a maintainer decision. Primitive pull requests do not touch the roadmap.
+
 ## Stop rules
 
 Never weaken, skip or edit a gate, a threshold or a reference to make `npm run verify`
