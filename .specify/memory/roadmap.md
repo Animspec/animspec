@@ -1,3 +1,18 @@
+<!--
+SYNC IMPACT REPORT
+==================
+Version change: 1.2.0 → 1.3.0
+Bump rationale: MINOR — a new planned spec (040).
+
+Changes this revision:
+  - Added spec 040 — Filled, role-coloured vector rigs, status planned, depending on 039, linking Issue #248
+
+Specs affected: 040
+Open questions added/resolved: none
+
+Notes: 1.2.0 added 039 (group layer, Issue #249) and made 037 depend on it. 1.1.1 linked Issue #247 to 035. 1.1.0 added 038 (Puppet plugin, plugin tier). 1.0.0 added this report and the Version footer to the hand-written roadmap from commit 190703e.
+-->
+
 # animspec roadmap
 
 Which feature specs the project has and needs, their status, and the issues they address. Product intent lives in the
@@ -272,7 +287,7 @@ Statuses follow the spec-status vocabulary. `implemented` here means released in
 - Description: A batch spec sets the targets and acceptance bar for one category (data-viz first, then text and numerals); individual primitives go through the vetting pipeline.
 - Outcome: Categories reach their targets through accepted proposals.
 - Scope: One batch spec per category; no spec is written yet.
-- Addresses: [Issue #209](https://github.com/tosin2013/animspec/issues/209), [Issue #210](https://github.com/tosin2013/animspec/issues/210), [Issue #135](https://github.com/tosin2013/animspec/issues/135), [Issue #136](https://github.com/tosin2013/animspec/issues/136), [Issue #137](https://github.com/tosin2013/animspec/issues/137), [Issue #138](https://github.com/tosin2013/animspec/issues/138), [Issue #142](https://github.com/tosin2013/animspec/issues/142), [Issue #216](https://github.com/tosin2013/animspec/issues/216), [Issue #218](https://github.com/tosin2013/animspec/issues/218), [Issue #219](https://github.com/tosin2013/animspec/issues/219), [Issue #222](https://github.com/tosin2013/animspec/issues/222), [Issue #202](https://github.com/tosin2013/animspec/issues/202), [Issue #173](https://github.com/tosin2013/animspec/issues/173)
+- Addresses: [Issue #209](https://github.com/tosin2013/animspec/issues/209), [Issue #210](https://github.com/tosin2013/animspec/issues/210), [Issue #135](https://github.com/tosin2013/animspec/issues/135), [Issue #136](https://github.com/tosin2013/animspec/issues/136), [Issue #137](https://github.com/tosin2013/animspec/issues/137), [Issue #138](https://github.com/tosin2013/animspec/issues/138), [Issue #142](https://github.com/tosin2013/animspec/issues/142), [Issue #216](https://github.com/tosin2013/animspec/issues/216), [Issue #218](https://github.com/tosin2013/animspec/issues/218), [Issue #219](https://github.com/tosin2013/animspec/issues/219), [Issue #222](https://github.com/tosin2013/animspec/issues/222), [Issue #202](https://github.com/tosin2013/animspec/issues/202), [Issue #173](https://github.com/tosin2013/animspec/issues/173), [Issue #247](https://github.com/tosin2013/animspec/issues/247)
 - Notes: The batch spec is not written; primitives were still accepted in 0.14.0 to 0.17.0 (CHANGELOG.md:98, :84, :65, :47). Open proposals #134, #140, #141, #144, #247 are candidates. Number reassigned from "—" in specs/ROADMAP.md; needs maintainer confirmation.
 
 ### 036 — Legacy-tier drill and version pinning [status: planned]
@@ -287,5 +302,35 @@ Statuses follow the spec-status vocabulary. `implemented` here means released in
 - Description: Re-tune the kits and review freezing the spec format.
 - Outcome: A reviewed decision on the spec format freeze (milestone M4).
 - Scope: Kits and the spec format; no new primitives.
+- Depends on: 039
 - Addresses: [Issue #95](https://github.com/tosin2013/animspec/issues/95)
 - Notes: specs/ROADMAP.md: "after the 50-primitive LLM evaluation" (#95). Not started.
+
+### 038 — Puppet plugin (plugin tier) [status: planned]
+- Description: A plugin-tier puppet that bends a declared image asset with bones (`ext:puppet/mesh` through the 024 plugin slot), with parts and draw order, swap slots, a rig file per character, bone attachments and lag chains.
+- Outcome: Painted character art can act through a plugin, and repeat renders are byte-identical.
+- Scope: The plugin and its proposals; documenting that plugins receive image assets through the sixth draw argument.
+- Scope (out): Puppet or image warping in core, per the 2026-12-02 decision; core stays pen trace and vector.
+- Depends on: 024
+- Addresses: [Issue #250](https://github.com/tosin2013/animspec/issues/250), [Issue #251](https://github.com/tosin2013/animspec/issues/251), [Issue #252](https://github.com/tosin2013/animspec/issues/252), [Issue #253](https://github.com/tosin2013/animspec/issues/253), [Issue #254](https://github.com/tosin2013/animspec/issues/254), [Issue #255](https://github.com/tosin2013/animspec/issues/255)
+- Notes: From the 2026-12-14 tests (prototype plugin of about 60 lines). Issue #255 is parked until a test shows frames 100–120 rendered alone match a full render; lag must be a pure function of the pose history. No spec yet.
+
+### 039 — Group layer with a shared transform [status: planned]
+- Description: A spec-level group beside `layers`, `sequence` and `camera`: one layer that holds child layers and applies one transform (x, y, scale, rotate, bindable) to all of them.
+- Outcome: A multi-part character has a parent, so moving it means changing one transform, and two characters fit in one clip.
+- Scope: The group field, how it counts toward the layer cap and the composition gate, and how it works with the camera. Fallback if full groups are too much: a parent id plus a raised layer cap for grouped layers.
+- Addresses: [Issue #249](https://github.com/tosin2013/animspec/issues/249)
+- Notes: Spec-format change; needs speckit. Found while drawing a seven-part character with a prototype `path` plugin (see Issue #247 on 035), which reached the 12-layer cap. Open: does a group count as one layer, and what is its cap on children. No spec yet.
+
+### 040 — Filled, role-coloured vector rigs [status: planned]
+- Description: New `rig` values (for example a person, an animal and a robot) built from filled shapes in palette roles, with a fg/fg2/bg fallback; the existing `host`, `bot` and `cel` rigs stay as they are.
+- Outcome: Character work starts from rigs that read as finished characters, without moving any existing reference frame.
+- Scope: Adding the new rig values with the existing controls (`mouthOpen`, `eyeOpen`, `headAngle`, `pose`, `drive`). Changing the default `rig` value is a later step: a vocabulary version bump with a golden/CHANGES.md row, after the new rigs are rendered from the weaker models used in testing.
+- Scope (out): Changing `host`, `bot` or `cel` in place; pixel `sprite` characters and `stickman` stay as style choices.
+- Depends on: 039
+- Addresses: [Issue #248](https://github.com/tosin2013/animspec/issues/248)
+- Notes: An enum change on an existing primitive, so a maintainer decides (AGENTS.md) and may use speckit. Builds on the `path` primitive (Issue #247 on 035). No spec yet.
+
+---
+
+**Version**: 1.3.0 | **Ratified**: 2026-12-20 | **Last Amended**: 2026-12-20
