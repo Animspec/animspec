@@ -52,7 +52,9 @@ as the built-in rigs). Units are the box's.
 | present | −60 | −20 | 60 | 20 |
 | reach | −120 | 10 | 0 | 0 |
 
-Presets assume arms hanging down at rest; the right arm is on the viewer's left. Values are confirmed against the
+Presets assume arms hanging down at rest; the right arm is on the viewer's left (on the viewer's right with `flip`).
+Angles are in the character's own frame; `flip` mirrors the drawn result, so a mirrored character's positive angle
+turns anticlockwise on screen. Values are confirmed against the
 test rigs during implementation and recorded here.
 
 ## Failure handling

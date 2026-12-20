@@ -12,5 +12,8 @@ Prerequisites: the branch built (`npm run build`), Node 22.
    checks each reported problem.
 5. **Palette** (SC-006): render the rabbit without `--creative`; the palette gate passes.
 6. **Built-ins unchanged** (SC-007): `npm run verify` matches every existing `rig@*` reference hash.
-7. **A model writes one** (SC-008): give a model only `docs/rig-files.md` and `rigFileSchema()`, ask for a third
+7. **Two characters** (SC-009): render `examples/rigs/dialogue.json` (rabbit left, robot right and mirrored, two
+   speaking turns as clips) for 120 frames twice: identical; in frames 0–59 only the rabbit's mouth moves, in
+   60–119 only the robot's; `npm run verify` includes the scene in the whole-composition budget.
+8. **A model writes one** (SC-008): give a model only `docs/rig-files.md` and `rigFileSchema()`, ask for a third
    original character; render it; record the attempt count in the PR.

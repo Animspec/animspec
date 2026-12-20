@@ -10,7 +10,8 @@ The core `rig` primitive gains rig files: a character as data (rest-pose SVG pat
 controls, eye and mouth slots, outline groups, colours with palette roles). A spec declares a rig file as an asset
 of kind `rig` with its sha256; the host supplies it parsed; a layer names it with the new `rigAsset` param. Motion
 (pose presets plus bindable control angles, talking, blinking, sway, breathing) is a closed form of time and the
-signal. `sanitizeRig` validates with caps and never throws. Built-in `host`, `bot`, `cel` are unchanged. Design
+signal. A `flip` param mirrors any rig so two characters can face each other; several characters are several
+layers, taking turns through clips. `sanitizeRig` validates with caps and never throws. Built-in `host`, `bot`, `cel` are unchanged. Design
 decisions: [research.md](research.md); format and failure table: [contracts/rig-file.md](contracts/rig-file.md).
 
 ## Technical Context

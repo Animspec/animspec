@@ -57,5 +57,5 @@ resolved per mode at draw time; problems listed. Memoised by input object identi
 
 ## State per frame (derived, never stored)
 
-Control angles = pose preset + layer param (+ `bind`); head = `headAngle`; sway angle per bone from time; breathe
+Mirroring (`flip`) applies after placement, about `x`. Control angles = pose preset + layer param (+ `bind`); head = `headAngle`; sway angle per bone from time; breathe
 scale; mouth state from mouth value; eye state from blink and `eyeOpen`.

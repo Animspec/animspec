@@ -92,10 +92,21 @@ Decisions for spec 040. Evidence: `research/040-vector-rig/` (2026-12-20), the c
 - **Rationale**: swapping the rig swaps the look; palette mode stays legible (fills `bg`, ink `fg` reads as line
   art, as the research palette render showed).
 
+## R12 — Several characters, facing and turns
+
+- **Decision**: a boolean `flip` param on `rig` (default false) mirrors the whole layer about `x` with one
+  `scale(-1, 1)` before drawing; it applies to built-in rigs too (default off keeps their frames). Several
+  characters are several layers; turns use sequence clips with per-layer `drive`.
+- **Rationale**: facing is the one thing a dialogue cannot do today; mirroring the layer keeps controls in the
+  character's frame, so presets and binds transfer. Clips already give turn-taking without a new signal.
+- **Alternatives**: a `facing` enum per rig (rejected: one boolean says the same); a per-layer speech window
+  (deferred: clips work; revisit if they prove clumsy); cross-layer attachments (out of scope, Issue #254).
+
 ## R11 — Versioning, references, docs
 
 - **Decision**: vocabulary 33 → 34 with a `golden/CHANGES.md` row; new reference cases `rig:file-rabbit@quiet|mid|loud`,
-  `rig:file-robot@quiet|mid|loud`, `rig:file-palette@mid`, supplied through `goldenAssets` like the image cases. The
+  `rig:file-robot@quiet|mid|loud`, `rig:file-palette@mid`, `rig:file-dialogue@mid` (two characters, one
+mirrored), `rig:host-flip@mid` (a mirrored built-in), supplied through `goldenAssets` like the image cases. The
   `host`, `bot`, `cel` hashes must not move. Constitution 6.6.0 → 6.7.0 (MINOR: the Principle III exception, the
   Principle IV rig-asset rule, the renderer's rig files in the baseline). Docs: a `docs/rig-files.md` guide; the
   registry descriptions name `rigAsset`; a `rigFileSchema()` JSON Schema export for model prompts.

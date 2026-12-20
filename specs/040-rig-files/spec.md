@@ -125,6 +125,32 @@ only palette colours there, and the built-in rigs draw exactly as before.
 
 ---
 
+### User Story 5 - Two characters share a scene (Priority: P2)
+
+A spec author puts two characters in one scene: they stand facing each other, take turns to talk, and answer each
+other's gestures.
+
+**Why this priority**: a dialogue between characters is the most common scene after a single host; without facing
+each other, two characters look like they are talking to the audience side by side.
+
+**Independent Test**: one spec with the rabbit on the left and the robot on the right, mirrored to face it; the
+clip is cut into two time ranges in which only one of them has its mouth driven by the signal; render 120 frames:
+each faces the other, only the speaker's mouth moves in its range, and two renders are byte-identical.
+
+**Acceptance Scenarios**:
+
+1. **Given** a `rig` layer with mirroring on, **When** it renders, **Then** the character is drawn mirrored left to
+   right about its own centre, and its controls keep their meaning for the character (its right arm is still its
+   right arm, and `wave` still waves).
+2. **Given** two `rig` layers in one spec, **When** it renders, **Then** both draw and move independently, in layer
+   order, whether they use the same rig file or different ones.
+3. **Given** a spec cut into time ranges where only one character's mouth follows the signal, **When** the clip
+   renders, **Then** in each range only that character's mouth moves with the sound.
+4. **Given** two characters bound to the same oscillator period with offset phases, **When** the clip renders,
+   **Then** one character's gesture follows the other's on a fixed beat.
+
+---
+
 ### Edge Cases
 
 - A rig with no valid parts: the layer draws nothing.
@@ -137,6 +163,10 @@ only palette colours there, and the built-in rigs draw exactly as before.
 - A rig file larger than the size cap: treated as invalid; the layer draws nothing.
 - Pixel mode: positions snap as other primitives do in pixel mode, and colours resolve to palette roles.
 - Reduced flicker: the blink stays (it is slow); no part flashes.
+- Two characters overlapping on screen: drawn in layer order; no character hides behind another's part except by
+  layer order.
+- Mirroring a built-in rig (`host`, `bot`, `cel`): it mirrors too; with mirroring off (the default) its frames are
+  unchanged.
 
 ## Requirements *(mandatory)*
 
@@ -175,6 +205,12 @@ only palette colours there, and the built-in rigs draw exactly as before.
   colour roles, caps, a short worked example), and the prompt and schema given to models MUST describe it.
 - **FR-015**: Any example rig shipped with animspec MUST depict an original character, never a recognisable
   existing one.
+- **FR-016**: A `rig` layer MUST offer a mirror option (off by default) that draws the character mirrored left to
+  right about its horizontal centre, for rig files and built-in rigs alike. Control angles stay in the character's
+  own frame, so poses keep their meaning when mirrored.
+- **FR-017**: Several `rig` layers in one spec MUST draw and move independently, including two layers naming the
+  same rig file. Turn-taking is expressed with the existing time ranges (clips) and per-layer `drive`; the
+  documentation MUST show a two-character dialogue.
 
 ### Key Entities
 
@@ -203,6 +239,9 @@ only palette colours there, and the built-in rigs draw exactly as before.
   each skipped entry is reported.
 - **SC-006**: A rig-file character rendered outside creative mode passes the palette gate.
 - **SC-007**: The recorded reference frames for `host`, `bot` and `cel` are unchanged.
+- **SC-009**: A two-character dialogue (two different rig files, facing each other, two speaking turns) renders
+  120 frames byte-identically twice; in each turn only the speaker's mouth changes; the scene stays within the
+  whole-composition budget.
 - **SC-008**: A model given only the documentation writes a third original character as a rig file that renders
   and moves on its first or second attempt.
 
@@ -219,8 +258,9 @@ only palette colours there, and the built-in rigs draw exactly as before.
 - The rig-file format (version 1), its validation and caps, and its documentation for authors and models.
 - A second kind of declared asset, a rig file, beside image assets: declared by id with its sha256, supplied by the
   host already parsed, and checked by digest in the command-line renderer.
-- New params on the existing `rig` primitive that name a rig asset and drive the shared controls; `host`, `bot` and
-  `cel` unchanged.
+- New params on the existing `rig` primitive that name a rig asset and drive the shared controls, and a mirror
+  option for all rigs (off by default); `host`, `bot` and `cel` frames unchanged.
+- Several characters in one scene: independent layers, facing each other, taking turns through clips.
 - The vocabulary change, its reference cases and `golden/CHANGES.md` row, and the prompt and schema text.
 - Two original example characters (a rabbit and a robot) as test rigs and gallery examples.
 
@@ -245,6 +285,10 @@ No new primitive, runtime dependency, external service or platform.
 - **Grouping separate layers**: held by item 039 (group layer).
 - **Four-legged, winged or other non-biped control sets, attachments and lag chains**: a later step (Issues #254,
   #255); a non-biped rig maps only the controls it has.
+- **Contact between characters** (a hand on another's shoulder, passing an object, looking at a moving target):
+  needs attachments across layers, Issue #254, a later step.
+- **A per-character speech track**: the signal has one loudness; turn-taking uses clips. A speaking-window param is
+  a later option if clips prove clumsy.
 - **Gradients, textures and filters inside rig files**: shapes are flat colours.
 - **Writing rig files for users**: models and people write them; animspec-skills may offer a builder later.
 

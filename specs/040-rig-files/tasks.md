@@ -12,7 +12,7 @@ runner (Principle VI).
 
 - **[P]**: can run in parallel (a different file, no dependency on an unfinished task).
 - **[Story]**: US1 (a model draws its own character), US2 (bodies share motion), US3 (safe and in budget),
-  US4 (palette mode and built-ins unchanged).
+  US4 (palette mode and built-ins unchanged), US5 (two characters share a scene).
 
 ---
 
@@ -20,7 +20,7 @@ runner (Principle VI).
 
 - [ ] T001 Record the baseline on `040-rig-files`: run `npm run verify` (must pass), then
   `git diff --stat golden/` (must be empty). Note every `rig@*` and `rig:*` key in `golden/arm64/hashes.json` and
-  `golden/x64/hashes.json` so T037 can confirm none moved.
+  `golden/x64/hashes.json` so T041 can confirm none moved.
 - [ ] T002 Amend `.specify/memory/constitution.md` to 6.7.0 (MINOR), with its Sync Impact Report:
   - Principle III: add the exception "shapes of a declared, sha256-pinned rig asset keep the rig's own colours in
     creative mode; outside creative mode every rig colour resolves to its palette role";
@@ -171,24 +171,46 @@ runner (Principle VI).
 
 ---
 
-## Phase 7: Polish and cross-cutting
+## Phase 7: User Story 5 — Two characters share a scene (P2)
 
-- [ ] T032 [P] Write `docs/rig-files.md`: what a rig file is, the fields and caps, controls and pose presets, slots,
+**Goal**: two characters face each other and take turns to talk.
+**Independent test**: quickstart step 7.
+
+- [ ] T032 [US5] In `src/primitives/registry.ts`, add `flip` to the `rig` entry (`type: "boolean"`, default `false`,
+  desc "mirror left to right about x, so two characters can face each other"). In `draw`, when `flip` is true, wrap
+  both the built-in path and `drawRigFile` in `save()`, `translate(cx, 0)`, `scale(-1, 1)`, `translate(-cx, 0)`,
+  `restore()`. With `flip` false no call is added, so built-in hashes cannot move.
+- [ ] T033 [US5] Write `examples/rigs/dialogue.json`: rabbit at `x` 0.3, robot at `x` 0.7 with `flip: true`, two
+  sequence clips (frames 0–59 the rabbit has `drive: amplitude`, 60–119 the robot), a reply gesture bound to the
+  same oscillator period with an offset phase.
+- [ ] T034 [US5] In `scripts/verify-determinism.ts`, render the dialogue 120 frames twice (identical) and check that
+  in frames 0–59 only the rabbit's mouth region changes with the signal and in 60–119 only the robot's (SC-009);
+  check that a mirrored rig layer equals the unmirrored render flipped about `x` within the cross-type tolerance.
+- [ ] T035 [US5] In `scripts/lib/goldenHashes.ts`, add `rig:file-dialogue@mid` and `rig:host-flip@mid`; add the
+  dialogue to the whole-composition budget cases in `scripts/verify-gates.ts`; extend the `golden/CHANGES.md` row of
+  T031 to name the 2 extra cases (9 added).
+
+---
+
+## Phase 8: Polish and cross-cutting
+
+- [ ] T036 [P] Write `docs/rig-files.md`: what a rig file is, the fields and caps, controls and pose presets, slots,
   outline groups, colours and roles, declaring the asset, a complete worked example (the contract's minimal
-  example), common mistakes (parent order, pivots, hands ending at the fingertips), and "draw original characters".
+  example), a two-character dialogue (facing with `flip`, turns with clips; contact is not yet possible, Issue #254),
+  common mistakes (parent order, pivots, hands ending at the fingertips), and "draw original characters".
   Link it from the user guide's characters section and the site sidebar.
-- [ ] T033 [P] Regenerate the vocabulary record and site outputs (`npm run vocabulary`, `site:generate`,
+- [ ] T037 [P] Regenerate the vocabulary record and site outputs (`npm run vocabulary`, `site:generate`,
   `loops:generate`, gallery) so `VOCABULARY.md`, `golden/vocabulary.json`, `docs/vocabulary.md` and the gallery show
   the new params; `site:check` passes.
-- [ ] T034 [P] Add a `CHANGELOG.md` entry under the next minor release (rig files; constitution 6.7.0; vocabulary 34).
-- [ ] T035 Model test (SC-008): give a model only `docs/rig-files.md` and `rigFileSchema()`, ask for a third original
+- [ ] T038 [P] Add a `CHANGELOG.md` entry under the next minor release (rig files; constitution 6.7.0; vocabulary 34).
+- [ ] T039 Model test (SC-008): give a model only `docs/rig-files.md` and `rigFileSchema()`, ask for a third original
   character; render it with the rabbit spec's motion; record the prompt, the number of attempts and the result in
   `specs/040-rig-files/quickstart.md` under "Results". Do not ship it unless it is original.
-- [ ] T036 Remove nothing from `research/040-vector-rig/`; add a line to its README pointing to `src/rigFile.ts`
+- [ ] T040 Remove nothing from `research/040-vector-rig/`; add a line to its README pointing to `src/rigFile.ts`
   and `docs/rig-files.md` as the implementation.
-- [ ] T037 Run `npm run verify` (at most 3 failed attempts, then stop and report); confirm against T001 that no
+- [ ] T041 Run `npm run verify` (at most 3 failed attempts, then stop and report); confirm against T001 that no
   existing reference hash moved; run `spec status --color=never`.
-- [ ] T038 Roadmap: through `/speckit.roadmap.write`, move item 040 to `in-progress` when implementation starts and
+- [ ] T042 Roadmap: through `/speckit.roadmap.write`, move item 040 to `in-progress` when implementation starts and
   to `implemented` with the release in Notes when it ships; `verified` only on a maintainer decision.
 
 ---
@@ -196,7 +218,7 @@ runner (Principle VI).
 ## Dependencies
 
 - Phase 1 → Phase 2 → US1 (Phase 3). US2, US3 and US4 depend on US1's `drawRigFile` (T012, T013) and can then run
-  in parallel. Polish after all stories.
+  in parallel. US5 depends on US2 (the robot) and T028 (reference wiring). Polish after all stories.
 - T009 depends on T024 for the `rigFileSchema` export (export a stub until then, or order T024 first).
 - T028 depends on T015 and T019 (both example rigs). T030 depends on T027 and T028.
 
@@ -204,7 +226,7 @@ runner (Principle VI).
 
 - Phase 2: T007 and T008 alongside T003–T006.
 - After US1: T019 (robot), T022 (malformed set) and T024 (schema) at the same time.
-- Polish: T032, T033 and T034 together.
+- Polish: T036, T037 and T038 together.
 
 ## Implementation strategy
 
