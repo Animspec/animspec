@@ -54,8 +54,8 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.2.0.
 - Scope: As written in specs/007-copilot-primitive-agent/spec.md.
 - Spec dir: specs/007-copilot-primitive-agent
-- Addresses: [#15](https://github.com/tosin2013/animspec/issues/15), [#16](https://github.com/tosin2013/animspec/issues/16), [#17](https://github.com/tosin2013/animspec/issues/17), [#18](https://github.com/tosin2013/animspec/issues/18), [#19](https://github.com/tosin2013/animspec/issues/19)
-- Notes: Evidence: CHANGELOG.md:401 (0.2.0); code scripts/agent-pr-guard.ts, AGENTS.md, .github/skills/primitive-proposal/. Builds on 005. The trial (tasks T017 to T021, issues #15 to #19, still open) has not been run: tasks.md has 16 of 21 checked.
+- Addresses: [Issue #15](https://github.com/tosin2013/animspec/issues/15), [Issue #16](https://github.com/tosin2013/animspec/issues/16), [Issue #17](https://github.com/tosin2013/animspec/issues/17), [Issue #18](https://github.com/tosin2013/animspec/issues/18), [Issue #19](https://github.com/tosin2013/animspec/issues/19)
+- Notes: Evidence: CHANGELOG.md:401 (0.2.0); code scripts/agent-pr-guard.ts, AGENTS.md, .github/skills/primitive-proposal/. Builds on 005. The trial (tasks T017 to T021; the trial issues in Addresses are still open) has not been run: tasks.md has 16 of 21 checked.
 
 ### 008 — SignalFrame track format [status: implemented]
 - Description: A documented, versioned on-disk format for a SignalFrame sequence with a round-trip gate.
@@ -76,7 +76,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.2.0.
 - Scope: As written in specs/010-command-line-renderer/spec.md.
 - Spec dir: specs/010-command-line-renderer
-- Addresses: [#30](https://github.com/tosin2013/animspec/issues/30)
+- Addresses: [Issue #30](https://github.com/tosin2013/animspec/issues/30)
 - Notes: Evidence: CHANGELOG.md:401 (0.2.0); code dist-cli/render.js, scripts/verify-cli.ts. Builds on 008.
 
 ### 011 — SignalFrame per-frame reader [status: implemented]
@@ -84,7 +84,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.2.0.
 - Scope: As written in specs/011-signalframe-reader/spec.md.
 - Spec dir: specs/011-signalframe-reader
-- Addresses: [#54](https://github.com/tosin2013/animspec/issues/54)
+- Addresses: [Issue #54](https://github.com/tosin2013/animspec/issues/54)
 - Notes: Evidence: CHANGELOG.md:401 (0.2.0); code src/index.ts:41 (readSignalFrame), golden/signalframe/. Builds on 008.
 
 ### 012 — type-reveal primitive [status: implemented]
@@ -92,7 +92,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.2.0.
 - Scope: As written in specs/012-type-reveal/spec.md.
 - Spec dir: specs/012-type-reveal
-- Addresses: [#23](https://github.com/tosin2013/animspec/issues/23)
+- Addresses: [Issue #23](https://github.com/tosin2013/animspec/issues/23)
 - Notes: Evidence: CHANGELOG.md:401 (0.2.0); code src/specValidator.ts:249.
 
 ### 013 — Per-layer signal bindings [status: implemented]
@@ -100,7 +100,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.3.0.
 - Scope: As written in specs/013-signal-bindings/spec.md.
 - Spec dir: specs/013-signal-bindings
-- Addresses: [#71](https://github.com/tosin2013/animspec/issues/71)
+- Addresses: [Issue #71](https://github.com/tosin2013/animspec/issues/71)
 - Notes: Evidence: CHANGELOG.md:387 (0.3.0); code src/specValidator.ts:196 (bind). Builds on 008.
 
 ### 014 — Camera moves and layer parallax [status: implemented]
@@ -108,7 +108,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.3.0.
 - Scope: As written in specs/014-camera/spec.md.
 - Spec dir: specs/014-camera
-- Addresses: [#73](https://github.com/tosin2013/animspec/issues/73)
+- Addresses: [Issue #73](https://github.com/tosin2013/animspec/issues/73)
 - Notes: Evidence: CHANGELOG.md:387 (0.3.0); code src/specInterpreter.ts:86.
 
 ### 015 — SignalFrame viseme and beat [status: implemented]
@@ -116,7 +116,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.3.0.
 - Scope: As written in specs/015-signalframe-viseme-beat/spec.md.
 - Spec dir: specs/015-signalframe-viseme-beat
-- Addresses: [#72](https://github.com/tosin2013/animspec/issues/72)
+- Addresses: [Issue #72](https://github.com/tosin2013/animspec/issues/72)
 - Notes: Evidence: CHANGELOG.md:387 (0.3.0); code src/types.ts:29, src/signalframe/index.ts:22. Builds on 008, 013.
 
 ### 016 — Camera shake and wider camera range [status: implemented]
@@ -124,7 +124,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.5.0.
 - Scope: As written in specs/016-camera-shake-range/spec.md.
 - Spec dir: specs/016-camera-shake-range
-- Addresses: [#87](https://github.com/tosin2013/animspec/issues/87), [#111](https://github.com/tosin2013/animspec/issues/111)
+- Addresses: [Issue #87](https://github.com/tosin2013/animspec/issues/87), [Issue #111](https://github.com/tosin2013/animspec/issues/111)
 - Notes: Evidence: CHANGELOG.md:345 (0.5.0); code src/specInterpreter.ts:90, src/specValidator.ts:25. Builds on 014.
 
 ### 017 — Transparent background [status: implemented]
@@ -132,7 +132,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.5.0.
 - Scope: As written in specs/017-transparent-background/spec.md.
 - Spec dir: specs/017-transparent-background
-- Addresses: [#100](https://github.com/tosin2013/animspec/issues/100)
+- Addresses: [Issue #100](https://github.com/tosin2013/animspec/issues/100)
 - Notes: Evidence: CHANGELOG.md:345 (0.5.0); code src/specInterpreter.ts:18.
 
 ### 018 — Designed grid patterns [status: implemented]
@@ -140,7 +140,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.6.0.
 - Scope: As written in specs/018-designed-grid-patterns/spec.md.
 - Spec dir: specs/018-designed-grid-patterns
-- Addresses: [#96](https://github.com/tosin2013/animspec/issues/96), [#101](https://github.com/tosin2013/animspec/issues/101)
+- Addresses: [Issue #96](https://github.com/tosin2013/animspec/issues/96), [Issue #101](https://github.com/tosin2013/animspec/issues/101)
 - Notes: Evidence: CHANGELOG.md:330 (0.6.0); code src/primitives/registry.ts (grid, checker).
 
 ### 019 — Second tone [status: implemented]
@@ -148,7 +148,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.7.0.
 - Scope: As written in specs/019-second-tone/spec.md.
 - Spec dir: specs/019-second-tone
-- Addresses: [#97](https://github.com/tosin2013/animspec/issues/97)
+- Addresses: [Issue #97](https://github.com/tosin2013/animspec/issues/97)
 - Notes: Evidence: CHANGELOG.md:305 (0.7.0); code src/primitives/registry.ts:62 (FG2_ROLE). Builds on 020.
 
 ### 020 — Sprite palette roles [status: implemented]
@@ -156,7 +156,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.7.0.
 - Scope: As written in specs/020-sprite-palette-roles/spec.md.
 - Spec dir: specs/020-sprite-palette-roles
-- Addresses: [#103](https://github.com/tosin2013/animspec/issues/103)
+- Addresses: [Issue #103](https://github.com/tosin2013/animspec/issues/103)
 - Notes: Evidence: CHANGELOG.md:305 (0.7.0); code src/specValidator.ts:103 (roles).
 
 ### 021 — VGA dither scenes [status: implemented]
@@ -164,7 +164,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.7.0.
 - Scope: As written in specs/021-vga-dither/spec.md.
 - Spec dir: specs/021-vga-dither
-- Addresses: [#107](https://github.com/tosin2013/animspec/issues/107)
+- Addresses: [Issue #107](https://github.com/tosin2013/animspec/issues/107)
 - Notes: Evidence: CHANGELOG.md:305 (0.7.0); code src/specValidator.ts:255, src/specValidator.ts:124. #90 (finish chain) was closed as out of scope: owned by Motion Studio.
 
 ### 022 — Image assets [status: implemented]
@@ -172,7 +172,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.8.0.
 - Scope: As written in specs/022-image-assets/spec.md.
 - Spec dir: specs/022-image-assets
-- Addresses: [#108](https://github.com/tosin2013/animspec/issues/108), [#109](https://github.com/tosin2013/animspec/issues/109), [#113](https://github.com/tosin2013/animspec/issues/113)
+- Addresses: [Issue #108](https://github.com/tosin2013/animspec/issues/108), [Issue #109](https://github.com/tosin2013/animspec/issues/109), [Issue #113](https://github.com/tosin2013/animspec/issues/113)
 - Notes: Evidence: CHANGELOG.md:280 (0.8.0); code src/assets.ts, src/specValidator.ts:284. #113 was closed as a duplicate.
 
 ### 023 — Sprite sheets [status: implemented]
@@ -180,7 +180,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.8.0.
 - Scope: As written in specs/023-sprite-sheets/spec.md.
 - Spec dir: specs/023-sprite-sheets
-- Addresses: [#110](https://github.com/tosin2013/animspec/issues/110)
+- Addresses: [Issue #110](https://github.com/tosin2013/animspec/issues/110)
 - Notes: Evidence: CHANGELOG.md:280 (0.8.0); code src/primitives/registry.ts:1179 (sheetCols). Builds on 022.
 
 ### 024 — Plugin slot [status: implemented]
@@ -188,7 +188,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.8.0.
 - Scope: As written in specs/024-plugin-slot/spec.md.
 - Spec dir: specs/024-plugin-slot
-- Addresses: [#92](https://github.com/tosin2013/animspec/issues/92)
+- Addresses: [Issue #92](https://github.com/tosin2013/animspec/issues/92)
 - Notes: Evidence: CHANGELOG.md:280 (0.8.0); code src/plugins.ts, src/index.ts:28. Builds on 022.
 
 ### 025 — Clip sequences [status: implemented]
@@ -196,7 +196,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.8.0.
 - Scope: As written in specs/025-clip-sequences/spec.md.
 - Spec dir: specs/025-clip-sequences
-- Addresses: [#91](https://github.com/tosin2013/animspec/issues/91)
+- Addresses: [Issue #91](https://github.com/tosin2013/animspec/issues/91)
 - Notes: Evidence: CHANGELOG.md:280 (0.8.0); code src/specInterpreter.ts:47.
 
 ### 026 — Pixel mode and two-tone bars/rings [status: implemented]
@@ -204,7 +204,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.9.0.
 - Scope: As written in specs/026-pixel-mode/spec.md.
 - Spec dir: specs/026-pixel-mode
-- Addresses: [#111](https://github.com/tosin2013/animspec/issues/111), [#158](https://github.com/tosin2013/animspec/issues/158), [#159](https://github.com/tosin2013/animspec/issues/159)
+- Addresses: [Issue #111](https://github.com/tosin2013/animspec/issues/111), [Issue #158](https://github.com/tosin2013/animspec/issues/158), [Issue #159](https://github.com/tosin2013/animspec/issues/159)
 - Notes: Evidence: CHANGELOG.md:225 (0.9.0); code src/specValidator.ts:137 (pixelMode).
 
 ### 027 — Arcade HUD [status: implemented]
@@ -212,7 +212,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.9.0.
 - Scope: As written in specs/027-arcade-hud/spec.md.
 - Spec dir: specs/027-arcade-hud
-- Addresses: [#105](https://github.com/tosin2013/animspec/issues/105), [#106](https://github.com/tosin2013/animspec/issues/106)
+- Addresses: [Issue #105](https://github.com/tosin2013/animspec/issues/105), [Issue #106](https://github.com/tosin2013/animspec/issues/106)
 - Notes: Evidence: CHANGELOG.md:225 (0.9.0); code src/primitives/registry.ts:1328, src/primitives/registry.ts:2947.
 
 ### 028 — Palette profiles [status: implemented]
@@ -220,7 +220,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.10.0.
 - Scope: As written in specs/028-palette-profiles/spec.md.
 - Spec dir: specs/028-palette-profiles
-- Addresses: [#102](https://github.com/tosin2013/animspec/issues/102), [#104](https://github.com/tosin2013/animspec/issues/104)
+- Addresses: [Issue #102](https://github.com/tosin2013/animspec/issues/102), [Issue #104](https://github.com/tosin2013/animspec/issues/104)
 - Notes: Evidence: CHANGELOG.md:198 (0.10.0); code src/specInterpreter.ts:37.
 
 ### 029 — Fighter, poses and variants [status: implemented]
@@ -242,7 +242,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.12.0.
 - Scope: As written in specs/031-stickman-spin-bow/spec.md.
 - Spec dir: specs/031-stickman-spin-bow
-- Addresses: [#179](https://github.com/tosin2013/animspec/issues/179), [#182](https://github.com/tosin2013/animspec/issues/182)
+- Addresses: [Issue #179](https://github.com/tosin2013/animspec/issues/179), [Issue #182](https://github.com/tosin2013/animspec/issues/182)
 - Notes: Evidence: CHANGELOG.md:145 (0.12.0); code src/primitives/stickman.ts:42. Builds on 030.
 
 ### 032 — Place anything [status: implemented]
@@ -250,7 +250,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.13.0.
 - Scope: As written in specs/032-place-anything/spec.md.
 - Spec dir: specs/032-place-anything
-- Addresses: [#205](https://github.com/tosin2013/animspec/issues/205), [#204](https://github.com/tosin2013/animspec/issues/204), [#197](https://github.com/tosin2013/animspec/issues/197), [#172](https://github.com/tosin2013/animspec/issues/172), [#195](https://github.com/tosin2013/animspec/issues/195), [#198](https://github.com/tosin2013/animspec/issues/198)
+- Addresses: [Issue #205](https://github.com/tosin2013/animspec/issues/205), [Issue #204](https://github.com/tosin2013/animspec/issues/204), [Issue #197](https://github.com/tosin2013/animspec/issues/197), [Issue #172](https://github.com/tosin2013/animspec/issues/172), [Issue #195](https://github.com/tosin2013/animspec/issues/195), [Issue #198](https://github.com/tosin2013/animspec/issues/198)
 - Notes: Evidence: CHANGELOG.md:124 (0.13.0); code src/primitives/registry.ts:792 (gap).
 
 ### 033 — Print-art styles [status: implemented]
@@ -258,7 +258,7 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: Released in 0.18.0.
 - Scope: As written in specs/033-print-art/spec.md.
 - Spec dir: specs/033-print-art
-- Addresses: [#143](https://github.com/tosin2013/animspec/issues/143)
+- Addresses: [Issue #143](https://github.com/tosin2013/animspec/issues/143)
 - Notes: Evidence: CHANGELOG.md:26 (0.18.0); code src/specInterpreter.ts:38 (pop), src/primitives/registry.ts:1642 (burst). Builds on 028.
 
 ### 034 — Pose export [status: implemented]
@@ -272,7 +272,7 @@ nothing is `verified` until the maintainer records that decision.
 - Description: A batch spec sets the targets and acceptance bar for one category (data-viz first, then text and numerals); individual primitives go through the vetting pipeline.
 - Outcome: Categories reach their targets through accepted proposals.
 - Scope: One batch spec per category; no spec is written yet.
-- Addresses: [#209](https://github.com/tosin2013/animspec/issues/209), [#210](https://github.com/tosin2013/animspec/issues/210), [#135](https://github.com/tosin2013/animspec/issues/135), [#136](https://github.com/tosin2013/animspec/issues/136), [#137](https://github.com/tosin2013/animspec/issues/137), [#138](https://github.com/tosin2013/animspec/issues/138), [#142](https://github.com/tosin2013/animspec/issues/142), [#216](https://github.com/tosin2013/animspec/issues/216), [#218](https://github.com/tosin2013/animspec/issues/218), [#219](https://github.com/tosin2013/animspec/issues/219), [#222](https://github.com/tosin2013/animspec/issues/222), [#202](https://github.com/tosin2013/animspec/issues/202), [#173](https://github.com/tosin2013/animspec/issues/173)
+- Addresses: [Issue #209](https://github.com/tosin2013/animspec/issues/209), [Issue #210](https://github.com/tosin2013/animspec/issues/210), [Issue #135](https://github.com/tosin2013/animspec/issues/135), [Issue #136](https://github.com/tosin2013/animspec/issues/136), [Issue #137](https://github.com/tosin2013/animspec/issues/137), [Issue #138](https://github.com/tosin2013/animspec/issues/138), [Issue #142](https://github.com/tosin2013/animspec/issues/142), [Issue #216](https://github.com/tosin2013/animspec/issues/216), [Issue #218](https://github.com/tosin2013/animspec/issues/218), [Issue #219](https://github.com/tosin2013/animspec/issues/219), [Issue #222](https://github.com/tosin2013/animspec/issues/222), [Issue #202](https://github.com/tosin2013/animspec/issues/202), [Issue #173](https://github.com/tosin2013/animspec/issues/173)
 - Notes: The batch spec is not written; primitives were still accepted in 0.14.0 to 0.17.0 (CHANGELOG.md:98, :84, :65, :47). Open proposals #134, #140, #141, #144, #247 are candidates. Number reassigned from "—" in specs/ROADMAP.md; needs maintainer confirmation.
 
 ### 036 — Legacy-tier drill and version pinning [status: planned]
@@ -280,12 +280,12 @@ nothing is `verified` until the maintainer records that decision.
 - Outcome: The legacy tier and version pinning are proven on a real primitive.
 - Scope: Amends 003; maintainer work.
 - Depends on: 003
-- Addresses: [#94](https://github.com/tosin2013/animspec/issues/94)
+- Addresses: [Issue #94](https://github.com/tosin2013/animspec/issues/94)
 - Notes: From "Planned work after 0.5.0" in specs/ROADMAP.md. No spec yet.
 
 ### 037 — Kit re-tuning and spec format freeze review [status: planned]
 - Description: Re-tune the kits and review freezing the spec format.
 - Outcome: A reviewed decision on the spec format freeze (milestone M4).
 - Scope: Kits and the spec format; no new primitives.
-- Addresses: [#95](https://github.com/tosin2013/animspec/issues/95)
+- Addresses: [Issue #95](https://github.com/tosin2013/animspec/issues/95)
 - Notes: specs/ROADMAP.md: "after the 50-primitive LLM evaluation" (#95). Not started.

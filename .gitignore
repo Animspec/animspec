@@ -7,3 +7,6 @@ dist-verify/
 .env*
 out/
 docs/.vitepress/cache/
+
+# Spec Kit extension catalog cache
+.specify/extensions/.cache/
