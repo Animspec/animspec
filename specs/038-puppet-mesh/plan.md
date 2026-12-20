@@ -8,10 +8,10 @@
 
 A plugin-tier primitive `ext:puppet/mesh`, in its own repository (`Animspec/puppet`, npm `@animspec/puppet`),
 that bends one declared image asset with up to eight bones on a grid mesh, plus closed-form cloth sway. Points move
-by linear blend skinning with gaussian weights and a rest weight; each mesh triangle is drawn as a clipped affine
-image draw with a small overlap so no seams show. In creative mode the art keeps its own colours and is drawn
-straight onto the frame; otherwise the warp is drawn off-screen, mapped to palette colours and drawn once, so the
-palette check holds. Everything is a closed form of the frame, so any frame renders alone. The only change in
+by linear blend skinning with gaussian weights and a rest weight; the mesh's triangles are filled by the plugin's
+own software rasteriser into a buffer drawn onto the frame once, so no seams show and every machine draws the same
+pixels (research R4, amended). In creative mode the art keeps its own colours; otherwise it is mapped to palette
+colours before rasterising, so the palette check holds. Everything is a closed form of the frame, so any frame renders alone. The only change in
 animspec is a documentation bullet on what plugins receive in the sixth draw argument.
 
 ## Technical Context
@@ -87,7 +87,9 @@ src/
 ├── bones.ts          # parse and validate the bones string
 ├── skin.ts           # weights (cached) and per-frame point positions
 ├── sway.ts           # closed-form sway offset
-├── draw.ts           # triangle drawing, overlap, palette path
+├── raster.ts         # software triangle rasteriser (research R4, amended)
+├── palette.ts        # palette mapping of the source
+├── draw.ts           # rasterise into a buffer, draw it once
 └── canvas.ts         # @napi-rs/canvas resolved through animspec
 fixtures/             # test image + sha256, specs, signal track
 scripts/verify.ts     # repeat-render, range-render, seam, budget and malformed-input checks

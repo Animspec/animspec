@@ -38,6 +38,12 @@ this repository (1.0.0).
   It mirrors the constitution's single colour exception for images (Principle III).
 - **Alternatives**: palette-map the source and warp with nearest sampling (clip antialiasing still blends two
   roles at shared edges); always palette (loses the point of painted art in creative mode).
+- **Amendment (2026-12-20, from implementation; [puppet spec 001](https://github.com/Animspec/puppet/blob/main/docs/specs/001-raster.md))**: with the software rasteriser of R4's
+  amendment, the rejected alternative becomes the design. The source is mapped to the palette once per palette
+  (cached) with alpha thresholded, then rasterised with nearest sampling; there are no anti-aliased clips, so no
+  two colours blend and every pixel written is an exact palette colour at alpha 0 or 255. In creative mode the warp
+  goes through the same buffer (bilinear sampling) rather than straight onto the frame. Both paths draw the buffer
+  onto the frame once.
 
 ## R4. Seams between mesh cells
 
@@ -48,6 +54,18 @@ this repository (1.0.0).
   visible seams with an overlap approach.
 - **Alternatives**: one draw per cell with a projective transform (the 2D canvas has none); rasterising the mesh by
   hand per pixel (slow in JavaScript at 1080p).
+- **Amendment (2026-12-20, from implementation; [puppet spec 001](https://github.com/Animspec/puppet/blob/main/docs/specs/001-raster.md))**: superseded. Skia anti-aliases each clip on
+  its own, so where edges meet, and where hard bends fold the mesh, pixels stay partly covered (conflation; Canvas
+  2D cannot turn clip anti-aliasing off). Edge growth along each normal plus a second pass over folds left 57 dark
+  pixels in the 180-frame seam test on macOS and 2,858 on Linux, at most 7 of 255 levels off, and macOS and Linux
+  drew different pixels. The mesh is now filled by the plugin's own rasteriser in plain JavaScript: fixed-point
+  edge functions with an ownership rule for shared edges (each pixel centre belongs to exactly one triangle, folds
+  included), bilinear or nearest sampling in premultiplied alpha, source-over in mesh order, into a buffer covering
+  the mesh's bounding box, drawn onto the frame once. Measured: 0 seams, frames byte-identical on macOS and Linux,
+  1 counted operation per frame on both paths; on a GitHub Actions runner the densest mesh takes 24.6 ms (creative)
+  and 15.2 ms (palette), the verifier's budget 34 ms. The hand rasteriser proved fast enough; the cost is wide art
+  at full 1080p height in creative mode (about 27 ms on a laptop). The mesh's outer edge is not smoothed, so art
+  needs a transparent margin.
 
 ## R5. Bone weights and transforms
 
@@ -81,7 +99,7 @@ this repository (1.0.0).
 
 - **Decision**: `cols` 2–32 and `rows` 2–44, defaults 16 and 28. The densest mesh is 31 × 43 × 2 = 2,666 triangles,
   one counted image draw each on the main context in creative mode; the palette path makes one counted draw in
-  total. Both stay within 3,000 counted operations.
+  total. Both stay within 3,000 counted operations. (Since the R4 amendment, both paths make 1 counted draw.)
 - **Rationale**: the budget counts `drawImage`, fills, strokes and text on the main context, not clips
   (`verify/core.ts:204–208`), at most 3,000 per primitive at 1920 × 1080; the default layer is measured.
 - **Risk**: the 50 ms ceiling on the palette path (off-screen warp plus per-pixel mapping at 1080p). Measured in
