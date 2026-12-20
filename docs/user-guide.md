@@ -416,6 +416,20 @@ registerPlugin(acme); // once, at startup
   the spec, registered by the host, at the same version, and provides that type. Params are
   clamped to the plugin's bounds. Binds, the camera and transparency work as for core
   layers.
+- **What `draw` receives**: `draw(ctx, dims, frame, layer, palette, dctx)`. The sixth
+  argument is the draw context. `dctx.assets` holds the host's decoded image assets by id
+  (spec 022); it may be absent, and any id may be missing, so return without drawing when
+  yours is. `dctx.creative` is creative mode: outside it, draw palette colours only (use an
+  asset's own colours only in creative mode, as `image` does). `dctx.pixel` and
+  `dctx.profile` give pixel mode and the palette profile, for plugins that honour them.
+
+  ```ts
+  draw(ctx, dims, frame, layer, palette, dctx) {
+    const img = dctx.assets?.[layer.asset];
+    if (!img) return; // asset not supplied: draw nothing
+    ctx.drawImage(img, 0, 0, dims.width, dims.height);
+  }
+  ```
 - **Randomness**: use `dctx.layerSeed` (render seed plus layer position), so repeated
   layers differ.
 - **A throwing plugin layer** draws nothing for that frame. `SpecOpts.onLayerError` hears
