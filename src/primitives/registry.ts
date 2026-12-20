@@ -2167,10 +2167,21 @@ export const PRIMITIVES: PrimitiveDef[] = [
       legL: { type: "number", min: -60, max: 60, default: 0, desc: "rig file: left leg swing, degrees" },
       breathe: { type: "number", min: 0, max: 0.1, default: 0, desc: "rig file: vertical stretch of the bones the rig marks for breathing (bind it to an oscillator)" },
       sway: { type: "number", min: 0, max: 2, default: 1, desc: "rig file: multiplier on the swing of ears, tails, antennas and cloth" },
+      flip: { type: "boolean", default: false, desc: "mirror left to right about x, so two characters can face each other (any rig; poses keep their meaning)" },
     },
     draw(ctx, d, f, l, p, x) {
+      // Spec 040: mirror about the layer's x (whole pixels in pixel mode). With
+      // flip off nothing is added, so existing frames are unchanged.
+      const flip = bool(l, "flip");
+      if (flip) {
+        const fx = x.pixel ? Math.round(num(l, "x", 0.5) * d.width) : num(l, "x", 0.5) * d.width;
+        ctx.save();
+        ctx.translate(fx, 0);
+        ctx.scale(-1, 1);
+        ctx.translate(-fx, 0);
+      }
       const rigAsset = str(l, "rigAsset", "");
-      if (rigAsset !== "") { drawRigLayer(ctx, d, f, l, p, x, rigAsset); return; }
+      if (rigAsset !== "") { drawRigLayer(ctx, d, f, l, p, x, rigAsset); if (flip) ctx.restore(); return; }
       const rig = str(l, "rig", "host");
       const pose = str(l, "pose", "idle");
       const cx = num(l, "x", 0.5) * d.width;
@@ -2299,6 +2310,7 @@ export const PRIMITIVES: PrimitiveDef[] = [
       }
       ctx.restore();
       ctx.lineCap = "butt";
+      if (flip) ctx.restore();
     },
   },
 

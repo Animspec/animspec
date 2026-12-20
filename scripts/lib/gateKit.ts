@@ -56,9 +56,9 @@ export function totalProbes(defs: PrimitiveDef[] = PRIMITIVES): number {
  * loud reference frame. Operations are counted exactly on the main context;
  * time is the median of five draws after a warm-up.
  */
-export function measureCompositionBudget(spec: AnimSpec, opts: { creative: boolean }): { operations: number; milliseconds: number } {
+export function measureCompositionBudget(spec: AnimSpec, opts: { creative: boolean; assets?: Record<string, object> }): { operations: number; milliseconds: number } {
   const frame = signalFrame(47, 0.95, GOLDEN_LABEL);
-  const specOpts = { reducedFlicker: true, creative: opts.creative, seed: 12345, assets: probeAssets() as never };
+  const specOpts = { reducedFlicker: true, creative: opts.creative, seed: 12345, assets: { ...probeAssets(), ...opts.assets } as never };
   const fresh = () => createCanvas(BUDGET_DIMS.width, BUDGET_DIMS.height).getContext("2d") as CanvasRenderingContext2D;
 
   const counted = countOperations(fresh());

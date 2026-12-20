@@ -48,8 +48,8 @@ as the built-in rigs). Units are the box's.
 | talk | −20 | −30 | 15 | 20 |
 | point | −80 | 0 | 0 | 0 |
 | shrug | −40 | −80 | 40 | 80 |
-| cheer | −160 | 0 | 160 | 0 |
-| wave | −150 | −30 | 0 | 0 |
+| cheer | −120 | −35 | 120 | 35 |
+| wave | −110 | −40 | 0 | 0 |
 | present | −60 | −20 | 60 | 20 |
 | reach | −120 | 10 | 0 | 0 |
 
@@ -57,8 +57,8 @@ Presets assume arms hanging down at rest. "R" is the arm on the viewer's right i
 rigs (`wave` raises the arm on the viewer's right); raising it is negative, raising the left arm positive. With
 `flip`, the same arm is drawn on the viewer's left.
 Angles are in the character's own frame; `flip` mirrors the drawn result, so a mirrored character's positive angle
-turns anticlockwise on screen. Values are confirmed against the
-test rigs during implementation and recorded here.
+turns anticlockwise on screen. Values were confirmed on the rabbit, the robot and
+the probe rig (2026-12-20); `cheer` and `wave` were opened outward so the hands clear the face.
 
 ## Failure handling
 

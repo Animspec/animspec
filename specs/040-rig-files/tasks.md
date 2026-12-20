@@ -119,9 +119,9 @@ runner (Principle VI).
   `research/040-vector-rig/rigs/tinker.json`: a teal robot with screen face, glowing eyes, LED mouth states,
   antenna sway, claws; no `legL`/`legR` mapping if it has no legs to test unmapped controls. Plus
   `examples/rigs/robot-spec.json`, identical to the rabbit spec except `rigAsset`.
-- [ ] T020 [US2] Extend T018's check in `scripts/verify-determinism.ts` to the robot (SC-001, robot half) and assert
+- [X] T020 [US2] Extend T018's check in `scripts/verify-determinism.ts` to the robot (SC-001, robot half) and assert
   that setting `legR` on the robot changes no pixel when it maps no leg control (acceptance 2.2).
-- [ ] T021 [US2] Confirm the pose presets in contracts/rig-file.md on both characters (render each `pose` value at
+- [X] T021 [US2] Confirm the pose presets in contracts/rig-file.md on both characters (render each `pose` value at
   frame 0 to a scratch folder and look); correct the table in the contract and in `src/rigFile.ts` together if a
   value reads wrong.
 
@@ -132,21 +132,21 @@ runner (Principle VI).
 **Goal**: malformed or oversized rigs never throw; a rig at every cap fits the budget.
 **Independent test**: the malformed set renders; the cap rig passes the budget gate.
 
-- [ ] T022 [P] [US3] Create `scripts/fixtures/rigs/` with at least 10 malformed rigs, each with its expected
+- [X] T022 [P] [US3] Create `scripts/fixtures/rigs/` with at least 10 malformed rigs, each with its expected
   problem text: not an object; `format: 2`; bone with a missing parent; parent listed after child; duplicate bone
   name; part on a missing bone; unparseable path; bad slot state; unknown colour name; 300 parts; a 5,000-character
   path; wrong field types.
-- [ ] T023 [US3] In `scripts/verify-spec-validator.ts`, run `sanitizeRig` on every fixture: no throw, the expected
+- [X] T023 [US3] In `scripts/verify-spec-validator.ts`, run `sanitizeRig` on every fixture: no throw, the expected
   problem reported, the kept bones and parts as expected; add unit cases for `checkPathData` (valid arcs, implicit
   repeats, exponents; invalid: no initial move, bad flag, stray letters). Add the validator drop of T014 (undeclared
   and image-kind `rigAsset`).
 - [X] T024 [P] [US3] In `src/rigFile.ts`, write `rigFileSchema()`: a JSON Schema (draft 2020-12) of format 1 with
   the caps from T003, generated from the same constants.
-- [ ] T025 [US3] Add a generated cap-sized rig (32 bones, 256 parts, 32,000 path characters, all groups and slots
+- [X] T025 [US3] Add a generated cap-sized rig (32 bones, 256 parts, 32,000 path characters, all groups and slots
   used) built by a deterministic function in `scripts/fixtures/rigs/capRig.ts`, and make it the `rig` primitive's
   budget case in `scripts/lib/gateKit.ts` (via `probeAssets`) so the budget gate measures it (SC-004). If it exceeds
   3,000 operations or 50 ms, lower the caps in T003 and the contracts together; never raise the budget.
-- [ ] T026 [US3] Check in `scripts/verify-gates.ts` that the purity gate still passes for `rig` with a rig asset
+- [X] T026 [US3] Check in `scripts/verify-gates.ts` that the purity gate still passes for `rig` with a rig asset
   (no file access in `draw`).
 
 ---
@@ -156,16 +156,16 @@ runner (Principle VI).
 **Goal**: palette mode passes the palette gate; `host`, `bot`, `cel` frames unchanged.
 **Independent test**: palette gate on the rabbit; every existing `rig` hash matches.
 
-- [ ] T027 [US4] In `drawRigFile`, resolve colours by mode: creative → the colour's hex; otherwise, and in pixel
+- [X] T027 [US4] In `drawRigFile`, resolve colours by mode: creative → the colour's hex; otherwise, and in pixel
   mode → its role (`bg`, `fg`, `accent`, `fg2` via `secondTone`, or `p.roles[name]` falling back to `fg`).
-- [ ] T028 [US4] In `scripts/lib/goldenHashes.ts`, supply the example rigs through `goldenAssets` (and their
+- [X] T028 [US4] In `scripts/lib/goldenHashes.ts`, supply the example rigs through `goldenAssets` (and their
   declarations, with a computed sha256, in the reference specs) and add the cases `rig:file-rabbit@quiet`,
   `@mid`, `@loud`, `rig:file-robot@quiet`, `@mid`, `@loud` (creative) and `rig:file-palette@mid` (palette).
-- [ ] T029 [US4] Make sure the palette gate in `scripts/verify-gates.ts` exercises a rig asset in non-creative mode
+- [X] T029 [US4] Make sure the palette gate in `scripts/verify-gates.ts` exercises a rig asset in non-creative mode
   (SC-006).
-- [ ] T030 [US4] Run `npm run golden:update` for the new cases only; confirm that only `rig:file-*` keys were added
+- [X] T030 [US4] Run `npm run golden:update` for the new cases only; confirm that only `rig:file-*` keys were added
   and no existing key moved (SC-007), on arm64 here and x64 in CI.
-- [ ] T031 [US4] Add the `golden/CHANGES.md` row: `| 2026-12-… | rig | rig:file-rabbit@*, rig:file-robot@*,
+- [X] T031 [US4] Add the `golden/CHANGES.md` row: `| 2026-12-… | rig | rig:file-rabbit@*, rig:file-robot@*,
   rig:file-palette@mid (7 added) | vocabulary 34 (maintainer decision, spec 040): rig files on the core rig
   primitive (issues #248, #253); host, bot and cel unchanged |`.
 
@@ -176,38 +176,44 @@ runner (Principle VI).
 **Goal**: two characters face each other and take turns to talk.
 **Independent test**: quickstart step 7.
 
-- [ ] T032 [US5] In `src/primitives/registry.ts`, add `flip` to the `rig` entry (`type: "boolean"`, default `false`,
+- [X] T032 [US5] In `src/primitives/registry.ts`, add `flip` to the `rig` entry (`type: "boolean"`, default `false`,
   desc "mirror left to right about x, so two characters can face each other"). In `draw`, when `flip` is true, wrap
   both the built-in path and `drawRigFile` in `save()`, `translate(cx, 0)`, `scale(-1, 1)`, `translate(-cx, 0)`,
   `restore()`. With `flip` false no call is added, so built-in hashes cannot move.
-- [ ] T033 [US5] Write `examples/rigs/dialogue.json`: rabbit at `x` 0.3, robot at `x` 0.7 with `flip: true`, two
+- [X] T033 [US5] Write `examples/rigs/dialogue.json`: rabbit at `x` 0.3, robot at `x` 0.7 with `flip: true`, two
   sequence clips (frames 0–59 the rabbit has `drive: amplitude`, 60–119 the robot), a reply gesture bound to the
   same oscillator period with an offset phase.
-- [ ] T034 [US5] In `scripts/verify-determinism.ts`, render the dialogue 120 frames twice (identical) and check that
+- [X] T034 [US5] In `scripts/verify-determinism.ts`, render the dialogue 120 frames twice (identical) and check that
   in frames 0–59 only the rabbit's mouth region changes with the signal and in 60–119 only the robot's (SC-009);
   check that a mirrored rig layer equals the unmirrored render flipped about `x` within the cross-type tolerance.
-- [ ] T035 [US5] In `scripts/lib/goldenHashes.ts`, add `rig:file-dialogue@mid` and `rig:host-flip@mid`; add the
+- [X] T035 [US5] In `scripts/lib/goldenHashes.ts`, add `rig:file-dialogue@mid` and `rig:host-flip@mid`; add the
   dialogue to the whole-composition budget cases in `scripts/verify-gates.ts`; extend the `golden/CHANGES.md` row of
   T031 to name the 2 extra cases (9 added).
+  *Done 2026-12-20: the harness records every named case at quiet, mid and loud, so the five cases added 15
+  frames (row says 15 added). The composition case is twelve rigs at the caps, half flipped (6,073 ops, 57 ms).*
 
 ---
 
 ## Phase 8: Polish and cross-cutting
 
-- [ ] T036 [P] Write `docs/rig-files.md`: what a rig file is, the fields and caps, controls and pose presets, slots,
+- [X] T036 [P] Write `docs/rig-files.md`: what a rig file is, the fields and caps, controls and pose presets, slots,
   outline groups, colours and roles, declaring the asset, a complete worked example (the contract's minimal
   example), a two-character dialogue (facing with `flip`, turns with clips; contact is not yet possible, Issue #254),
   common mistakes (parent order, pivots, hands ending at the fingertips), and "draw original characters".
   Link it from the user guide's characters section and the site sidebar.
-- [ ] T037 [P] Regenerate the vocabulary record and site outputs (`npm run vocabulary`, `site:generate`,
+- [X] T037 [P] Regenerate the vocabulary record and site outputs (`npm run vocabulary`, `site:generate`,
   `loops:generate`, gallery) so `VOCABULARY.md`, `golden/vocabulary.json`, `docs/vocabulary.md` and the gallery show
   the new params; `site:check` passes.
-- [ ] T038 [P] Add a `CHANGELOG.md` entry under the next minor release (rig files; constitution 6.7.0; vocabulary 34).
-- [ ] T039 Model test (SC-008): give a model only `docs/rig-files.md` and `rigFileSchema()`, ask for a third original
+- [X] T038 [P] Add a `CHANGELOG.md` entry under the next minor release (rig files; constitution 6.7.0; vocabulary 34).
+- [X] T039 Model test (SC-008): give a model only `docs/rig-files.md` and `rigFileSchema()`, ask for a third original
   character; render it with the rabbit spec's motion; record the prompt, the number of attempts and the result in
   `specs/040-rig-files/quickstart.md` under "Results". Do not ship it unless it is original.
-- [ ] T040 Remove nothing from `research/040-vector-rig/`; add a line to its README pointing to `src/rigFile.ts`
+- [X] T040 Remove nothing from `research/040-vector-rig/`; add a line to its README pointing to `src/rigFile.ts`
   and `docs/rig-files.md` as the implementation.
+  *Done 2026-12-20: a fresh agent given only the guide and the schema wrote an original owl (14 bones, 29 parts)
+  that sanitised with no problems on the first attempt and played every pose preset and the mouth correctly. Its ten
+  questions about the guide (part line colour, group order, angle direction, phase units, box placement) were
+  answered in docs/rig-files.md.*
 - [ ] T041 Run `npm run verify` (at most 3 failed attempts, then stop and report); confirm against T001 that no
   existing reference hash moved; run `spec status --color=never`.
 - [ ] T042 Roadmap: through `/speckit.roadmap.write`, move item 040 to `in-progress` when implementation starts and

@@ -92,7 +92,7 @@
    "parent": "head",
    "sway": {
     "deg": 6,
-    "period": 1.7,
+    "period": 2,
     "phase": 0
    }
   },
@@ -106,7 +106,7 @@
    "rest": 38,
    "sway": {
     "deg": 10,
-    "period": 1.7,
+    "period": 2,
     "phase": 1.3
    }
   },
@@ -119,7 +119,7 @@
    "parent": "hip",
    "sway": {
     "deg": 14,
-    "period": 1.7,
+    "period": 2,
     "phase": 0.5
    }
   },
@@ -132,7 +132,7 @@
    "parent": "spine",
    "sway": {
     "deg": 9,
-    "period": 1.7,
+    "period": 2,
     "phase": 2
    }
   },

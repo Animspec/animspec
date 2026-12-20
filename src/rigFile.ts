@@ -285,8 +285,8 @@ export const RIG_POSE_PRESETS: Readonly<Record<string, Partial<Record<RigControl
   talk: { armR: -20, foreR: -30, armL: 15, foreL: 20 },
   point: { armR: -80 },
   shrug: { armR: -40, foreR: -80, armL: 40, foreL: 80 },
-  cheer: { armR: -160, armL: 160 },
-  wave: { armR: -150, foreR: -30 },
+  cheer: { armR: -120, foreR: -35, armL: 120, foreL: 35 },
+  wave: { armR: -110, foreR: -40 },
   present: { armR: -60, foreR: -20, armL: 60, foreL: 20 },
   reach: { armR: -120, foreR: 10 },
 };

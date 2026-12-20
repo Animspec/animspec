@@ -319,6 +319,13 @@ or a page:
 - Unknown letters and short rows read as off, oversized patterns are cut, malformed breaks
   are dropped; each is reported in `errors`, and the layer still renders.
 
+#### Rig files
+
+A `rig` layer can draw any vector character from a rig file (spec 040): bones, SVG path parts, eye and mouth
+shapes and colours, declared as an asset `{ "kind": "rig", "sha256": … }` and named with `rigAsset`. The character
+takes the shared poses, arm, head, lean and leg controls, talks, blinks, sways and breathes; `flip` mirrors it. See
+[Rig files](./rig-files.md) for the format, the controls and the limits.
+
 #### Images
 
 `image` (0.8.0) draws a declared image asset: art from an artist or an image model, placed,

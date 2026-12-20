@@ -76,7 +76,7 @@
    "parent": "head",
    "sway": {
     "deg": 14,
-    "period": 1.7,
+    "period": 2,
     "phase": 0.4
    }
   },

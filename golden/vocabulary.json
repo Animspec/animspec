@@ -167,8 +167,8 @@
     },
     {
       "version": 34,
-      "hash": "0748ec0a458eaa4c16acb00a3a67cf988ad06fad3e08f105163b60a73684ebef",
-      "summary": "rig gains rig files (spec 040): rigAsset names a declared rig asset; arm, forearm, hand, lean, leg, breathe and sway controls for rig files"
+      "hash": "a1758784c43a765b614d4e1f81b9e08842c092d59351ca2809e3aac67eea863e",
+      "summary": "rig gains rig files (spec 040): rigAsset names a declared rig asset; arm, forearm, hand, lean, leg, breathe and sway controls for rig files; flip mirrors any rig"
     }
   ],
   "current": {
@@ -1673,6 +1673,10 @@
             "min": 0,
             "max": 2,
             "default": 1
+          },
+          "flip": {
+            "type": "boolean",
+            "default": false
           }
         }
       },

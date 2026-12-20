@@ -9,6 +9,10 @@ import { validateAnimSpec, ANIMSPEC_JSON_SCHEMA } from "../src/specValidator";
 import { VOCABULARY_VERSION } from "../src/primitives/registry";
 import { registerPlugin } from "../src/plugins";
 import { GOOD } from "./fixtures/plugins/index";
+import { checkPathData, rigFileSchema, sanitizeRig } from "../src/rigFile";
+import { MALFORMED_RIGS } from "./fixtures/rigs/malformed";
+import { capRig } from "./fixtures/rigs/capRig";
+import fs from "fs";
 
 let failures = 0;
 function check(name: string, cond: boolean, detail = ""): void {
@@ -291,6 +295,26 @@ check("a rig layer naming an undeclared rig asset is dropped and reported", rigU
 check("a rig layer naming an image asset is dropped", rigSpecV({ pic: { sha256: SHA, width: 8, height: 8 } }, "pic").errors.includes('rig dropped (asset "pic" is not a declared rig asset)'));
 check("an image layer naming a rig asset is dropped", imgSpec({ bun: { kind: "rig", sha256: SHA } } as never, "bun").errors.includes('image dropped (asset "bun" is a rig file, not an image)'));
 check("a rig layer without rigAsset needs no asset", validateAnimSpec({ background: "black", layers: [{ type: "rig" }] }).errors.length === 0);
+
+// Rig files themselves (spec 040, SC-005): sanitizeRig never throws, skips what
+// it cannot use and names it; the SVG path tokenizer decides what parses.
+for (const c of MALFORMED_RIGS) {
+  let r: ReturnType<typeof sanitizeRig> | undefined;
+  let threw = "";
+  try { r = sanitizeRig(c.rig); } catch (e) { threw = (e as Error).message; }
+  const kept = r && (c.rigNull ? r.rig === null : r.rig !== null) && (c.bones === undefined || r.rig?.bones.length === c.bones) && (c.parts === undefined || r.rig?.parts.length === c.parts);
+  check(`malformed rig (${c.name}): reported, never thrown`, !threw && !!r && r.problems.includes(c.problem) && !!kept, threw || JSON.stringify({ problems: r?.problems.slice(0, 4), bones: r?.rig?.bones.length, parts: r?.rig?.parts.length }));
+}
+check("at least 10 malformed rigs are checked", MALFORMED_RIGS.length >= 10);
+const capped = sanitizeRig(capRig());
+check("the cap rig is at every cap and clean", capped.problems.length === 0 && capped.rig?.bones.length === 32 && capped.rig?.parts.length === 256 && capped.rig?.parts.reduce((a, q) => a + q.d.length, 0) === 32000, JSON.stringify(capped.problems.slice(0, 3)));
+check("the example rigs are clean", ["rabbit", "robot"].every((n) => sanitizeRig(JSON.parse(fs.readFileSync(new URL(`../examples/rigs/${n}.json`, import.meta.url), "utf8"))).problems.length === 0));
+check("sanitizeRig memoises by object", (() => { const o = capRig(); return sanitizeRig(o) === sanitizeRig(o); })());
+const goodPaths = ["M0 0 L10 10 Z", "m1,2l3,4", "M0 0 A10 10 0 1 1 20 0", "M0 0 a5 5 0 105 5", "M1e2 -3.5E-1 H4 V.5", "M0 0 C1 1 2 2 3 3 4 4 5 5 6 6", "M0 0 10 10 20 20", "M0 0 Q1 1 2 2 T4 4 S5 5 6 6 z m1 1 h1"];
+const badPaths = ["", "L0 0", "M", "M0", "M0 0 L1", "M0 0 X1 1", "M0 0 A1 1 0 2 1 2 2", "M0 0 L1 1 banana", "M0 0 L. 1", "M0 0 C1 1 2 2"];
+check("path tokenizer accepts valid SVG path data", goodPaths.every(checkPathData), goodPaths.filter((d) => !checkPathData(d)).join(" | "));
+check("path tokenizer rejects malformed path data", badPaths.every((d) => !checkPathData(d)), badPaths.filter(checkPathData).join(" | "));
+check("rigFileSchema names format 1 and the caps", (() => { const sc = rigFileSchema() as any; return sc.properties.format.const === 1 && sc.properties.parts.maxItems === 256 && sc.properties.bones.maxItems === 32; })());
 
 // 14. Plugin layers (spec 024): declared, registered, version-matched, typed.
 registerPlugin(GOOD);

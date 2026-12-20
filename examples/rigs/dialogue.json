@@ -1,0 +1,213 @@
+{
+  "background": "white",
+  "assets": {
+    "rabbit": {
+      "kind": "rig",
+      "sha256": "cd88e06f938d14a8cc0e2149246a51676a32eba2ca820dc8e23ee132bac38414"
+    },
+    "robot": {
+      "kind": "rig",
+      "sha256": "90278a0b16101323973c721c4768c97f84834bd69f3b415d735834e24e887fd6"
+    }
+  },
+  "sequence": [
+    {
+      "from": 0,
+      "to": 60,
+      "layers": [
+        {
+          "type": "rig",
+          "rigAsset": "rabbit",
+          "x": 0.3,
+          "y": 0.95,
+          "scale": 0.8,
+          "drive": "amplitude",
+          "bind": {
+            "breathe": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                0,
+                0.025
+              ]
+            },
+            "headAngle": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                -6,
+                6
+              ]
+            },
+            "armR": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                -110,
+                -10
+              ]
+            },
+            "foreR": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 1,
+              "out": [
+                -40,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "type": "rig",
+          "rigAsset": "robot",
+          "x": 0.7,
+          "y": 0.95,
+          "scale": 0.8,
+          "flip": true,
+          "drive": "none",
+          "bind": {
+            "breathe": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                0.025,
+                0
+              ]
+            },
+            "headAngle": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                6,
+                -6
+              ]
+            },
+            "armR": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                -10,
+                -110
+              ]
+            },
+            "foreR": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 1,
+              "out": [
+                0,
+                -40
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "from": 60,
+      "to": 120,
+      "layers": [
+        {
+          "type": "rig",
+          "rigAsset": "rabbit",
+          "x": 0.3,
+          "y": 0.95,
+          "scale": 0.8,
+          "drive": "none",
+          "bind": {
+            "breathe": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                0,
+                0.025
+              ]
+            },
+            "headAngle": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                -6,
+                6
+              ]
+            },
+            "armR": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                -110,
+                -10
+              ]
+            },
+            "foreR": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 1,
+              "out": [
+                -40,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "type": "rig",
+          "rigAsset": "robot",
+          "x": 0.7,
+          "y": 0.95,
+          "scale": 0.8,
+          "flip": true,
+          "drive": "amplitude",
+          "bind": {
+            "breathe": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                0.025,
+                0
+              ]
+            },
+            "headAngle": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                6,
+                -6
+              ]
+            },
+            "armR": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 2,
+              "out": [
+                -10,
+                -110
+              ]
+            },
+            "foreR": {
+              "from": "osc",
+              "wave": "sine",
+              "period": 1,
+              "out": [
+                0,
+                -40
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

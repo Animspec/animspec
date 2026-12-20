@@ -87,3 +87,9 @@ npx animspec render hello.json --signal <any .asft> --creative --plugin ./plugin
 ```
 
 The left panel of the GIF was rendered from Animspec/puppet's `examples/drawn/hello.json`.
+
+## Outcome
+
+Shipped in core as spec 040 (vocabulary 34) in `src/rigFile.ts`: the `rig` primitive draws rig files declared as assets. The format,
+controls and limits are in [docs/rig-files.md](../../docs/rig-files.md); the example characters are in
+[examples/rigs](../../examples/rigs). This folder stays as the record of the spike.

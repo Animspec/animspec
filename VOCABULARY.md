@@ -41,7 +41,7 @@ Current version: **34**
 | 31 | table-reveal x/w/y/h/fontSize and ellipsis cells, stat-callout captionWidth with a two-line wrap (#222); type-reveal fit none/shrink/wrap (#202); defaults reproduce every existing frame |
 | 32 | image loop repeat/once/pingpong for sprite sheets (#173); the default reproduces every existing frame |
 | 33 | halftone, burst and the pop profile |
-| 34 | rig gains rig files (spec 040): rigAsset names a declared rig asset; arm, forearm, hand, lean, leg, breathe and sway controls for rig files |
+| 34 | rig gains rig files (spec 040): rigAsset names a declared rig asset; arm, forearm, hand, lean, leg, breathe and sway controls for rig files; flip mirrors any rig |
 
 **57 primitives**: 25 core, 5 extended, 27 contrib, 0 legacy
 
@@ -471,6 +471,7 @@ No params.
 | `legL` | number | -60 – 60 | `0` | rig file: left leg swing, degrees |
 | `breathe` | number | 0 – 0.1 | `0` | rig file: vertical stretch of the bones the rig marks for breathing (bind it to an oscillator) |
 | `sway` | number | 0 – 2 | `1` | rig file: multiplier on the swing of ears, tails, antennas and cloth |
+| `flip` | boolean | true / false | `false` | mirror left to right about x, so two characters can face each other (any rig; poses keep their meaning) |
 
 ### `tetris`
 

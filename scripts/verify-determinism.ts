@@ -1569,6 +1569,51 @@ const CROSS_TYPE_TOLERANCE = 8;
   const spec = specFor("rabbit");
   check("rig: a missing rig object draws nothing", renderRig(spec, {}, 0) === empty);
   check("rig: a malformed rig object draws nothing and does not throw", renderRig(spec, { rabbit: { format: 7 } }, 0) === empty);
+
+  // US2: a control the rig does not map is ignored, and the rest still move.
+  const legless = JSON.parse(JSON.stringify(rigFile("rabbit"))) as { bones: Array<{ control?: string }> };
+  for (const b of legless.bones) if (b.control === "legR" || b.control === "legL") delete b.control;
+  const pose = (assets: Record<string, object>, extra: Record<string, unknown>) => renderRig({ background: "white", assets: spec.assets, layers: [{ type: "rig", rigAsset: "rabbit", y: 0.95, scale: 0.9, drive: "none", sway: 0, ...extra }] }, assets, 10);
+  check("rig: an unmapped control changes nothing", pose({ rabbit: legless }, {}) === pose({ rabbit: legless }, { legR: 40, legL: -40 }));
+  check("rig: the mapped controls still move a rig with unmapped ones", pose({ rabbit: legless }, {}) !== pose({ rabbit: legless }, { armL: 90 }));
+
+  // US5: flip mirrors a rig about its x; flip off draws as before.
+  const pixels = (spec2: unknown, assets: Record<string, object>, i: number) => {
+    const c = createCanvas(RW, RH);
+    const ctx = c.getContext("2d");
+    drawSpec(ctx as never, { width: RW, height: RH }, frameAt(i), validateAnimSpec(spec2).spec as never, { reducedFlicker: true, creative: true, seed: 0, assets } as never);
+    return ctx.getImageData(0, 0, RW, RH).data;
+  };
+  for (const name of ["rabbit", "robot"]) {
+    const one = (flip: boolean) => ({ background: "white", assets: specFor(name).assets, layers: [{ type: "rig", rigAsset: name, x: 0.5, y: 0.95, scale: 0.9, drive: "none", sway: 0, pose: "point", flip }] });
+    const a = pixels(one(false), { [name]: rigFile(name) }, 10), b = pixels(one(true), { [name]: rigFile(name) }, 10);
+    let off = 0, diff = 0;
+    for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
+      const i = (y * RW + x) * 4, j = (y * RW + (RW - 1 - x)) * 4;
+      if (Math.abs(a[i] - b[j]) + Math.abs(a[i + 1] - b[j + 1]) + Math.abs(a[i + 2] - b[j + 2]) > 24) off++;
+      if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) diff++;
+    }
+    check(`rig ${name}: flip mirrors the character (≤ 0.5% of pixels off the mirror image)`, diff > 0 && off <= RW * RH * 0.005, `${off} off, ${diff} changed`);
+  }
+  check("rig: flip false draws exactly what no flip draws", renderRig({ ...spec, layers: spec.layers.map((l: object) => ({ ...l, flip: false })) }, { rabbit: rigFile("rabbit") }, 33) === renderRig(spec, { rabbit: rigFile("rabbit") }, 33));
+
+  // US5: the two-character dialogue (examples/rigs/dialogue.json).
+  const dialogue = JSON.parse(fs.readFileSync(new URL("../examples/rigs/dialogue.json", import.meta.url), "utf8")) as Record<string, any>;
+  const both = () => ({ rabbit: rigFile("rabbit"), robot: rigFile("robot") });
+  const d1 = Array.from({ length: 120 }, (_, i) => renderRig(dialogue, both(), i));
+  const d2 = Array.from({ length: 120 }, (_, i) => renderRig(dialogue, both(), i));
+  check("dialogue: 120 frames render identically twice", d1.every((h, i) => h === d2[i]));
+  check("dialogue: frames 50-69 rendered alone (across the cut) match the full render", Array.from({ length: 20 }, (_, k) => renderRig(dialogue, both(), 50 + k)).every((h, k) => h === d1[50 + k]));
+  // Who talks: in each clip only the speaker's half of the frame follows the level.
+  const half = (i: number, amp: number, left: boolean) => {
+    const c = createCanvas(RW, RH);
+    const ctx = c.getContext("2d");
+    const f = { ...frameAt(i), amplitude: amp } as SignalFrame;
+    drawSpec(ctx as never, { width: RW, height: RH }, f, validateAnimSpec(dialogue).spec as never, { reducedFlicker: true, creative: true, seed: 0, assets: both() } as never);
+    return crypto.createHash("sha256").update(ctx.getImageData(left ? 0 : RW / 2, 0, RW / 2, RH).data).digest("hex");
+  };
+  check("dialogue: in the first clip the rabbit talks and the robot listens", half(20, 0, true) !== half(20, 0.9, true) && half(20, 0, false) === half(20, 0.9, false));
+  check("dialogue: in the second clip the robot talks and the rabbit listens", half(80, 0, false) !== half(80, 0.9, false) && half(80, 0, true) === half(80, 0.9, true));
 }
 
 if (failures > 0) {

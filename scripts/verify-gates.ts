@@ -27,6 +27,9 @@ import { checkIconData } from "./generate-icons";
 import { COMPOSITE_SPECS, goldenFrames } from "./lib/goldenHashes";
 import { validateAnimSpec } from "../src/specValidator";
 import { createCanvas } from "@napi-rs/canvas";
+import { sanitizeRig } from "../src/rigFile";
+import { MAX_MILLISECONDS, MAX_OPERATIONS } from "../verify/core";
+import { capRig } from "./fixtures/rigs/capRig";
 import { drawSpec, type AnimSpec } from "../src/specInterpreter";
 
 /** A gate takes the primitive definitions and returns one or more results per primitive. */
@@ -285,11 +288,46 @@ const compositionFails: string[] = [];
   console.log(`  info  composition per 1080p frame: ${report.join("; ")}`);
 }
 
+// ---- rig file at the caps (spec 040, SC-004) -----------------------------------
+//
+// The per-primitive budget measures the rig primitive's default layer (a
+// built-in rig). A rig file can be far heavier, so a generated rig at every
+// cap of format 1 (32 bones, 256 parts, 32,000 path characters) is held to
+// the same per-primitive limits: 3,000 operations and 50 ms at 1920x1080.
+const rigCapFails: string[] = [];
+{
+  const sha = "0".repeat(64);
+  const spec = validateAnimSpec({ background: "black", assets: { cap: { kind: "rig", sha256: sha } }, layers: [{ type: "rig", rigAsset: "cap", scale: 1, y: 1, breathe: 0.05, mouthOpen: 0.6 }] });
+  const capped = sanitizeRig(capRig());
+  if (!spec.spec || !capped.rig || capped.problems.length > 0) rigCapFails.push(`cap rig does not validate (${[...spec.errors, ...capped.problems].join("; ")})`);
+  else {
+    for (const creative of [true, false]) {
+      const m = measureCompositionBudget(spec.spec, { creative, assets: { cap: capRig() } });
+      const mode = creative ? "creative" : "palette";
+      if (m.operations > MAX_OPERATIONS) rigCapFails.push(`${mode}: ${m.operations} ops (allowed ≤ ${MAX_OPERATIONS})`);
+      if (m.milliseconds > MAX_MILLISECONDS) rigCapFails.push(`${mode}: ${m.milliseconds.toFixed(1)} ms (allowed ≤ ${MAX_MILLISECONDS})`);
+      console.log(`  info  rig file at the caps (${mode}): ${m.operations} ops, ${m.milliseconds.toFixed(1)} ms per 1080p frame`);
+    }
+  }
+  // Spec 040 (US5): a scene of twelve characters at the caps, half of them
+  // flipped, against the whole-composition limits.
+  const crowd = validateAnimSpec({ background: "white", assets: { cap: { kind: "rig", sha256: sha } }, layers: Array.from({ length: 12 }, (_, i) => ({ type: "rig", rigAsset: "cap", x: (i + 0.5) / 12, y: 1, scale: 0.5, flip: i % 2 === 1, pose: ["talk", "wave", "cheer", "shrug"][i % 4] })) });
+  if (!crowd.spec) rigCapFails.push(`twelve-rig scene does not validate (${crowd.errors.join("; ")})`);
+  else {
+    const m = measureCompositionBudget(crowd.spec, { creative: true, assets: { cap: capRig() } });
+    if (m.operations > MAX_COMPOSITION_OPERATIONS) rigCapFails.push(`twelve rigs at the caps: ${m.operations} ops (allowed ≤ ${MAX_COMPOSITION_OPERATIONS})`);
+    if (m.milliseconds > MAX_COMPOSITION_MILLISECONDS) rigCapFails.push(`twelve rigs at the caps: ${m.milliseconds.toFixed(1)} ms (allowed ≤ ${MAX_COMPOSITION_MILLISECONDS})`);
+    console.log(`  info  twelve rig files at the caps in one scene: ${m.operations} ops, ${m.milliseconds.toFixed(1)} ms per 1080p frame`);
+  }
+  for (const f of rigCapFails) console.error(`  FAIL  rig-cap  ${f}`);
+  console.log(`  ${rigCapFails.length === 0 ? "ok  " : "FAIL"}  rig file at the caps (≤ ${MAX_OPERATIONS} ops, ≤ ${MAX_MILLISECONDS} ms)`);
+}
+
 // ---- summary ---------------------------------------------------------------
 
 const cleanCount = PRIMITIVES.length - new Set(failures.map((f) => f.primitive)).size;
 console.log(`\n${cleanCount}/${PRIMITIVES.length} primitives pass every gate`);
-const totalFails = preFlightFails.length + failures.length + compositionFails.length;
+const totalFails = preFlightFails.length + failures.length + compositionFails.length + rigCapFails.length;
 if (totalFails > 0) {
   console.error(`vetting gates FAILED (${totalFails} result(s))`);
   process.exit(1);
