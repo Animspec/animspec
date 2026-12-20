@@ -1,16 +1,16 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: 1.2.0 → 1.3.0
-Bump rationale: MINOR — a new planned spec (040).
+Version change: 1.3.0 → 1.3.1
+Bump rationale: PATCH — a status transition and a spec pointer on an existing entry.
 
 Changes this revision:
-  - Added spec 040 — Filled, role-coloured vector rigs, status planned, depending on 039, linking Issue #248
+  - 038: status planned → specced; Spec dir specs/038-puppet-mesh (first spec, for Issue #250)
 
-Specs affected: 040
+Specs affected: 038
 Open questions added/resolved: none
 
-Notes: 1.2.0 added 039 (group layer, Issue #249) and made 037 depend on it. 1.1.1 linked Issue #247 to 035. 1.1.0 added 038 (Puppet plugin, plugin tier). 1.0.0 added this report and the Version footer to the hand-written roadmap from commit 190703e.
+Notes: 1.3.0 added 040; 1.2.0 added 039 and made 037 depend on it; 1.1.1 linked Issue #247 to 035; 1.1.0 added 038; 1.0.0 added this report and the Version footer.
 -->
 
 # animspec roadmap
@@ -306,11 +306,12 @@ Statuses follow the spec-status vocabulary. `implemented` here means released in
 - Addresses: [Issue #95](https://github.com/tosin2013/animspec/issues/95)
 - Notes: specs/ROADMAP.md: "after the 50-primitive LLM evaluation" (#95). Not started.
 
-### 038 — Puppet plugin (plugin tier) [status: planned]
+### 038 — Puppet plugin (plugin tier) [status: specced]
 - Description: A plugin-tier puppet that bends a declared image asset with bones (`ext:puppet/mesh` through the 024 plugin slot), with parts and draw order, swap slots, a rig file per character, bone attachments and lag chains.
 - Outcome: Painted character art can act through a plugin, and repeat renders are byte-identical.
 - Scope: The plugin and its proposals; documenting that plugins receive image assets through the sixth draw argument.
 - Scope (out): Puppet or image warping in core, per the 2026-12-02 decision; core stays pen trace and vector.
+- Spec dir: specs/038-puppet-mesh
 - Depends on: 024
 - Addresses: [Issue #250](https://github.com/tosin2013/animspec/issues/250), [Issue #251](https://github.com/tosin2013/animspec/issues/251), [Issue #252](https://github.com/tosin2013/animspec/issues/252), [Issue #253](https://github.com/tosin2013/animspec/issues/253), [Issue #254](https://github.com/tosin2013/animspec/issues/254), [Issue #255](https://github.com/tosin2013/animspec/issues/255)
 - Notes: From the 2026-12-14 tests (prototype plugin of about 60 lines). Issue #255 is parked until a test shows frames 100–120 rendered alone match a full render; lag must be a pure function of the pose history. No spec yet.
@@ -333,4 +334,4 @@ Statuses follow the spec-status vocabulary. `implemented` here means released in
 
 ---
 
-**Version**: 1.3.0 | **Ratified**: 2026-12-20 | **Last Amended**: 2026-12-20
+**Version**: 1.3.1 | **Ratified**: 2026-12-20 | **Last Amended**: 2026-12-20
