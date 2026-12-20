@@ -5,6 +5,8 @@
  * draws is injected, so the same code serves any checkout or build.
  */
 
+import { RIG_PROBE } from "./rigFixtures.js";
+
 export type Frame = {
   index: number; t: number; values: Float64Array; spectrum: Float64Array;
   amplitude: number; energy: number; labels?: string[];
@@ -18,8 +20,8 @@ export type Frame = {
  * is crisp pixel art, `photo` gradients, `alpha` has transparency.
  */
 type CanvasLike = { getContext(kind: "2d"): unknown; width: number; height: number };
-const ASSET_CACHE = new WeakMap<object, Record<string, CanvasLike>>();
-export function goldenAssets(createCanvas: (w: number, h: number) => { getContext(kind: "2d"): unknown }): Record<string, CanvasLike> {
+const ASSET_CACHE = new WeakMap<object, Record<string, CanvasLike | object>>();
+export function goldenAssets(createCanvas: (w: number, h: number) => { getContext(kind: "2d"): unknown }): Record<string, CanvasLike | object> {
   const hit = ASSET_CACHE.get(createCanvas);
   if (hit) return hit;
   const make = (w: number, h: number, paint: (c: any) => void) => { const cv = createCanvas(w, h) as CanvasLike; paint(cv.getContext("2d")); return cv; };
@@ -51,7 +53,8 @@ export function goldenAssets(createCanvas: (w: number, h: number) => { getContex
       c.fillStyle = "#ffffff"; c.fillRect(i * 16 + 2 + 3 * i, 10, 4, 4);
     });
   });
-  const out = { main, tile, photo, alpha, sheet };
+  // Spec 040: `rigprobe`, the in-code rig file (the `rigAsset` gate example).
+  const out = { main, tile, photo, alpha, sheet, rigprobe: RIG_PROBE };
   ASSET_CACHE.set(createCanvas, out);
   return out;
 }

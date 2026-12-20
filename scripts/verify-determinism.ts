@@ -1528,6 +1528,94 @@ const CROSS_TYPE_TOLERANCE = 8;
   check("pose: 14 actions repeat on their listed cycle", offCycle.length === 0, offCycle.join(", "));
 }
 
+// ---- rig files (spec 040) ----------------------------------------------------
+// A character drawn from a rig file: repeat renders identical, frames rendered
+// alone equal the full render, and the shared motion (arm, blink, mouth) acts.
+{
+  console.log("\nrig files (spec 040)");
+  const RW = 320, RH = 320;
+  const rigFile = (name: string) => JSON.parse(fs.readFileSync(new URL(`../examples/rigs/${name}.json`, import.meta.url), "utf8")) as object;
+  const specFor = (name: string) => JSON.parse(fs.readFileSync(new URL(`../examples/rigs/${name}-spec.json`, import.meta.url), "utf8")) as Record<string, any>;
+  // A syllable-like level, closed form in the frame index.
+  const level = (i: number) => Math.min(1, Math.max(0, Math.sin(2 * Math.PI * 3.1 * (i / 30)) * (0.55 + 0.45 * Math.sin(2 * Math.PI * 0.4 * (i / 30) + 1))));
+  const frameAt = (i: number): SignalFrame => ({ index: i, t: i / 30, values: new Float64Array(16).fill(level(i)), spectrum: new Float64Array(16).fill(level(i) / 2), amplitude: level(i), energy: level(i) } as SignalFrame);
+  const renderRig = (spec: unknown, assets: Record<string, object>, i: number, creative = true, validate = true): string => {
+    const c = createCanvas(RW, RH);
+    const ctx = c.getContext("2d");
+    const drawn = validate ? validateAnimSpec(spec).spec : spec;
+    drawSpec(ctx as never, { width: RW, height: RH }, frameAt(i), drawn as never, { reducedFlicker: true, creative, seed: 0, assets } as never);
+    return crypto.createHash("sha256").update(ctx.getImageData(0, 0, RW, RH).data).digest("hex");
+  };
+  for (const name of ["rabbit", "robot"]) {
+    const spec = specFor(name);
+    const full1 = Array.from({ length: 120 }, (_, i) => renderRig(spec, { [name]: rigFile(name) }, i));
+    const full2 = Array.from({ length: 120 }, (_, i) => renderRig(spec, { [name]: rigFile(name) }, i));
+    check(`rig ${name}: 120 frames render identically twice`, full1.every((h, i) => h === full2[i]));
+    // Frames 100..119 alone, from a freshly parsed rig file and a fresh spec.
+    const alone = Array.from({ length: 20 }, (_, k) => renderRig(specFor(name), { [name]: rigFile(name) }, 100 + k));
+    check(`rig ${name}: frames 100-119 rendered alone match the full render`, alone.every((h, k) => h === full1[100 + k]));
+    check(`rig ${name}: the clip moves (at least 100 distinct frames of 120)`, new Set(full1).size >= 100, `${new Set(full1).size}`);
+    // The shared motion, each mechanism alone (no binds, no signal drive).
+    const still = (extra: Record<string, unknown>, i = 10) => renderRig({ ...spec, layers: [{ type: "rig", rigAsset: name, x: 0.5, y: 0.95, scale: 0.9, drive: "none", ...extra }] }, { [name]: rigFile(name) }, i);
+    check(`rig ${name}: the right arm control moves the character`, still({}) !== still({ armR: -120 }));
+    check(`rig ${name}: a pose preset moves the character`, still({}) !== still({ pose: "wave" }));
+    check(`rig ${name}: the seeded blink closes the eyes (frame 55 differs from frame 10)`, still({ sway: 0 }, 55) !== still({ sway: 0 }, 10));
+    const mouths = new Set([0, 0.3, 0.8].map((m) => still({ mouthOpen: m, sway: 0 })));
+    check(`rig ${name}: three mouth values give three mouth shapes`, mouths.size === 3, `${mouths.size}`);
+    check(`rig ${name}: palette mode differs from creative mode`, renderRig(spec, { [name]: rigFile(name) }, 10, false) !== full1[10]);
+  }
+  // A rig layer naming a rig the host did not supply draws nothing; so does a malformed rig.
+  const empty = renderRig({ background: "white", layers: [] }, {}, 0, true, false);
+  const spec = specFor("rabbit");
+  check("rig: a missing rig object draws nothing", renderRig(spec, {}, 0) === empty);
+  check("rig: a malformed rig object draws nothing and does not throw", renderRig(spec, { rabbit: { format: 7 } }, 0) === empty);
+
+  // US2: a control the rig does not map is ignored, and the rest still move.
+  const legless = JSON.parse(JSON.stringify(rigFile("rabbit"))) as { bones: Array<{ control?: string }> };
+  for (const b of legless.bones) if (b.control === "legR" || b.control === "legL") delete b.control;
+  const pose = (assets: Record<string, object>, extra: Record<string, unknown>) => renderRig({ background: "white", assets: spec.assets, layers: [{ type: "rig", rigAsset: "rabbit", y: 0.95, scale: 0.9, drive: "none", sway: 0, ...extra }] }, assets, 10);
+  check("rig: an unmapped control changes nothing", pose({ rabbit: legless }, {}) === pose({ rabbit: legless }, { legR: 40, legL: -40 }));
+  check("rig: the mapped controls still move a rig with unmapped ones", pose({ rabbit: legless }, {}) !== pose({ rabbit: legless }, { armL: 90 }));
+
+  // US5: flip mirrors a rig about its x; flip off draws as before.
+  const pixels = (spec2: unknown, assets: Record<string, object>, i: number) => {
+    const c = createCanvas(RW, RH);
+    const ctx = c.getContext("2d");
+    drawSpec(ctx as never, { width: RW, height: RH }, frameAt(i), validateAnimSpec(spec2).spec as never, { reducedFlicker: true, creative: true, seed: 0, assets } as never);
+    return ctx.getImageData(0, 0, RW, RH).data;
+  };
+  for (const name of ["rabbit", "robot"]) {
+    const one = (flip: boolean) => ({ background: "white", assets: specFor(name).assets, layers: [{ type: "rig", rigAsset: name, x: 0.5, y: 0.95, scale: 0.9, drive: "none", sway: 0, pose: "point", flip }] });
+    const a = pixels(one(false), { [name]: rigFile(name) }, 10), b = pixels(one(true), { [name]: rigFile(name) }, 10);
+    let off = 0, diff = 0;
+    for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
+      const i = (y * RW + x) * 4, j = (y * RW + (RW - 1 - x)) * 4;
+      if (Math.abs(a[i] - b[j]) + Math.abs(a[i + 1] - b[j + 1]) + Math.abs(a[i + 2] - b[j + 2]) > 24) off++;
+      if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) diff++;
+    }
+    check(`rig ${name}: flip mirrors the character (≤ 0.5% of pixels off the mirror image)`, diff > 0 && off <= RW * RH * 0.005, `${off} off, ${diff} changed`);
+  }
+  check("rig: flip false draws exactly what no flip draws", renderRig({ ...spec, layers: spec.layers.map((l: object) => ({ ...l, flip: false })) }, { rabbit: rigFile("rabbit") }, 33) === renderRig(spec, { rabbit: rigFile("rabbit") }, 33));
+
+  // US5: the two-character dialogue (examples/rigs/dialogue.json).
+  const dialogue = JSON.parse(fs.readFileSync(new URL("../examples/rigs/dialogue.json", import.meta.url), "utf8")) as Record<string, any>;
+  const both = () => ({ rabbit: rigFile("rabbit"), robot: rigFile("robot") });
+  const d1 = Array.from({ length: 120 }, (_, i) => renderRig(dialogue, both(), i));
+  const d2 = Array.from({ length: 120 }, (_, i) => renderRig(dialogue, both(), i));
+  check("dialogue: 120 frames render identically twice", d1.every((h, i) => h === d2[i]));
+  check("dialogue: frames 50-69 rendered alone (across the cut) match the full render", Array.from({ length: 20 }, (_, k) => renderRig(dialogue, both(), 50 + k)).every((h, k) => h === d1[50 + k]));
+  // Who talks: in each clip only the speaker's half of the frame follows the level.
+  const half = (i: number, amp: number, left: boolean) => {
+    const c = createCanvas(RW, RH);
+    const ctx = c.getContext("2d");
+    const f = { ...frameAt(i), amplitude: amp } as SignalFrame;
+    drawSpec(ctx as never, { width: RW, height: RH }, f, validateAnimSpec(dialogue).spec as never, { reducedFlicker: true, creative: true, seed: 0, assets: both() } as never);
+    return crypto.createHash("sha256").update(ctx.getImageData(left ? 0 : RW / 2, 0, RW / 2, RH).data).digest("hex");
+  };
+  check("dialogue: in the first clip the rabbit talks and the robot listens", half(20, 0, true) !== half(20, 0.9, true) && half(20, 0, false) === half(20, 0.9, false));
+  check("dialogue: in the second clip the robot talks and the rabbit listens", half(80, 0, false) !== half(80, 0.9, false) && half(80, 0, true) === half(80, 0.9, true));
+}
+
 if (failures > 0) {
   console.error(`\ndeterminism gate FAILED (${failures} check(s))`);
   process.exit(1);

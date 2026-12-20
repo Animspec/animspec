@@ -16,7 +16,8 @@ Shared: id matches the role-name pattern; at most 32 assets of all kinds; sorted
 | `format` | `1` | other values: the whole file is rejected |
 | `box` | `[w, h]` | design box in units, 16…4,096 each; the rest pose is drawn in it, feet on its bottom edge |
 | `ink` | colour name | outline colour; missing or unknown: `fg` role, black hex |
-| `colours` | map name → Colour | at most 16; names match the role-name pattern |
+| `line` | number | default outline width for parts, 0…32 (default 4) |
+| `colours` | map name → Colour | at most 16; names are letters, digits, `_` and `-` |
 | `bones` | Bone[] | at most 32; parents listed before children |
 | `parts` | Part[] | at most 256; path data ≤ 4,000 chars each, ≤ 32,000 in all |
 
@@ -28,7 +29,7 @@ Shared: id matches the role-name pattern; at most 32 assets of all kinds; sorted
 
 | Field | Type | Rules |
 |---|---|---|
-| `name` | string | role-name pattern, unique |
+| `name` | string | letters, digits, `_` and `-`, starting with a letter, at most 32; unique |
 | `parent` | bone name | optional; must be an earlier bone, else the bone and its descendants are skipped |
 | `pivot` | `[x, y]` | inside the box (±50% margin) |
 | `control` | Control | optional; each control used by at most one bone (first wins) |
@@ -46,7 +47,7 @@ Control: `armR`, `foreR`, `handR`, `armL`, `foreL`, `handL`, `head`, `lean`, `le
 | `d` | SVG path data | checked by the path tokenizer, else skipped |
 | `z` | number | draw order, −1,000…1,000; ties keep file order |
 | `fill` | colour name | optional (no fill); unknown name: `fg` |
-| `line` | number | outline width in units, 0…32 (0: no outline) |
+| `line` | number | outline width in units, 0…32 (0: no outline); default the file's `line` |
 | `group` | string | optional outline group |
 | `slot` / `state` | `eyes`: `open`/`closed`; `mouth`: `closed`/`open`/`wide` | other values: the part is skipped |
 

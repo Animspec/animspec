@@ -1,0 +1,527 @@
+{
+ "format": 1,
+ "box": [
+  600,
+  800
+ ],
+ "ink": "ink",
+ "line": 5,
+ "colours": {
+  "ink": {
+   "hex": "#3a2a22",
+   "role": "fg"
+  },
+  "fur": {
+   "hex": "#d99a5b",
+   "role": "bg"
+  },
+  "fur2": {
+   "hex": "#a8693a",
+   "role": "fg"
+  },
+  "cream": {
+   "hex": "#f6e3c4",
+   "role": "bg"
+  },
+  "pink": {
+   "hex": "#f2a7a8",
+   "role": "bg"
+  },
+  "eyeW": {
+   "hex": "#ffffff",
+   "role": "bg"
+  },
+  "iris": {
+   "hex": "#3f8f6b",
+   "role": "accent"
+  },
+  "nose": {
+   "hex": "#e57d84",
+   "role": "accent"
+  },
+  "mouthIn": {
+   "hex": "#6b2730",
+   "role": "accent"
+  },
+  "tongue": {
+   "hex": "#e07a80",
+   "role": "bg"
+  },
+  "scarf": {
+   "hex": "#2f8f9d",
+   "role": "bg"
+  },
+  "scarf2": {
+   "hex": "#23707b",
+   "role": "fg"
+  }
+ },
+ "bones": [
+  {
+   "name": "hip",
+   "pivot": [
+    300,
+    600
+   ],
+   "control": "lean"
+  },
+  {
+   "name": "spine",
+   "pivot": [
+    300,
+    600
+   ],
+   "parent": "hip",
+   "stretch": true
+  },
+  {
+   "name": "head",
+   "pivot": [
+    300,
+    390
+   ],
+   "parent": "spine",
+   "control": "head"
+  },
+  {
+   "name": "earL",
+   "pivot": [
+    262,
+    206
+   ],
+   "parent": "head",
+   "sway": {
+    "deg": 6,
+    "period": 2,
+    "phase": 0
+   }
+  },
+  {
+   "name": "earR",
+   "pivot": [
+    338,
+    206
+   ],
+   "parent": "head",
+   "rest": 38,
+   "sway": {
+    "deg": 10,
+    "period": 2,
+    "phase": 1.3
+   }
+  },
+  {
+   "name": "tail",
+   "pivot": [
+    400,
+    605
+   ],
+   "parent": "hip",
+   "sway": {
+    "deg": 14,
+    "period": 2,
+    "phase": 0.5
+   }
+  },
+  {
+   "name": "scarfTail",
+   "pivot": [
+    341,
+    400
+   ],
+   "parent": "spine",
+   "sway": {
+    "deg": 9,
+    "period": 2,
+    "phase": 2
+   }
+  },
+  {
+   "name": "armL",
+   "pivot": [
+    232,
+    430
+   ],
+   "parent": "spine",
+   "control": "armL"
+  },
+  {
+   "name": "foreL",
+   "pivot": [
+    205,
+    500
+   ],
+   "parent": "armL",
+   "control": "foreL"
+  },
+  {
+   "name": "handL",
+   "pivot": [
+    193,
+    562
+   ],
+   "parent": "foreL",
+   "control": "handL"
+  },
+  {
+   "name": "armR",
+   "pivot": [
+    368,
+    430
+   ],
+   "parent": "spine",
+   "control": "armR"
+  },
+  {
+   "name": "foreR",
+   "pivot": [
+    395,
+    500
+   ],
+   "parent": "armR",
+   "control": "foreR"
+  },
+  {
+   "name": "handR",
+   "pivot": [
+    407,
+    562
+   ],
+   "parent": "foreR",
+   "control": "handR"
+  },
+  {
+   "name": "legL",
+   "pivot": [
+    250,
+    650
+   ],
+   "parent": "hip",
+   "control": "legL"
+  },
+  {
+   "name": "legR",
+   "pivot": [
+    350,
+    650
+   ],
+   "parent": "hip",
+   "control": "legR"
+  }
+ ],
+ "parts": [
+  {
+   "bone": "tail",
+   "d": "M 392 610 C 380 585 400 568 418 576 C 430 560 456 572 452 592 C 470 600 462 628 444 630 C 440 648 412 648 406 634 C 388 638 380 620 392 610 Z",
+   "z": 10,
+   "fill": "cream"
+  },
+  {
+   "bone": "earL",
+   "d": "M 240 212 C 204 140 214 52 250 30 C 284 52 294 140 282 212 Z",
+   "z": 15,
+   "fill": "fur"
+  },
+  {
+   "bone": "earL",
+   "d": "M 249 196 C 229 142 235 78 252 60 C 268 80 274 142 271 196 Z",
+   "z": 16,
+   "fill": "pink",
+   "line": 3
+  },
+  {
+   "bone": "earR",
+   "d": "M 360.0 212 C 396.0 140 386.0 52 350.0 30 C 316.0 52 306.0 140 318.0 212 Z",
+   "z": 15,
+   "fill": "fur"
+  },
+  {
+   "bone": "earR",
+   "d": "M 351.0 196 C 371.0 142 365.0 78 348.0 60 C 332.0 80 326.0 142 329.0 196 Z",
+   "z": 16,
+   "fill": "pink",
+   "line": 3
+  },
+  {
+   "bone": "legL",
+   "d": "M 188 702 C 188 662 300 660 300 700 C 300 736 188 738 188 702 Z",
+   "z": 20,
+   "fill": "fur"
+  },
+  {
+   "bone": "legL",
+   "d": "M 214 706 C 214 690 274 690 274 706 C 274 720 214 720 214 706 Z",
+   "z": 21,
+   "fill": "cream",
+   "line": 3
+  },
+  {
+   "bone": "legR",
+   "d": "M 412.0 702 C 412.0 662 300.0 660 300.0 700 C 300.0 736 412.0 738 412.0 702 Z",
+   "z": 20,
+   "fill": "fur"
+  },
+  {
+   "bone": "legR",
+   "d": "M 386.0 706 C 386.0 690 326.0 690 326.0 706 C 326.0 720 386.0 720 386.0 706 Z",
+   "z": 21,
+   "fill": "cream",
+   "line": 3
+  },
+  {
+   "bone": "spine",
+   "d": "M 300 370 C 382 370 410 470 420 560 C 430 642 380 682 300 682 C 220 682 170 642 180 560 C 190 470 218 370 300 370 Z",
+   "z": 30,
+   "fill": "fur"
+  },
+  {
+   "bone": "spine",
+   "d": "M 300 452 C 350 452 372 520 372 580 C 372 640 340 664 300 664 C 260 664 228 640 228 580 C 228 520 250 452 300 452 Z",
+   "z": 31,
+   "fill": "cream",
+   "line": 3
+  },
+  {
+   "bone": "scarfTail",
+   "d": "M 328 398 L 354 398 L 366 502 L 340 508 Z",
+   "z": 48,
+   "fill": "scarf"
+  },
+  {
+   "bone": "scarfTail",
+   "d": "M 335 452 L 360 449 L 362 470 L 337 473 Z",
+   "z": 49,
+   "fill": "scarf2",
+   "line": 3
+  },
+  {
+   "bone": "head",
+   "d": "M 196 318 L 168 330 L 192 342 L 170 358 L 202 352 Z",
+   "z": 39,
+   "fill": "fur"
+  },
+  {
+   "bone": "head",
+   "d": "M 404.0 318 L 432.0 330 L 408.0 342 L 430.0 358 L 398.0 352 Z",
+   "z": 39,
+   "fill": "fur"
+  },
+  {
+   "bone": "head",
+   "d": "M 300 178 C 382 178 412 240 412 300 C 412 362 372 402 300 402 C 228 402 188 362 188 300 C 188 240 218 178 300 178 Z",
+   "z": 40,
+   "fill": "fur"
+  },
+  {
+   "bone": "head",
+   "d": "M 300 302 C 346 302 366 326 366 346 C 366 372 336 386 300 386 C 264 386 234 372 234 346 C 234 326 254 302 300 302 Z",
+   "z": 41,
+   "fill": "cream",
+   "line": 3
+  },
+  {
+   "bone": "head",
+   "d": "M 248.8 336 a 3.2 3.2 0 1 0 6.4 0 a 3.2 3.2 0 1 0 -6.4 0 Z M 260.8 347 a 3.2 3.2 0 1 0 6.4 0 a 3.2 3.2 0 1 0 -6.4 0 Z M 243.8 351 a 3.2 3.2 0 1 0 6.4 0 a 3.2 3.2 0 1 0 -6.4 0 Z M 351.2 336 a 3.2 3.2 0 1 1 -6.4 0 a 3.2 3.2 0 1 1 6.4 0 Z M 339.2 347 a 3.2 3.2 0 1 1 -6.4 0 a 3.2 3.2 0 1 1 6.4 0 Z M 356.2 351 a 3.2 3.2 0 1 1 -6.4 0 a 3.2 3.2 0 1 1 6.4 0 Z",
+   "z": 42,
+   "fill": "fur2",
+   "line": 0
+  },
+  {
+   "bone": "head",
+   "d": "M 234 270 a 26 32 0 1 0 52 0 a 26 32 0 1 0 -52 0 Z M 314 270 a 26 32 0 1 0 52 0 a 26 32 0 1 0 -52 0 Z",
+   "z": 43,
+   "fill": "eyeW",
+   "line": 4,
+   "slot": "eyes",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 247 277 a 15 17 0 1 0 30 0 a 15 17 0 1 0 -30 0 Z M 327 277 a 15 17 0 1 0 30 0 a 15 17 0 1 0 -30 0 Z",
+   "z": 44,
+   "fill": "iris",
+   "line": 0,
+   "slot": "eyes",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 255 279 a 8 9 0 1 0 16 0 a 8 9 0 1 0 -16 0 Z M 335 279 a 8 9 0 1 0 16 0 a 8 9 0 1 0 -16 0 Z",
+   "z": 45,
+   "fill": "ink",
+   "line": 0,
+   "slot": "eyes",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 252.5 269 a 4.5 4.5 0 1 0 9.0 0 a 4.5 4.5 0 1 0 -9.0 0 Z M 332.5 269 a 4.5 4.5 0 1 0 9.0 0 a 4.5 4.5 0 1 0 -9.0 0 Z M 266 288 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 346 288 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z",
+   "z": 46,
+   "fill": "eyeW",
+   "line": 0,
+   "slot": "eyes",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 238 252 L 226 244 M 244 244 L 236 234 M 362 252 L 374 244 M 356 244 L 364 234",
+   "z": 46,
+   "line": 4,
+   "slot": "eyes",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 234 276 Q 260 292 286 276 M 314 276 Q 340 292 366 276",
+   "z": 43,
+   "line": 5,
+   "slot": "eyes",
+   "state": "closed"
+  },
+  {
+   "bone": "head",
+   "d": "M 238 226 Q 258 214 280 224 M 320 224 Q 342 214 362 226",
+   "z": 47,
+   "line": 5
+  },
+  {
+   "bone": "head",
+   "d": "M 287 312 Q 300 305 313 312 Q 307 327 300 329 Q 293 327 287 312 Z",
+   "z": 48,
+   "fill": "nose",
+   "line": 3
+  },
+  {
+   "bone": "head",
+   "d": "M 300 329 L 300 338 M 280 340 Q 290 351 300 338 Q 310 351 320 340",
+   "z": 49,
+   "line": 4,
+   "slot": "mouth",
+   "state": "closed"
+  },
+  {
+   "bone": "head",
+   "d": "M 300 329 L 300 336",
+   "z": 49,
+   "line": 4,
+   "slot": "mouth",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 286 340 Q 300 334 314 340 Q 312 359 300 361 Q 288 359 286 340 Z",
+   "z": 49,
+   "fill": "mouthIn",
+   "line": 4,
+   "slot": "mouth",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 292 353 Q 300 347 308 353 Q 304 359 300 359 Q 296 359 292 353 Z",
+   "z": 50,
+   "fill": "tongue",
+   "line": 0,
+   "slot": "mouth",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 300 329 L 300 334",
+   "z": 49,
+   "line": 4,
+   "slot": "mouth",
+   "state": "wide"
+  },
+  {
+   "bone": "head",
+   "d": "M 280 338 Q 300 330 320 338 Q 318 376 300 379 Q 282 376 280 338 Z",
+   "z": 49,
+   "fill": "mouthIn",
+   "line": 4,
+   "slot": "mouth",
+   "state": "wide"
+  },
+  {
+   "bone": "head",
+   "d": "M 288 366 Q 300 356 312 366 Q 306 376 300 376 Q 294 376 288 366 Z",
+   "z": 50,
+   "fill": "tongue",
+   "line": 0,
+   "slot": "mouth",
+   "state": "wide"
+  },
+  {
+   "bone": "head",
+   "d": "M 236 340 L 194 330 M 236 350 L 196 356 M 364 340 L 406 330 M 364 350 L 404 356",
+   "z": 51,
+   "line": 3
+  },
+  {
+   "bone": "spine",
+   "d": "M 214 378 Q 300 412 386 378 L 392 406 Q 300 444 208 406 Z",
+   "z": 55,
+   "fill": "scarf"
+  },
+  {
+   "bone": "spine",
+   "d": "M 236 392 L 246 422 M 270 400 L 276 432 M 330 400 L 324 432 M 364 392 L 354 422",
+   "z": 56,
+   "line": 3
+  },
+  {
+   "bone": "armL",
+   "d": "M 216 420 Q 234 410 252 436 L 226 508 Q 206 518 186 494 Z",
+   "z": 60,
+   "fill": "fur",
+   "group": "armL"
+  },
+  {
+   "bone": "foreL",
+   "d": "M 188 492 L 224 506 L 212 568 L 176 558 Z",
+   "z": 60,
+   "fill": "fur",
+   "group": "armL"
+  },
+  {
+   "bone": "handL",
+   "d": "M 165 576 a 28 26 0 1 0 56 0 a 28 26 0 1 0 -56 0 Z",
+   "z": 60,
+   "fill": "cream",
+   "group": "armL"
+  },
+  {
+   "bone": "handL",
+   "d": "M 180 592 L 184 580 M 193 596 L 194 582 M 206 592 L 203 580",
+   "z": 61,
+   "line": 3
+  },
+  {
+   "bone": "armR",
+   "d": "M 384.0 420 Q 366.0 410 348.0 436 L 374.0 508 Q 394.0 518 414.0 494 Z",
+   "z": 60,
+   "fill": "fur",
+   "group": "armR"
+  },
+  {
+   "bone": "foreR",
+   "d": "M 412.0 492 L 376.0 506 L 388.0 568 L 424.0 558 Z",
+   "z": 60,
+   "fill": "fur",
+   "group": "armR"
+  },
+  {
+   "bone": "handR",
+   "d": "M 435.0 576 a 28 26 0 1 1 -56.0 0 a 28 26 0 1 1 56.0 0 Z",
+   "z": 60,
+   "fill": "cream",
+   "group": "armR"
+  },
+  {
+   "bone": "handR",
+   "d": "M 420.0 592 L 416.0 580 M 407.0 596 L 406.0 582 M 394.0 592 L 397.0 580",
+   "z": 61,
+   "line": 3
+  }
+ ]
+}

@@ -39,8 +39,9 @@ Existing params keep their meaning: `headAngle` drives the `head` control; `mout
 ]
 ```
 
-Motion is closed-form, so a character continues smoothly across the cut: the same params give the same pose at
-the same time in either clip.
+A cut behaves like a film edit: inside a clip, time starts at the clip's frame 0 and oscillator phases are seeded
+per clip and per layer, so a bound gesture may jump at the cut. Each clip still renders alone. A continuous two-shot
+with turn-taking would need a per-layer speaking window (deferred; see the spec's Out of scope).
 
 ## Library surface (additions)
 

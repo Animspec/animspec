@@ -3,7 +3,7 @@ import { applyBindings, getPrimitive, profilePalette, PROFILE_NAMES, sanitizeRol
 import { resolveFontFamily } from "./fonts/index.js";
 import { mixSeed, mulberry32 } from "./rng.js";
 import type { SignalFrame } from "./types.js";
-import type { AssetImage, AssetRecord } from "./assets.js";
+import type { AssetRecord, AssetValue } from "./assets.js";
 
 /**
  * AnimSpec interpreter (ADR 0015/0018). A thin dispatcher: it resolves the
@@ -39,7 +39,7 @@ export interface AnimSpec {
    * colours. The spec's own accent and roles win.
    */
   profile?: ProfileName;
-  /** Spec 022: declared image assets (id → sha256 and size); the host supplies the bitmaps. */
+  /** Spec 022: declared image assets (id → sha256 and size) and spec 040 rig files; the host supplies them. */
   assets?: Record<string, AssetRecord>;
   /** Spec 024: plugins the spec uses, each pinned to an exact version. */
   plugins?: Record<string, { version: string }>;
@@ -135,8 +135,8 @@ export interface SpecOpts {
   reducedFlicker: boolean;
   creative: boolean;
   seed: number;
-  /** Spec 022: decoded bitmaps for the spec's declared assets, keyed by id. */
-  assets?: Readonly<Record<string, AssetImage>>;
+  /** Spec 022: decoded bitmaps for the spec's declared assets, keyed by id; spec 040: parsed rig files. */
+  assets?: Readonly<Record<string, AssetValue>>;
   /**
    * Spec 024: called when a plugin layer throws while drawing. That layer draws
    * nothing for the frame; the rest of the frame renders.

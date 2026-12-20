@@ -6,6 +6,30 @@ package version ships is listed because a render manifest that records the packa
 also pins the vocabulary it was drawn with. Intended changes to the reference frames are
 logged separately in [golden/CHANGES.md](golden/CHANGES.md).
 
+## Unreleased (vocabulary 34)
+
+Any vector character from a rig file. The `rig` primitive draws a character described as data, so a model can draw
+the character it wants while animspec supplies the motion. The built-in `host`, `bot` and `cel` rigs draw exactly as
+before; no reference frame moved. Constitution 6.7.0.
+
+- **Rig files (spec 040)**: a spec declares a rig file as an asset (`{ "kind": "rig", "sha256": … }`) and a `rig`
+  layer names it with `rigAsset`. Format 1: a design box, colours (a creative hex and a palette role each), bones
+  (pivots with a parent, a shared control, a rest angle, sway and the breathing stretch) and parts (SVG path data
+  with draw order, colours, outline groups and eye and mouth slots). Limits: 32 bones, 256 parts, 32,000 path
+  characters, 16 colours, 64 KiB. A bad bone, part or path is skipped and reported, never fatal.
+- **New `rig` params**: `rigAsset`, `armR`, `foreR`, `handR`, `armL`, `foreL`, `handL`, `lean`, `legR`, `legL`,
+  `breathe`, `sway`, and `flip` (mirrors any rig, built-in ones included, so two characters can face each other). The
+  `pose` presets apply to rig files too.
+- **Colours**: creative mode keeps the rig file's own colours; otherwise every colour resolves to its palette role
+  (constitution Principle III, amended in 6.7.0).
+- **CLI**: `animspec render` loads `<id>.json` for a rig asset from `--assets` or the spec's folder, checks its
+  sha256 and the 64 KiB cap, and records its digest in the manifest.
+- **API**: `sanitizeRig`, `rigFileSchema` (JSON Schema for model prompts), `checkPathData`, `RIG_CONTROLS`,
+  `RIG_POSE_PRESETS` and `RIG_MAX_BYTES`.
+- **Examples and docs**: two original characters, `examples/rigs/rabbit.json` and `robot.json`, with specs and a
+  two-character dialogue (`examples/rigs/dialogue.json`); the [Rig files](docs/rig-files.md) guide.
+- **Reference frames**: 15 added (`rig:file-*`, `rig:host-flip`); none moved.
+
 ## 1.0.0 — 2026-12-07 (vocabulary 33)
 
 Characters that move and talk: the `stickman` primitive's motion is exported, so a figure you draw yourself moves

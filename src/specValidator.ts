@@ -1,7 +1,7 @@
 import type { AnimSpec, CameraShake, CameraSpec, Clip, Transition } from "./specInterpreter.js";
 import { PROFILE_NAMES, type ProfileName, getPrimitive, parseBreaks, parseDitherColors, parseRoleList, GRID_MAX_COLORS, HALFTONE_MAX_COLORS, parsePattern, sanitizeBind, sanitizeRoles, sanitizeLayer, buildJsonSchema, VOCABULARY_VERSION, PRIMITIVES } from "./primitives/registry.js";
 import { isFontKey } from "./fonts/index.js";
-import { sanitizeAssets, type AssetRecord } from "./assets.js";
+import { isRigAsset, sanitizeAssets, type AssetRecord } from "./assets.js";
 import { parseExternalType, registeredPlugin, sanitizePlugins } from "./plugins.js";
 
 /**
@@ -278,15 +278,24 @@ function sanitizeLayerList(
     } else if (raw && typeof raw === "object" && typeof (raw as any).type === "string") dropped.push((raw as any).type);
   }
 
-  // Image layers (spec 022) must name a declared asset; otherwise dropped and reported.
+  // Image layers (spec 022) must name a declared image asset, and a rig layer
+  // with a rigAsset (spec 040) a declared rig asset; otherwise dropped and reported.
   for (let i = layers.length - 1; i >= 0; i--) {
     const l = layers[i];
-    if (l.type !== "image") continue;
-    const id = typeof l.asset === "string" ? l.asset : "";
-    if (!assets || !(id in assets)) {
-      report(`image dropped (asset "${id}" is not declared in assets)`);
-      dropped.push("image");
-      layers.splice(i, 1);
+    if (l.type === "image") {
+      const id = typeof l.asset === "string" ? l.asset : "";
+      if (!assets || !(id in assets) || isRigAsset(assets[id])) {
+        report(assets && isRigAsset(assets[id]) ? `image dropped (asset "${id}" is a rig file, not an image)` : `image dropped (asset "${id}" is not declared in assets)`);
+        dropped.push("image");
+        layers.splice(i, 1);
+      }
+    } else if (l.type === "rig" && typeof l.rigAsset === "string" && l.rigAsset !== "") {
+      const id = l.rigAsset;
+      if (!assets || !isRigAsset(assets[id])) {
+        report(`rig dropped (asset "${id}" is not a declared rig asset)`);
+        dropped.push("rig");
+        layers.splice(i, 1);
+      }
     }
   }
   return layers;

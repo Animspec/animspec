@@ -1,16 +1,16 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: 1.4.0 → 1.4.1
-Bump rationale: PATCH — a status transition and a spec pointer on an existing entry.
+Version change: 1.4.1 → 1.4.2
+Bump rationale: PATCH — a status transition on an existing entry.
 
 Changes this revision:
-  - 040: status planned → specced; Spec dir specs/040-rig-files (spec, plan, tasks)
+  - 040: status specced → in-progress (implementation started on feature/040-rig-files)
 
 Specs affected: 040
 Open questions added/resolved: none
 
-Notes: 1.4.0 rewrote 040 as rig files in core and removed its dependency on 039; 1.3.1 marked 038 specced; 1.3.0 added 040; 1.2.0 added 039 and made 037 depend on it; 1.1.1 linked Issue #247 to 035; 1.1.0 added 038; 1.0.0 added this report and the Version footer.
+Notes: 1.4.1 marked 040 specced; 1.4.0 rewrote 040 as rig files in core and removed its dependency on 039; 1.3.1 marked 038 specced; 1.3.0 added 040; 1.2.0 added 039 and made 037 depend on it; 1.1.1 linked Issue #247 to 035; 1.1.0 added 038; 1.0.0 added this report and the Version footer.
 -->
 
 # animspec roadmap
@@ -323,7 +323,7 @@ Statuses follow the spec-status vocabulary. `implemented` here means released in
 - Addresses: [Issue #249](https://github.com/tosin2013/animspec/issues/249)
 - Notes: Spec-format change; needs speckit. Found while drawing a seven-part character with a prototype `path` plugin (see Issue #247 on 035), which reached the 12-layer cap. Open: does a group count as one layer, and what is its cap on children. No spec yet.
 
-### 040 — Vector characters from rig files [status: specced]
+### 040 — Vector characters from rig files [status: in-progress]
 - Description: The core `rig` primitive gains rig files: a character described as data (rest-pose SVG path parts on pivot bones, named controls, eyes and mouth swap slots, outline groups, colour names mapped to palette roles), declared in the spec as an asset with a sha256 like images, so a model can draw any vector character and animspec supplies the shared motion (pose, talking, blinking, sway, breathing). Superseded 2026-12-20: ~~Filled, role-coloured vector rigs. New `rig` values (for example a person, an animal and a robot) built from filled shapes in palette roles, with a fg/fg2/bg fallback; the existing `host`, `bot` and `cel` rigs stay as they are.~~
 - Outcome: Any vector character a model writes as a rig file talks, blinks, moves and sways within the frame budget, with byte-identical repeat renders, and characters are vector by default. Superseded: ~~Character work starts from rigs that read as finished characters, without moving any existing reference frame.~~
 - Scope: The rig-file format and its validation and caps; declaring a rig asset; the shared controls and slots; palette-role colours; the existing `host`, `bot` and `cel` rigs unchanged. Superseded: ~~Adding the new rig values with the existing controls (`mouthOpen`, `eyeOpen`, `headAngle`, `pose`, `drive`). Changing the default `rig` value is a later step: a vocabulary version bump with a golden/CHANGES.md row, after the new rigs are rendered from the weaker models used in testing.~~
@@ -333,4 +333,4 @@ Statuses follow the spec-status vocabulary. `implemented` here means released in
 - Notes: An enum change on an existing primitive, so a maintainer decides (AGENTS.md) and may use speckit. Builds on the `path` primitive (Issue #247 on 035). No spec yet. Research 2026-12-20: research/040-vector-rig (vector parts spike, 108 ops and 1.8 ms at 1080p; rig-file engine with two original characters from data, 66 ops and 1.8 ms). Decided 2026-12-20: core, not a plugin; the dependency on 039 was removed (it was the only dependency): a rig file draws a whole character as one layer, and 039 stays for grouping separate layers. A maintainer decides (enum or param change on an existing primitive); speckit.
 ---
 
-**Version**: 1.4.1 | **Ratified**: 2026-12-20 | **Last Amended**: 2026-12-20
+**Version**: 1.4.2 | **Ratified**: 2026-12-20 | **Last Amended**: 2026-12-20

@@ -9,7 +9,7 @@
 import crypto from "crypto";
 
 type Layer = { type: string; [k: string]: unknown };
-type Spec = { background?: "black" | "white" | "transparent"; ink?: "light" | "dark"; accent?: string; roles?: Record<string, string>; assets?: Record<string, { sha256: string; width: number; height: number }>; sequence?: Array<{ from: number; to: number; layers: Layer[]; camera?: Record<string, unknown>; transition?: Record<string, unknown> }>; font?: string; camera?: Record<string, unknown>; pixelMode?: boolean; profile?: string; layers: Layer[] };
+type Spec = { background?: "black" | "white" | "transparent"; ink?: "light" | "dark"; accent?: string; roles?: Record<string, string>; assets?: Record<string, { sha256: string; width: number; height: number } | { kind: "rig"; sha256: string }>; sequence?: Array<{ from: number; to: number; layers: Layer[]; camera?: Record<string, unknown>; transition?: Record<string, unknown> }>; font?: string; camera?: Record<string, unknown>; pixelMode?: boolean; profile?: string; layers: Layer[] };
 type Frame = {
   index: number; t: number; values: Float64Array; spectrum: Float64Array;
   amplitude: number; energy: number; labels?: string[];
@@ -39,7 +39,24 @@ export interface GoldenApi {
 
 export const DIMS = { width: 320, height: 180 };
 
-export { goldenAssets } from "../../verify/fixtures";
+import fs from "fs";
+import { goldenAssets as verifyGoldenAssets } from "../../verify/fixtures";
+
+/**
+ * The verify package's in-code assets plus, for this repository's reference
+ * cases, the example rig files (spec 040): `rabbit` and `robot`, read from
+ * examples/rigs. One merged object per canvas factory, so memoised rigs stay
+ * memoised across renders.
+ */
+const EXAMPLE_RIGS: Record<string, object> = Object.fromEntries(
+  ["rabbit", "robot"].map((n) => [n, JSON.parse(fs.readFileSync(new URL(`../../examples/rigs/${n}.json`, import.meta.url), "utf8")) as object]),
+);
+const MERGED_ASSETS = new WeakMap<object, Record<string, unknown>>();
+export function goldenAssets(createCanvas: Parameters<typeof verifyGoldenAssets>[0]): Record<string, unknown> {
+  let merged = MERGED_ASSETS.get(createCanvas);
+  if (!merged) { merged = { ...verifyGoldenAssets(createCanvas), ...EXAMPLE_RIGS }; MERGED_ASSETS.set(createCanvas, merged); }
+  return merged;
+}
 export const SEED = 12345;
 
 /** Three fixed frames: near-silent, mid, loud (verify/fixtures.ts, shared with the plugin verifier). */
@@ -295,6 +312,17 @@ const PATTERN_CASES: Record<string, { spec: Spec; creative: boolean }> = {
   "image:palette-roles": { creative: true, spec: { roles: { sky: "#5c94fc", leaf: "#30a050", sand: "#d8a868" }, assets: { photo: { sha256: ZERO_SHA, width: 96, height: 64 } }, layers: [{ type: "image", asset: "photo", colour: "palette", drive: "none" }] } },
   "image:asset-creative": { creative: true, spec: { assets: { photo: { sha256: ZERO_SHA, width: 96, height: 64 } }, layers: [{ type: "image", asset: "photo", drive: "none" }] } },
   "image:asset-noncreative": { creative: false, spec: { assets: { photo: { sha256: ZERO_SHA, width: 96, height: 64 } }, layers: [{ type: "image", asset: "photo", drive: "none" }] } },
+  // Rig files (spec 040): the example characters (goldenAssets adds them) on
+  // the signal, palette mode, two characters facing each other, and a mirrored
+  // built-in rig.
+  "rig:file-rabbit": { creative: true, spec: { background: "white", assets: { rabbit: { kind: "rig", sha256: ZERO_SHA } }, layers: [{ type: "rig", rigAsset: "rabbit", y: 0.97, scale: 0.9, pose: "wave", breathe: 0.02 }] } },
+  "rig:file-robot": { creative: true, spec: { background: "white", assets: { robot: { kind: "rig", sha256: ZERO_SHA } }, layers: [{ type: "rig", rigAsset: "robot", y: 0.97, scale: 0.9, pose: "cheer", headAngle: -8 }] } },
+  "rig:file-palette": { creative: false, spec: { assets: { rabbit: { kind: "rig", sha256: ZERO_SHA } }, layers: [{ type: "rig", rigAsset: "rabbit", y: 0.97, scale: 0.9, pose: "talk" }] } },
+  "rig:file-dialogue": { creative: true, spec: { background: "white", assets: { rabbit: { kind: "rig", sha256: ZERO_SHA }, robot: { kind: "rig", sha256: ZERO_SHA } }, layers: [
+    { type: "rig", rigAsset: "rabbit", x: 0.3, y: 0.97, scale: 0.8, pose: "point" },
+    { type: "rig", rigAsset: "robot", x: 0.7, y: 0.97, scale: 0.8, flip: true, drive: "none", pose: "wave" },
+  ] } },
+  "rig:host-flip": { creative: false, spec: { layers: [{ type: "rig", pose: "wave", flip: true, x: 0.4 }] } },
   // Sprite sheets (spec 023): the 4-cell in-code sheet played, offset and flipped, held in palette mode.
   "image:sheet-walk": { creative: true, spec: { assets: { sheet: { sha256: ZERO_SHA, width: 64, height: 16 } }, layers: [{ type: "image", asset: "sheet", sheetCols: 4, fps: 8, fit: "none", scale: 4, drive: "none" }] } },
   "image:sheet-start": { creative: true, spec: { assets: { sheet: { sha256: ZERO_SHA, width: 64, height: 16 } }, layers: [{ type: "image", asset: "sheet", sheetCols: 4, fps: 8, frameStart: 2, flip: "x", fit: "none", scale: 4, drive: "none" }] } },

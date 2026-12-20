@@ -94,6 +94,23 @@ try {
   const missingDir = path.join(tmp, "assets-missing");
   fs.mkdirSync(missingDir, { recursive: true });
   fs.writeFileSync(path.join(missingDir, "image.spec.json"), JSON.stringify(assetSpec));
+  // Rig files (spec 040): `<id>.json` next to its spec, pinned by sha256.
+  const rigBytes = fs.readFileSync(new URL("../examples/rigs/rabbit.json", import.meta.url));
+  const rigSha = crypto.createHash("sha256").update(rigBytes).digest("hex");
+  const rigSpec = { background: "white", assets: { bun: { kind: "rig", sha256: rigSha } }, layers: [{ type: "rig", rigAsset: "bun", bind: { armR: { from: "osc", wave: "sine", period: 1, out: [-120, 0] } } }] };
+  const rigCase = (name: string, bytes: Uint8Array | string | null) => {
+    const dir = path.join(tmp, `rig-${name}`);
+    fs.mkdirSync(dir, { recursive: true });
+    if (bytes !== null) fs.writeFileSync(path.join(dir, "bun.json"), bytes);
+    fs.writeFileSync(path.join(dir, "rig.spec.json"), JSON.stringify(rigSpec));
+    return path.join(dir, "rig.spec.json");
+  };
+  const rigOkPath = rigCase("ok", rigBytes);
+  const rigTampered = Buffer.from(rigBytes); rigTampered[rigTampered.length - 5] ^= 0x01;
+  const rigBadPath = rigCase("bad", rigTampered);
+  const rigMissingPath = rigCase("missing", null);
+  const rigBig = Buffer.alloc(65537, 0x20);
+  const rigBigPath = rigCase("big", rigBig);
   // Plugins (spec 024): self-contained ES modules, as a host would load them.
   const goodPluginSrc = `const rnd = (s) => () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
 export default { id: "good", version: "1.0.0", licence: "Apache-2.0", primitives: [{ type: "starfield", tier: "external", category: "geometry", description: "seeded stars", params: { count: { type: "number", min: 1, max: 400, default: 120 } },
@@ -294,6 +311,21 @@ export default { id: "good", version: "1.0.0", licence: "Apache-2.0", primitives
     check("a tampered asset exits 5 and names the asset", bad.status === 5 && bad.stderr.includes("asset pic: sha256 mismatch"), `exit ${bad.status}: ${bad.stderr.slice(-200)}`);
     const missing = run(imgArgs(path.join(missingDir, "image.spec.json")));
     check("a missing asset exits 5 and names the asset", missing.status === 5 && missing.stderr.includes("asset pic: missing"), `exit ${missing.status}: ${missing.stderr.slice(-200)}`);
+
+    // Rig files (spec 040).
+    const rig1 = run(imgArgs(rigOkPath)), rig2 = run(imgArgs(rigOkPath));
+    check("a rig-file spec renders from its asset folder", rig1.status === 0 && rig1.stdout.byteLength === 2 * DIMS.width * DIMS.height * 4, `exit ${rig1.status}: ${rig1.stderr.slice(-200)}`);
+    check("a rig-file spec renders identically twice", rig1.status === 0 && Buffer.compare(rig1.stdout, rig2.stdout) === 0);
+    const rigFrame = rig1.stdout.subarray(0, DIMS.width * DIMS.height * 4);
+    check("a rig-file spec draws something", rig1.status === 0 && rigFrame.some((v, i) => i % 4 !== 3 && v < 200));
+    const rigManifest = rig1.stderr.trim().split("\n").map((l) => JSON.parse(l) as Record<string, unknown>).find((l) => "manifest" in l)?.manifest as Record<string, any> | undefined;
+    check("manifest records the rig file's digest", rigManifest?.assets?.bun === rigSha, JSON.stringify(rigManifest));
+    const rigBad = run(imgArgs(rigBadPath));
+    check("a tampered rig file exits 5 and names the asset", rigBad.status === 5 && rigBad.stderr.includes("asset bun: sha256 mismatch"), `exit ${rigBad.status}: ${rigBad.stderr.slice(-200)}`);
+    const rigMissing = run(imgArgs(rigMissingPath));
+    check("a missing rig file exits 5 and names the asset", rigMissing.status === 5 && rigMissing.stderr.includes("asset bun: missing") && rigMissing.stderr.includes("bun.json"), `exit ${rigMissing.status}: ${rigMissing.stderr.slice(-200)}`);
+    const rigBigRun = run(imgArgs(rigBigPath));
+    check("a rig file over 64 KiB exits 5", rigBigRun.status === 5 && rigBigRun.stderr.includes("asset bun: rig file over 65536 bytes"), `exit ${rigBigRun.status}: ${rigBigRun.stderr.slice(-200)}`);
 
     // ---- 5. exit codes ------------------------------------------------------
 

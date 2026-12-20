@@ -71,6 +71,10 @@ A primitive's `draw` function renders with what it is handed and nothing else.
   `colour: asset` mode, in creative mode, keep the asset's own colours. Every other drawing,
   including `colour: palette` images and every image outside creative mode, stays palette
   roles only, so output is still monochrome by default.
+- The same exception covers a declared, digest-pinned rig asset (spec 040): in creative mode
+  the `rig` primitive fills and outlines a rig file's shapes in the rig's own colours; outside
+  creative mode, and in pixel mode, every rig colour resolves to the palette role the rig
+  names for it, so output is still monochrome by default.
 - A primitive MUST read correctly in pure black and white.
 - Rendering MUST use the `@napi-rs/canvas` software rasteriser. GPU rasterisers and
   `skia-canvas` are not byte-reproducible and MUST NOT be introduced.
@@ -90,6 +94,11 @@ An `AnimSpec` may be written by a person or by a model, and is sanitised before 
   map (id, sha256, size). A spec never names a bitmap by path or URL, and the bitmaps are
   supplied by the host, never read by `draw`. The legacy pre-loaded `_bitmap` path stays for
   callers that pass one, and is never reachable from a validated spec.
+- A `rig` layer may name a declared rig asset (`kind: "rig"`, id and sha256) with `rigAsset`
+  (spec 040); otherwise it is dropped and reported. A rig file, like a bitmap, is never named
+  by path or URL, is supplied by the host already parsed, and is never read by `draw`. It is
+  data only: `sanitizeRig` caps it and skips what it cannot use, never throws, and nothing in
+  it is executed.
 - Models author specs, never code. A model MUST be shown a deterministic subset from
   `select(kit, breadth, seed)`, about 15 to 20 primitives, however large the registry grows.
 - Dropped layer types MUST be reported back to the caller, not silently discarded.
@@ -197,7 +206,8 @@ The project is responsible for these, and for nothing that is not listed:
   and the vocabulary prompt and schema generated from it — and the `stickman` primitive's pose
   helpers (its action list, aimed actions, cycle lengths, `stickPose` and `stickBones`), exported
   so callers' own figures move as it does.
-- **Validation:** `validateAnimSpec` and `sanitizeLayer`.
+- **Validation:** `validateAnimSpec` and `sanitizeLayer`, and `sanitizeRig` with
+  `rigFileSchema` for rig files (spec 040).
 - **Selection:** the deterministic subset and kit selection shown to a model.
 - **Seeded randomness and hashing:** `mulberry32`, `mixSeed`, `hashBytes`.
 - **Shipped assets:** the fonts and icon bitmaps inside the library, their licence texts, and
@@ -214,8 +224,8 @@ The project is responsible for these, and for nothing that is not listed:
   primitives, never hand-maintained.
 - **The command-line renderer:** the `animspec` bin's `render` subcommand — rendering any
   half-open frame range of a spec + signal track to raw RGBA on stdout or a PNG folder,
-  with JSON reports on stderr and stable exit codes — loading the PNG assets a spec declares
-  from its folder (or `--assets`), checked by sha256 before rendering, a `--creative`
+  with JSON reports on stderr and stable exit codes — loading the PNG assets and rig files
+  (`<id>.json`, spec 040) a spec declares from its folder (or `--assets`), checked by sha256 before rendering, a `--creative`
   switch, loading plugin modules with `--plugin` (recorded with their file digests in the
   manifest), and the `verify-plugin` subcommand (exit 0 pass, 6 a check failed, 2 usage or load
   error) — its packaging (`bin`/`files`), and its verify step.
@@ -417,7 +427,7 @@ README or a plan, the constitution wins until it is amended.
   primitive is no.
 - **Runtime guidance** for day-to-day development is `README.md`.
 
-**Version**: 6.6.0 | **Ratified**: 2026-09-30 | **Last Amended**: 2026-12-07
+**Version**: 6.7.0 | **Ratified**: 2026-09-30 | **Last Amended**: 2026-12-20
 
 Amended in spec 006 (community pages site): the community site joined the in-scope baseline,
 and GitHub Pages plus the VitePress devDependencies joined the external dependencies. The
@@ -653,3 +663,12 @@ animspec-skills face and body builders draw on) on a stable public surface and s
 Principle II's rationale drops "100 primitives at v1.0"; Governance gains the package's
 versioning rule from 1.0.0. No principle changes meaning and no frame moves. Version MINOR: the
 Governance section materially expands.
+
+Amended 2026-12-20 (spec 040, vector characters from rig files), MINOR: Principle III extends
+the image-asset colour exception to declared, digest-pinned rig assets in creative mode (a
+maintainer decision of 2026-12-20; outside creative mode rig colours stay palette roles);
+Principle IV admits `rig` layers that name a declared rig asset, supplied parsed by the host
+and sanitised by `sanitizeRig`; the baseline's "Validation" entry names `sanitizeRig` and
+`rigFileSchema`, and the command-line renderer entry names the rig files it loads. No new
+runtime dependency, external service or platform. No existing golden hash moves;
+`VOCABULARY_VERSION` 33 → 34.
