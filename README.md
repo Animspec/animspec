@@ -8,7 +8,7 @@ signal and seed always produce the same frame.
 [![CI](https://github.com/tosin2013/animspec/actions/workflows/verify.yml/badge.svg)](https://github.com/tosin2013/animspec/actions/workflows/verify.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/tosin2013/animspec/blob/main/LICENSE)
 
-Status: public (v0.8.1 on npm). Licensed under Apache-2.0.
+Status: public (v1.0.0 on npm). Licensed under Apache-2.0.
 
 ## The promise
 
@@ -182,7 +182,7 @@ npm run fonts:generate # only when a font file changes
 
 The last five are the vetting gates (`npm run verify:gates`). The first four apply to every
 primitive automatically, the composition gate to whole specs at the layer cap, and the run
-ends with a count such as `38/38 primitives pass every gate`.
+ends with a count such as `57/57 primitives pass every gate`.
 `npm run verify` also builds the site (`site:build`), checks the SignalFrame track
 round-trip and conformance fixture (`verify:signalframe`), reproduces the golden hashes
 from the built package (`verify:package`), and exercises the CLI (`verify:cli`).
