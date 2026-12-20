@@ -1,0 +1,291 @@
+# animspec roadmap
+
+Which feature specs the project has and needs, their status, and the issues they address. Product intent lives in the
+"AnimSpec Core — PRD"; milestones, the v1.0 definition and design history stay in `specs/ROADMAP.md`. Read by `spec status`.
+Statuses follow the spec-status vocabulary. `implemented` here means released in the CHANGELOG version named in Notes;
+nothing is `verified` until the maintainer records that decision.
+
+## Planned Specs
+
+### 001 — Complete the primitive vetting gates [status: implemented]
+- Description: Every primitive passes the four vetting gates; 0.4.0 added the whole-composition budget gate.
+- Outcome: Released in 0.1.2.
+- Scope: As written in specs/001-primitive-vetting-gates/spec.md.
+- Spec dir: specs/001-primitive-vetting-gates
+- Notes: Evidence: CHANGELOG.md:423 (0.1.2); code scripts/verify-gates.ts.
+
+### 002 — Reference frames match on every machine [status: implemented]
+- Description: Shipped fonts, a reference set per processor type and a checked cross-type tolerance.
+- Outcome: Released in 0.1.2.
+- Scope: As written in specs/002-cross-machine-frames/spec.md.
+- Spec dir: specs/002-cross-machine-frames
+- Notes: Evidence: CHANGELOG.md:423 (0.1.2); code golden/arm64, golden/x64, src/fonts/index.ts. Builds on 001.
+
+### 003 — Vocabulary version and tiers [status: implemented]
+- Description: Every spec records a vocabulary version; primitives carry a tier checked by the registry gate.
+- Outcome: Released in 0.1.2.
+- Scope: As written in specs/003-vocab-version-tiers/spec.md.
+- Spec dir: specs/003-vocab-version-tiers
+- Notes: Evidence: CHANGELOG.md:423 (0.1.2); code src/primitives/registry.ts:109, src/primitives/registry.ts:517.
+
+### 004 — Publishable npm package [status: implemented]
+- Description: The library builds to the installable `animspec` package that reproduces the golden hashes.
+- Outcome: Released in 0.1.2.
+- Scope: As written in specs/004-publishable-npm-package/spec.md.
+- Spec dir: specs/004-publishable-npm-package
+- Notes: Evidence: CHANGELOG.md:423 (0.1.2); code package.json:2, scripts/verify-package.ts. Builds on 002.
+
+### 005 — Go-public readiness [status: implemented]
+- Description: Contribution rules, CLA gate, security policy, CI and the gallery; the repository is public.
+- Outcome: Released in 0.1.2.
+- Scope: As written in specs/005-go-public-readiness/spec.md.
+- Spec dir: specs/005-go-public-readiness
+- Notes: Evidence: CHANGELOG.md:423 (0.1.2); code CONTRIBUTING.md, CLA.md, SECURITY.md, .github/workflows/verify.yml. Builds on 004.
+
+### 006 — Community pages site [status: implemented]
+- Description: A VitePress site on GitHub Pages with the promise, gallery and contribution path.
+- Outcome: Released in 0.1.2.
+- Scope: As written in specs/006-community-pages/spec.md.
+- Spec dir: specs/006-community-pages
+- Notes: Evidence: CHANGELOG.md:423 (0.1.2); code docs/.vitepress/config.mts, .github/workflows/site.yml. Builds on 005.
+
+### 007 — Copilot primitive agent [status: implemented]
+- Description: Primitive proposals can be implemented by the coding agent inside a CI-guarded boundary.
+- Outcome: Released in 0.2.0.
+- Scope: As written in specs/007-copilot-primitive-agent/spec.md.
+- Spec dir: specs/007-copilot-primitive-agent
+- Addresses: [#15](https://github.com/tosin2013/animspec/issues/15), [#16](https://github.com/tosin2013/animspec/issues/16), [#17](https://github.com/tosin2013/animspec/issues/17), [#18](https://github.com/tosin2013/animspec/issues/18), [#19](https://github.com/tosin2013/animspec/issues/19)
+- Notes: Evidence: CHANGELOG.md:401 (0.2.0); code scripts/agent-pr-guard.ts, AGENTS.md, .github/skills/primitive-proposal/. Builds on 005. The trial (tasks T017 to T021, issues #15 to #19, still open) has not been run: tasks.md has 16 of 21 checked.
+
+### 008 — SignalFrame track format [status: implemented]
+- Description: A documented, versioned on-disk format for a SignalFrame sequence with a round-trip gate.
+- Outcome: Released in 0.2.0.
+- Scope: As written in specs/008-signalframe-format/spec.md.
+- Spec dir: specs/008-signalframe-format
+- Notes: Evidence: CHANGELOG.md:401 (0.2.0); code src/index.ts:38 (encodeSignalTrack), scripts/verify-signalframe.ts.
+
+### 009 — Caption params [status: implemented]
+- Description: Four optional caption params whose defaults keep existing frames byte-for-byte.
+- Outcome: Released in 0.2.0.
+- Scope: As written in specs/009-caption-params/spec.md.
+- Spec dir: specs/009-caption-params
+- Notes: Evidence: CHANGELOG.md:401 (0.2.0); code src/primitives/registry.ts:1745 (maxLines).
+
+### 010 — Command-line renderer [status: implemented]
+- Description: `animspec render` renders a frame range of a spec and track to raw RGBA or PNGs.
+- Outcome: Released in 0.2.0.
+- Scope: As written in specs/010-command-line-renderer/spec.md.
+- Spec dir: specs/010-command-line-renderer
+- Addresses: [#30](https://github.com/tosin2013/animspec/issues/30)
+- Notes: Evidence: CHANGELOG.md:401 (0.2.0); code dist-cli/render.js, scripts/verify-cli.ts. Builds on 008.
+
+### 011 — SignalFrame per-frame reader [status: implemented]
+- Description: Per-frame reads over any byte view, pinned by a committed conformance fixture.
+- Outcome: Released in 0.2.0.
+- Scope: As written in specs/011-signalframe-reader/spec.md.
+- Spec dir: specs/011-signalframe-reader
+- Addresses: [#54](https://github.com/tosin2013/animspec/issues/54)
+- Notes: Evidence: CHANGELOG.md:401 (0.2.0); code src/index.ts:41 (readSignalFrame), golden/signalframe/. Builds on 008.
+
+### 012 — type-reveal primitive [status: implemented]
+- Description: The `type-reveal` primitive with an accent emphasis span.
+- Outcome: Released in 0.2.0.
+- Scope: As written in specs/012-type-reveal/spec.md.
+- Spec dir: specs/012-type-reveal
+- Addresses: [#23](https://github.com/tosin2013/animspec/issues/23)
+- Notes: Evidence: CHANGELOG.md:401 (0.2.0); code src/specValidator.ts:249.
+
+### 013 — Per-layer signal bindings [status: implemented]
+- Description: A per-layer `bind` map drives any numeric param from a SignalFrame feature.
+- Outcome: Released in 0.3.0.
+- Scope: As written in specs/013-signal-bindings/spec.md.
+- Spec dir: specs/013-signal-bindings
+- Addresses: [#71](https://github.com/tosin2013/animspec/issues/71)
+- Notes: Evidence: CHANGELOG.md:387 (0.3.0); code src/specValidator.ts:196 (bind). Builds on 008.
+
+### 014 — Camera moves and layer parallax [status: implemented]
+- Description: A spec-level camera (pan, zoom, push, parallax) with per-layer depth.
+- Outcome: Released in 0.3.0.
+- Scope: As written in specs/014-camera/spec.md.
+- Spec dir: specs/014-camera
+- Addresses: [#73](https://github.com/tosin2013/animspec/issues/73)
+- Notes: Evidence: CHANGELOG.md:387 (0.3.0); code src/specInterpreter.ts:86.
+
+### 015 — SignalFrame viseme and beat [status: implemented]
+- Description: Optional viseme and beat fields that join the binding sources.
+- Outcome: Released in 0.3.0.
+- Scope: As written in specs/015-signalframe-viseme-beat/spec.md.
+- Spec dir: specs/015-signalframe-viseme-beat
+- Addresses: [#72](https://github.com/tosin2013/animspec/issues/72)
+- Notes: Evidence: CHANGELOG.md:387 (0.3.0); code src/types.ts:29, src/signalframe/index.ts:22. Builds on 008, 013.
+
+### 016 — Camera shake and wider camera range [status: implemented]
+- Description: Camera shake and a wider camera range; amends 014.
+- Outcome: Released in 0.5.0.
+- Scope: As written in specs/016-camera-shake-range/spec.md.
+- Spec dir: specs/016-camera-shake-range
+- Addresses: [#87](https://github.com/tosin2013/animspec/issues/87), [#111](https://github.com/tosin2013/animspec/issues/111)
+- Notes: Evidence: CHANGELOG.md:345 (0.5.0); code src/specInterpreter.ts:90, src/specValidator.ts:25. Builds on 014.
+
+### 017 — Transparent background [status: implemented]
+- Description: `background: "transparent"`.
+- Outcome: Released in 0.5.0.
+- Scope: As written in specs/017-transparent-background/spec.md.
+- Spec dir: specs/017-transparent-background
+- Addresses: [#100](https://github.com/tosin2013/animspec/issues/100)
+- Notes: Evidence: CHANGELOG.md:345 (0.5.0); code src/specInterpreter.ts:18.
+
+### 018 — Designed grid patterns [status: implemented]
+- Description: Designed per-cell patterns on grid and checker.
+- Outcome: Released in 0.6.0.
+- Scope: As written in specs/018-designed-grid-patterns/spec.md.
+- Spec dir: specs/018-designed-grid-patterns
+- Addresses: [#96](https://github.com/tosin2013/animspec/issues/96), [#101](https://github.com/tosin2013/animspec/issues/101)
+- Notes: Evidence: CHANGELOG.md:330 (0.6.0); code src/primitives/registry.ts (grid, checker).
+
+### 019 — Second tone [status: implemented]
+- Description: Pattern letter `b` draws the `fg2` role; reuses 020's roles contract.
+- Outcome: Released in 0.7.0.
+- Scope: As written in specs/019-second-tone/spec.md.
+- Spec dir: specs/019-second-tone
+- Addresses: [#97](https://github.com/tosin2013/animspec/issues/97)
+- Notes: Evidence: CHANGELOG.md:305 (0.7.0); code src/primitives/registry.ts:62 (FG2_ROLE). Builds on 020.
+
+### 020 — Sprite palette roles [status: implemented]
+- Description: Principle III amended to palette roles, a spec-level roles map and sprite format v2.
+- Outcome: Released in 0.7.0.
+- Scope: As written in specs/020-sprite-palette-roles/spec.md.
+- Spec dir: specs/020-sprite-palette-roles
+- Addresses: [#103](https://github.com/tosin2013/animspec/issues/103)
+- Notes: Evidence: CHANGELOG.md:305 (0.7.0); code src/specValidator.ts:103 (roles).
+
+### 021 — VGA dither scenes [status: implemented]
+- Description: The `dither` primitive, `caption.margin` and `pixelAspect`; post-process effects stay out (#90).
+- Outcome: Released in 0.7.0.
+- Scope: As written in specs/021-vga-dither/spec.md.
+- Spec dir: specs/021-vga-dither
+- Addresses: [#107](https://github.com/tosin2013/animspec/issues/107)
+- Notes: Evidence: CHANGELOG.md:305 (0.7.0); code src/specValidator.ts:255, src/specValidator.ts:124. #90 (finish chain) was closed as out of scope: owned by Motion Studio.
+
+### 022 — Image assets [status: implemented]
+- Description: The `image` primitive with declared, digest-pinned assets.
+- Outcome: Released in 0.8.0.
+- Scope: As written in specs/022-image-assets/spec.md.
+- Spec dir: specs/022-image-assets
+- Addresses: [#108](https://github.com/tosin2013/animspec/issues/108), [#109](https://github.com/tosin2013/animspec/issues/109), [#113](https://github.com/tosin2013/animspec/issues/113)
+- Notes: Evidence: CHANGELOG.md:280 (0.8.0); code src/assets.ts, src/specValidator.ts:284. #113 was closed as a duplicate.
+
+### 023 — Sprite sheets [status: implemented]
+- Description: Sprite-sheet params on `image`.
+- Outcome: Released in 0.8.0.
+- Scope: As written in specs/023-sprite-sheets/spec.md.
+- Spec dir: specs/023-sprite-sheets
+- Addresses: [#110](https://github.com/tosin2013/animspec/issues/110)
+- Notes: Evidence: CHANGELOG.md:280 (0.8.0); code src/primitives/registry.ts:1179 (sheetCols). Builds on 022.
+
+### 024 — Plugin slot [status: implemented]
+- Description: `registerPlugin`, `ext:` layers and `verify-plugin`.
+- Outcome: Released in 0.8.0.
+- Scope: As written in specs/024-plugin-slot/spec.md.
+- Spec dir: specs/024-plugin-slot
+- Addresses: [#92](https://github.com/tosin2013/animspec/issues/92)
+- Notes: Evidence: CHANGELOG.md:280 (0.8.0); code src/plugins.ts, src/index.ts:28. Builds on 022.
+
+### 025 — Clip sequences [status: implemented]
+- Description: A `sequence` of clips with cut, wipe, iris and fade transitions.
+- Outcome: Released in 0.8.0.
+- Scope: As written in specs/025-clip-sequences/spec.md.
+- Spec dir: specs/025-clip-sequences
+- Addresses: [#91](https://github.com/tosin2013/animspec/issues/91)
+- Notes: Evidence: CHANGELOG.md:280 (0.8.0); code src/specInterpreter.ts:47.
+
+### 026 — Pixel mode and two-tone bars/rings [status: implemented]
+- Description: Spec-level whole-pixel rendering and `tone2` on bars and rings.
+- Outcome: Released in 0.9.0.
+- Scope: As written in specs/026-pixel-mode/spec.md.
+- Spec dir: specs/026-pixel-mode
+- Addresses: [#111](https://github.com/tosin2013/animspec/issues/111), [#158](https://github.com/tosin2013/animspec/issues/158), [#159](https://github.com/tosin2013/animspec/issues/159)
+- Notes: Evidence: CHANGELOG.md:225 (0.9.0); code src/specValidator.ts:137 (pixelMode).
+
+### 027 — Arcade HUD [status: implemented]
+- Description: `versus-bars` and `hud-score`, data-bound from frame coords and labels.
+- Outcome: Released in 0.9.0.
+- Scope: As written in specs/027-arcade-hud/spec.md.
+- Spec dir: specs/027-arcade-hud
+- Addresses: [#105](https://github.com/tosin2013/animspec/issues/105), [#106](https://github.com/tosin2013/animspec/issues/106)
+- Notes: Evidence: CHANGELOG.md:225 (0.9.0); code src/primitives/registry.ts:1328, src/primitives/registry.ts:2947.
+
+### 028 — Palette profiles [status: implemented]
+- Description: Spec-level `profile` (`gameboy-dmg`, `genesis`) and profile-aware greys.
+- Outcome: Released in 0.10.0.
+- Scope: As written in specs/028-palette-profiles/spec.md.
+- Spec dir: specs/028-palette-profiles
+- Addresses: [#102](https://github.com/tosin2013/animspec/issues/102), [#104](https://github.com/tosin2013/animspec/issues/104)
+- Notes: Evidence: CHANGELOG.md:198 (0.10.0); code src/specInterpreter.ts:37.
+
+### 029 — Fighter, poses and variants [status: implemented]
+- Description: The `fighter` character with poses and a player-two palette variant.
+- Outcome: Released in 0.10.0.
+- Scope: As written in specs/029-fighter-poses/spec.md.
+- Spec dir: specs/029-fighter-poses
+- Notes: Evidence: CHANGELOG.md:198 (0.10.0); code src/primitives/sprites.ts:293. Builds on 020.
+
+### 030 — Stickman, the default avatar [status: implemented]
+- Description: A core `stickman` primitive with actions, targets, speech and styles.
+- Outcome: Released in 0.11.0.
+- Scope: As written in specs/030-stickman-avatar/spec.md.
+- Spec dir: specs/030-stickman-avatar
+- Notes: Evidence: CHANGELOG.md:174 (0.11.0); code src/primitives/registry.ts:1955, src/primitives/stickman.ts.
+
+### 031 — Stickman spin, bow and off-frame position [status: implemented]
+- Description: `bow` and `spin` actions and off-frame `x`; extends 030.
+- Outcome: Released in 0.12.0.
+- Scope: As written in specs/031-stickman-spin-bow/spec.md.
+- Spec dir: specs/031-stickman-spin-bow
+- Addresses: [#179](https://github.com/tosin2013/animspec/issues/179), [#182](https://github.com/tosin2013/animspec/issues/182)
+- Notes: Evidence: CHANGELOG.md:145 (0.12.0); code src/primitives/stickman.ts:42. Builds on 030.
+
+### 032 — Place anything [status: implemented]
+- Description: Placed and sized grids, x/y on centred primitives, rings and emitter params.
+- Outcome: Released in 0.13.0.
+- Scope: As written in specs/032-place-anything/spec.md.
+- Spec dir: specs/032-place-anything
+- Addresses: [#205](https://github.com/tosin2013/animspec/issues/205), [#204](https://github.com/tosin2013/animspec/issues/204), [#197](https://github.com/tosin2013/animspec/issues/197), [#172](https://github.com/tosin2013/animspec/issues/172), [#195](https://github.com/tosin2013/animspec/issues/195), [#198](https://github.com/tosin2013/animspec/issues/198)
+- Notes: Evidence: CHANGELOG.md:124 (0.13.0); code src/primitives/registry.ts:792 (gap).
+
+### 033 — Print-art styles [status: implemented]
+- Description: The `pop` profile, `halftone` and `burst`.
+- Outcome: Released in 0.18.0.
+- Scope: As written in specs/033-print-art/spec.md.
+- Spec dir: specs/033-print-art
+- Addresses: [#143](https://github.com/tosin2013/animspec/issues/143)
+- Notes: Evidence: CHANGELOG.md:26 (0.18.0); code src/specInterpreter.ts:38 (pop), src/primitives/registry.ts:1642 (burst). Builds on 028.
+
+### 034 — Pose export [status: implemented]
+- Description: The stickman pose helpers on the public surface with no frame changes.
+- Outcome: Released in 1.0.0.
+- Scope: As written in specs/034-pose-export/spec.md.
+- Spec dir: specs/034-pose-export
+- Notes: Evidence: CHANGELOG.md:9 (1.0.0); code src/primitives/stickman.ts:128 (stickPose), src/index.ts:21. Builds on 030, 031.
+
+### 035 — Primitive batches, one spec per category [status: planned]
+- Description: A batch spec sets the targets and acceptance bar for one category (data-viz first, then text and numerals); individual primitives go through the vetting pipeline.
+- Outcome: Categories reach their targets through accepted proposals.
+- Scope: One batch spec per category; no spec is written yet.
+- Addresses: [#209](https://github.com/tosin2013/animspec/issues/209), [#210](https://github.com/tosin2013/animspec/issues/210), [#135](https://github.com/tosin2013/animspec/issues/135), [#136](https://github.com/tosin2013/animspec/issues/136), [#137](https://github.com/tosin2013/animspec/issues/137), [#138](https://github.com/tosin2013/animspec/issues/138), [#142](https://github.com/tosin2013/animspec/issues/142), [#216](https://github.com/tosin2013/animspec/issues/216), [#218](https://github.com/tosin2013/animspec/issues/218), [#219](https://github.com/tosin2013/animspec/issues/219), [#222](https://github.com/tosin2013/animspec/issues/222), [#202](https://github.com/tosin2013/animspec/issues/202), [#173](https://github.com/tosin2013/animspec/issues/173)
+- Notes: The batch spec is not written; primitives were still accepted in 0.14.0 to 0.17.0 (CHANGELOG.md:98, :84, :65, :47). Open proposals #134, #140, #141, #144, #247 are candidates. Number reassigned from "—" in specs/ROADMAP.md; needs maintainer confirmation.
+
+### 036 — Legacy-tier drill and version pinning [status: planned]
+- Description: Exercise the legacy tier, version-pinned specs and outcome kits.
+- Outcome: The legacy tier and version pinning are proven on a real primitive.
+- Scope: Amends 003; maintainer work.
+- Depends on: 003
+- Addresses: [#94](https://github.com/tosin2013/animspec/issues/94)
+- Notes: From "Planned work after 0.5.0" in specs/ROADMAP.md. No spec yet.
+
+### 037 — Kit re-tuning and spec format freeze review [status: planned]
+- Description: Re-tune the kits and review freezing the spec format.
+- Outcome: A reviewed decision on the spec format freeze (milestone M4).
+- Scope: Kits and the spec format; no new primitives.
+- Addresses: [#95](https://github.com/tosin2013/animspec/issues/95)
+- Notes: specs/ROADMAP.md: "after the 50-primitive LLM evaluation" (#95). Not started.
