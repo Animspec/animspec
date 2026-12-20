@@ -164,8 +164,34 @@ function unexpectedFiles(dir: string, expected: Set<string>): string[] {
   return found;
 }
 
+/**
+ * README.md is hand-written, so its release version and primitive counts are
+ * checked rather than generated (#246): the status line must name the
+ * package.json version, and every "N primitives" or "N/N primitives" must
+ * equal the registry's count.
+ */
+function readmeProblems(): string[] {
+  const found: string[] = [];
+  const readme = fs.readFileSync("README.md", "utf8");
+  const version = (JSON.parse(fs.readFileSync("package.json", "utf8")) as { version: string }).version;
+  const status = /Status: public \(v(\d+\.\d+\.\d+[^\s)]*) on npm\)/.exec(readme);
+  if (!status) {
+    found.push("README.md: no 'Status: public (vX.Y.Z on npm)' line");
+  } else if (status[1] !== version) {
+    found.push(`README.md: status line says v${status[1]}, package.json is ${version}`);
+  }
+  for (const m of readme.matchAll(/\b(\d+)(?:\/(\d+))? primitives\b/g)) {
+    const counts = m[2] === undefined ? [m[1]] : [m[1], m[2]];
+    if (counts.some((n) => Number(n) !== PRIMITIVES.length)) {
+      found.push(`README.md: '${m[0]}' but the registry has ${PRIMITIVES.length} primitives`);
+    }
+  }
+  return found;
+}
+
 const outputs = buildOutputs();
 const problems: string[] = [];
+const readme = readmeProblems();
 
 if (CHECK) {
   for (const [file, content] of outputs) {
@@ -192,11 +218,15 @@ if (CHECK) {
     ...unexpectedFiles(path.join("docs", "public", "showcase"), new Set(SHOWCASE.map(showcaseFile))),
   ];
   problems.push(...unexpected.map((f) => `unexpected: ${f}`));
+  problems.push(...readme);
 
   if (problems.length > 0) {
     console.error(`site:check FAILED (${problems.length} problem(s))`);
     for (const p of problems) console.error(`  ${p}`);
-    console.error("run: npm run loops:generate && npm run showcase:generate && npm run site:generate");
+    if (problems.length > readme.length) {
+      console.error("run: npm run loops:generate && npm run showcase:generate && npm run site:generate");
+    }
+    if (readme.length > 0) console.error("README.md is hand-written: update its version or counts by hand");
     process.exit(1);
   }
   console.log(`site:check passed (${outputs.size} generated files fresh)`);
@@ -217,5 +247,6 @@ if (CHECK) {
     ...unexpectedFiles(path.join("docs", "public", "showcase"), new Set(SHOWCASE.map(showcaseFile))),
   ];
   for (const f of unexpected) console.log(`site: unexpected file left in place: ${f}`);
+  for (const r of readme) console.log(`site: ${r}`);
   console.log(`site: wrote ${outputs.size} generated files under docs/`);
 }
