@@ -37,7 +37,7 @@ the default layer
 **Constraints**: pure draw (no file, network, clock or ambient randomness); palette colours outside creative mode;
 `@napi-rs/canvas` only; any frame renders alone
 
-**Scale/Scope**: one primitive, about 300–500 lines; up to 8 bones; meshes up to 32 × 44
+**Scale/Scope**: one primitive, about 300–500 lines; up to 8 bones; meshes up to 24 × 33 (amended from 32 × 44, research R8)
 
 ## Constitution Check
 

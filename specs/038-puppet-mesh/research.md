@@ -86,6 +86,12 @@ this repository (1.0.0).
   (`verify/core.ts:204–208`), at most 3,000 per primitive at 1920 × 1080; the default layer is measured.
 - **Risk**: the 50 ms ceiling on the palette path (off-screen warp plus per-pixel mapping at 1080p). Measured in
   tasks; if it is exceeded, cache the mapping per (asset, palette) and map only the bounding box.
+- **Amendment (2026-12-20, from implementation)**: the time is per triangle (clip, transform, image draw, about
+  0.013 ms each on a laptop) plus, on the palette path, per pixel; a GitHub Actions runner is about 2.5 times
+  slower. At 16 × 28 and 32 × 44 the plugin verifier's budget measured 65 ms and the densest mesh 67 ms there.
+  The bounds became `cols` 2–24 and `rows` 2–33, defaults 12 and 20 (densest 23 × 32 × 2 = 1,472 triangles), with
+  palette mapping on 32-bit words and the source mapped once per palette (cached). On the runner: verifier budget
+  40 ms, densest mesh 45 ms (creative) and 47 ms (palette). Pattern fills instead of clips were measured slower.
 
 ## R9. Pixel mode
 

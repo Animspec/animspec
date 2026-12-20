@@ -43,7 +43,7 @@ Expected: the seam probe finds no background-coloured pixel inside the bent imag
 ## 5. Budget (SC-005)
 
 `verify-plugin` reports the operation count for the default layer; the repository's verify also measures the
-densest mesh (32 × 44) in creative mode.
+densest mesh (24 × 33) in creative mode.
 
 Expected: at most 3,000 operations in both.
 

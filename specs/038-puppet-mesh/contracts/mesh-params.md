@@ -19,8 +19,8 @@ registration). Numeric params are bindable (spec 013). Category: `sprite` (the c
 | `x` | number | -0.5..1.5 | 0.5 | horizontal centre, frame-width fraction |
 | `y` | number | -0.5..1.5 | 0.5 | vertical centre, frame-height fraction |
 | `size` | number | 0.05..2 | 0.9 | drawn height, frame-height fraction |
-| `cols` | number | 2..32 | 16 | mesh columns |
-| `rows` | number | 2..44 | 28 | mesh rows |
+| `cols` | number | 2..24 | 12 | mesh columns |
+| `rows` | number | 2..33 | 20 | mesh rows |
 
 ## Behaviour guarantees
 
@@ -29,4 +29,7 @@ registration). Numeric params are bindable (spec 013). Category: `sprite` (the c
 - Output for a frame depends only on that frame's time, its bound values and the params.
 - A missing asset or invalid bones never throws: the layer draws nothing, or draws the image undistorted.
 - Outside `colour: asset` with creative mode, every drawn pixel is a palette colour (alpha thresholded).
-- At most 2,666 counted drawing operations per frame (densest mesh, creative mode); 1 on the palette path.
+- At most 1,472 counted drawing operations per frame (densest mesh, creative mode); 1 on the palette path.
+
+Amended 2026-12-20: `cols` and `rows` were 2..32 (default 16) and 2..44 (default 28). Measured on a GitHub
+Actions runner, the default layer took 65 ms and the densest mesh 67 ms against the 50 ms budget; see research R8.
