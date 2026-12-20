@@ -5,7 +5,8 @@ import { getIconBitmap } from "./icons.js";
 import { CHARACTERS, SHADE, type Character } from "./sprites.js";
 import { STICK_ACTIONS, drawStickBubble, drawStickLines, drawStickPixels, stickFigureBones, stickPlace, type StickParams } from "./stickman.js";
 import type { SignalFrame } from "../types.js";
-import type { AssetImage } from "../assets.js";
+import type { AssetImage, AssetValue } from "../assets.js";
+import { RIG_POSE_PRESETS, drawRigFile, sanitizeRig, type RigControl } from "../rigFile.js";
 
 /**
  * Primitive registry (ADR 0018) — the SINGLE source of truth for the AnimSpec
@@ -73,8 +74,8 @@ export interface DrawContext {
   font: string;
   /** Spec 022: creative mode, for image colour. */
   creative?: boolean;
-  /** Spec 022: host-supplied decoded bitmaps, keyed by asset id. */
-  assets?: Readonly<Record<string, AssetImage>>;
+  /** Spec 022: host-supplied decoded bitmaps, keyed by asset id; spec 040: parsed rig files too. */
+  assets?: Readonly<Record<string, AssetValue>>;
   /**
    * Spec 024: a per-layer seed, `mixSeed(seed, layerIndex)`, so repeated layers
    * of one primitive don't share randomness. Core primitives read `seed`.
@@ -506,6 +507,39 @@ function fillRotatedRectSolid(ctx: CanvasRenderingContext2D, cx: number, cy: num
   }
 }
 
+// ---- rig helpers (spec 040) -------------------------------------------------
+
+/** The rigs' seeded blink: 0 for three frames in every 57, offset by the seed, else 1. */
+const rigBlink = (f: SignalFrame, seed: number): number => ((f.index + Math.floor(seed / 7)) % 57 >= 54 ? 0 : 1);
+
+const RIG_CONTROL_PARAMS: readonly RigControl[] = ["armR", "foreR", "handR", "armL", "foreL", "handL", "lean", "legR", "legL"];
+
+/**
+ * A `rig` layer that names a rig file (spec 040): the host-supplied rig object
+ * is sanitised (memoised) and drawn with the shared motion. A missing or
+ * invalid rig draws nothing.
+ */
+function drawRigLayer(ctx: CanvasRenderingContext2D, d: Dimensions, f: SignalFrame, l: Layer, p: Palette, x: DrawContext, id: string): void {
+  const { rig } = sanitizeRig(x.assets?.[id]);
+  if (!rig) return;
+  const preset = RIG_POSE_PRESETS[str(l, "pose", "idle")] ?? RIG_POSE_PRESETS.idle;
+  const controls: Partial<Record<RigControl, number>> = { head: num(l, "headAngle", 0) };
+  for (const c of RIG_CONTROL_PARAMS) controls[c] = (preset[c] ?? 0) + num(l, c, 0);
+  const drive = str(l, "drive", "amplitude");
+  const mouth = Math.max(0, Math.min(1, num(l, "mouthOpen", 0) + (drive === "amplitude" ? f.amplitude : 0)));
+  const eyes = Math.max(0, Math.min(1, num(l, "eyeOpen", 1))) * rigBlink(f, x.seed);
+  // Creative mode keeps the rig's own colours (constitution III, rig-asset exception);
+  // otherwise, and in pixel mode, each colour is its palette role.
+  const own = x.creative === true && x.pixel !== true;
+  const colour = (name: string): string => {
+    const c = name === "" ? undefined : rig.colours[name];
+    if (!c) return own ? "#000000" : p.fg;
+    return own ? c.hex : inkOf(p, c.role) ?? p.fg;
+  };
+  drawRigFile(ctx, rig, { controls, t: f.t, breathe: num(l, "breathe", 0), sway: num(l, "sway", 1), mouth, eyes },
+    { cx: num(l, "x", 0.5) * d.width, ground: num(l, "y", 0.6) * d.height, height: num(l, "scale", 0.5) * d.height }, colour);
+}
+
 // ---- the registry --------------------------------------------------------
 /**
  * The current vocabulary version: a whole number. First value: 1, the vocabulary
@@ -514,7 +548,7 @@ function fillRotatedRectSolid(ctx: CanvasRenderingContext2D, cx: number, cy: num
  * changes tier or replacement (see
  * specs/003-vocab-version-tiers/contracts/vocabulary-version.md).
  */
-export const VOCABULARY_VERSION: number = 33;
+export const VOCABULARY_VERSION: number = 34;
 
 // ---- print art (spec 033) -----------------------------------------------------
 
@@ -1192,7 +1226,7 @@ export const PRIMITIVES: PrimitiveDef[] = [
       drive: { type: "enum", values: ["level", "none"], default: "level", desc: "level: a small size pulse with the signal; none: static" },
     },
     draw(ctx, d, f, l, p, x) {
-      const asset = x.assets?.[str(l, "asset", "main")];
+      const asset = x.assets?.[str(l, "asset", "main")] as AssetImage | undefined;
       if (!asset || !(asset.width > 0) || !(asset.height > 0)) return;
       // Sprite sheet (spec 023): the current cell, a closed form of the frame
       // time, in reading order. The defaults (1 × 1, every cell) make the cell
@@ -2110,9 +2144,10 @@ export const PRIMITIVES: PrimitiveDef[] = [
     tier: "contrib",
     category: "sprite",
     description:
-      "a layered cut-out character (head, eyes, mouth, torso, arms) in a built-in vector rig — host, bot or cel — posed by named scalars, with the mouth driven by the signal for talking hosts and characters",
+      "a layered cut-out character posed by named scalars, with the mouth driven by the signal for talking hosts and characters: a built-in vector rig (host, bot or cel), or any vector character drawn as data in a declared rig file (rigAsset) that blinks, talks, sways and breathes and moves its arms, head, lean and legs",
     params: {
-      rig: { type: "enum", values: ["host", "bot", "cel"], default: "host", desc: "built-in vector rig (external rigs are a host plugin, not this primitive)" },
+      rig: { type: "enum", values: ["host", "bot", "cel"], default: "host", desc: "built-in vector rig, used when rigAsset is empty" },
+      rigAsset: { type: "string", default: "", maxLen: 16, example: "rigprobe", desc: "id of a declared rig file (spec `assets`: kind rig + sha256): any vector character drawn as data; overrides rig" },
       mouthOpen: { type: "number", min: 0, max: 1, default: 0, desc: "mouth opening; with drive=amplitude the frame's amplitude is added on top" },
       eyeOpen: { type: "number", min: 0, max: 1, default: 1, desc: "eye openness (a seeded blink closes them briefly every ~2 s)" },
       headAngle: { type: "number", min: -45, max: 45, default: 0, desc: "head tilt in degrees, positive clockwise" },
@@ -2121,8 +2156,21 @@ export const PRIMITIVES: PrimitiveDef[] = [
       y: { type: "number", min: 0, max: 1, default: 0.6, desc: "ground line, 0..1" },
       scale: { type: "number", min: 0.1, max: 1, default: 0.5, desc: "figure height as a fraction of frame height" },
       drive: { type: "enum", values: ["none", "amplitude"], default: "amplitude", desc: "fold the frame's amplitude into the mouth opening" },
+      armR: { type: "number", min: -180, max: 180, default: 0, desc: "rig file: right upper arm (viewer's right), degrees added to the pose; negative raises it" },
+      foreR: { type: "number", min: -180, max: 180, default: 0, desc: "rig file: right forearm, degrees" },
+      handR: { type: "number", min: -180, max: 180, default: 0, desc: "rig file: right hand, degrees" },
+      armL: { type: "number", min: -180, max: 180, default: 0, desc: "rig file: left upper arm (viewer's left), degrees; positive raises it" },
+      foreL: { type: "number", min: -180, max: 180, default: 0, desc: "rig file: left forearm, degrees" },
+      handL: { type: "number", min: -180, max: 180, default: 0, desc: "rig file: left hand, degrees" },
+      lean: { type: "number", min: -30, max: 30, default: 0, desc: "rig file: whole-body lean, degrees" },
+      legR: { type: "number", min: -60, max: 60, default: 0, desc: "rig file: right leg swing, degrees" },
+      legL: { type: "number", min: -60, max: 60, default: 0, desc: "rig file: left leg swing, degrees" },
+      breathe: { type: "number", min: 0, max: 0.1, default: 0, desc: "rig file: vertical stretch of the bones the rig marks for breathing (bind it to an oscillator)" },
+      sway: { type: "number", min: 0, max: 2, default: 1, desc: "rig file: multiplier on the swing of ears, tails, antennas and cloth" },
     },
     draw(ctx, d, f, l, p, x) {
+      const rigAsset = str(l, "rigAsset", "");
+      if (rigAsset !== "") { drawRigLayer(ctx, d, f, l, p, x, rigAsset); return; }
       const rig = str(l, "rig", "host");
       const pose = str(l, "pose", "idle");
       const cx = num(l, "x", 0.5) * d.width;
@@ -2134,8 +2182,7 @@ export const PRIMITIVES: PrimitiveDef[] = [
       const mouth = Math.max(0, Math.min(1, num(l, "mouthOpen", 0) + (drive === "amplitude" ? f.amplitude : 0)));
       // Seeded blink: a brief close every ~2 s, offset by the seed, gated by eyeOpen.
       const eyeOpen = Math.max(0, Math.min(1, num(l, "eyeOpen", 1)));
-      const blink = (f.index + Math.floor(x.seed / 7)) % 57 >= 54 ? 0 : 1;
-      const eyes = eyeOpen * blink;
+      const eyes = eyeOpen * rigBlink(f, x.seed);
 
       // Proportions per rig, fractions of the figure height.
       const P = rig === "bot"

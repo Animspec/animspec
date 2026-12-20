@@ -18,10 +18,10 @@ runner (Principle VI).
 
 ## Phase 1: Setup
 
-- [ ] T001 Record the baseline on `040-rig-files`: run `npm run verify` (must pass), then
+- [X] T001 Record the baseline on `040-rig-files`: run `npm run verify` (must pass), then
   `git diff --stat golden/` (must be empty). Note every `rig@*` and `rig:*` key in `golden/arm64/hashes.json` and
   `golden/x64/hashes.json` so T041 can confirm none moved.
-- [ ] T002 Amend `.specify/memory/constitution.md` to 6.7.0 (MINOR), with its Sync Impact Report:
+- [X] T002 Amend `.specify/memory/constitution.md` to 6.7.0 (MINOR), with its Sync Impact Report:
   - Principle III: add the exception "shapes of a declared, sha256-pinned rig asset keep the rig's own colours in
     creative mode; outside creative mode every rig colour resolves to its palette role";
   - Principle IV: a `rig` layer may name a declared rig asset; rig files, like bitmaps, are never named by path or
@@ -33,14 +33,14 @@ runner (Principle VI).
 
 ## Phase 2: Foundational (blocks every story)
 
-- [ ] T003 Create `src/rigFile.ts` with the format-1 types from data-model.md: `RigFile`, `RigColour`, `RigBone`,
+- [X] T003 Create `src/rigFile.ts` with the format-1 types from data-model.md: `RigFile`, `RigColour`, `RigBone`,
   `RigPart`, `RigControl` (`armR`, `foreR`, `handR`, `armL`, `foreL`, `handL`, `head`, `lean`, `legR`, `legL`), and
   the cap constants `RIG_MAX_BONES = 32`, `RIG_MAX_PARTS = 256`, `RIG_MAX_PATH = 4000`, `RIG_MAX_PATH_TOTAL = 32000`,
   `RIG_MAX_COLOURS = 16`, `RIG_MAX_BYTES = 65536`, box sides 16…4,096.
-- [ ] T004 In `src/rigFile.ts`, write `checkPathData(d: string): boolean`, a pure tokenizer for SVG path data:
+- [X] T004 In `src/rigFile.ts`, write `checkPathData(d: string): boolean`, a pure tokenizer for SVG path data:
   commands `MmLlHhVvCcSsQqTtAaZz`, numbers with signs, decimals and exponents, implicit repeats, arc flags `0`/`1`,
   first command a move. No regular expression with backtracking over the whole string (research R9).
-- [ ] T005 In `src/rigFile.ts`, write `sanitizeRig(raw: unknown): { rig: RigFile | null; problems: string[] }` per
+- [X] T005 In `src/rigFile.ts`, write `sanitizeRig(raw: unknown): { rig: RigFile | null; problems: string[] }` per
   the failure table in contracts/rig-file.md:
   - `format` must be 1; box sides clamped to 16…4,096; numbers clamped to their bounds;
   - colours: name matches `ROLE_NAME`, `hex` matches `#rgb`/`#rrggbb`, `role` is `bg`, `fg`, `accent`, `fg2` or a
@@ -52,14 +52,14 @@ runner (Principle VI).
     −1,000…1,000, `line` 0…32, slot `eyes` with state `open`/`closed` or slot `mouth` with `closed`/`open`/`wide`;
     at most 256; sorted by `z`, ties in file order;
   - never throws; every skip and clamp named in `problems`.
-- [ ] T006 In `src/rigFile.ts`, memoise `sanitizeRig` results and the parts' `Path2D` objects in `WeakMap`s keyed by
+- [X] T006 In `src/rigFile.ts`, memoise `sanitizeRig` results and the parts' `Path2D` objects in `WeakMap`s keyed by
   the input object (research R2, R7). Resolve `Path2D` from `@napi-rs/canvas` as the rest of `src/` does.
-- [ ] T007 [P] In `src/assets.ts`, accept `{ kind: "rig", sha256 }` in `sanitizeAssets` (no width or height; other
+- [X] T007 [P] In `src/assets.ts`, accept `{ kind: "rig", sha256 }` in `sanitizeAssets` (no width or height; other
   `kind` values dropped and reported); `AssetRecord` becomes an image/rig union; `checkAssets` is unchanged in
   behaviour (it checks bytes for every kind). Update `scripts/lib/goldenHashes.ts`'s `Spec` type to match.
-- [ ] T008 [P] In `src/types.ts`, widen `DrawContext.assets` values to `AssetImage | object` (a rig object), and keep
+- [X] T008 [P] In `src/types.ts`, widen `DrawContext.assets` values to `AssetImage | object` (a rig object), and keep
   the image primitive reading only image-shaped values.
-- [ ] T009 In `src/index.ts`, export `sanitizeRig`, `rigFileSchema` (T024) and the `RigFile` type.
+- [X] T009 In `src/index.ts`, export `sanitizeRig`, `rigFileSchema` (T024) and the `RigFile` type.
 
 **Checkpoint**: `npx tsc --noEmit` passes; `npm run verify` still passes with no hash change.
 
@@ -70,16 +70,16 @@ runner (Principle VI).
 **Goal**: a declared rig file named by a `rig` layer draws, poses, blinks, talks, sways and breathes.
 **Independent test**: quickstart step 1 with one character; two renders identical.
 
-- [ ] T010 [US1] In `src/primitives/registry.ts`, add to the `rig` entry the params from contracts/spec-and-layer.md:
+- [X] T010 [US1] In `src/primitives/registry.ts`, add to the `rig` entry the params from contracts/spec-and-layer.md:
   `rigAsset` (string, `maxLen: 16`, default `""`), `armR`, `foreR`, `handR`, `armL`, `foreL`, `handL` (−180…180,
   default 0), `lean` (−30…30), `legR`, `legL` (−60…60), `breathe` (0…0.1, default 0), `sway` (0…2, default 1). Update
   the `rig` param's `desc` (no longer "external rigs are a host plugin") and the entry's `description` to name rig
   files. Bump `VOCABULARY_VERSION` to 34.
-- [ ] T011 [US1] In `src/rigFile.ts`, write the per-frame pose: control angle = pose preset (contracts/rig-file.md
+- [X] T011 [US1] In `src/rigFile.ts`, write the per-frame pose: control angle = pose preset (contracts/rig-file.md
   table) + layer param; `head` = `headAngle`; bone angle = `rest` + control + sway
   (`deg · sin(2π·t/period + phase) · sway`); `stretch` bones scale vertically by `1 + breathe` about the pivot;
   world transforms parents first. Pure; time from the frame as the other primitives read it.
-- [ ] T012 [US1] In `src/rigFile.ts`, write `drawRigFile(ctx, d, f, l, p, x, rig)`:
+- [X] T012 [US1] In `src/rigFile.ts`, write `drawRigFile(ctx, d, f, l, p, x, rig)`:
   - placement: box height = `scale × frame height`, centred on `x`, bottom edge on `y`;
   - slots: mouth value as the built-in rigs compute it (`mouthOpen` + amplitude when `drive` is `amplitude`,
     clamped); state `closed` < 0.12, `open` < 0.5, else `wide`, falling back to the next smaller state present;
@@ -87,22 +87,22 @@ runner (Principle VI).
   - per part in order: `setTransform`, `fill` (colour), `stroke` (ink, `line`); outline groups draw all outlines at
     twice the width, then all fills, at the group's first position;
   - restore the context's transform afterwards.
-- [ ] T013 [US1] In the `rig` entry's `draw`, when `rigAsset` is non-empty: take `x.assets?.[rigAsset]`, run
+- [X] T013 [US1] In the `rig` entry's `draw`, when `rigAsset` is non-empty: take `x.assets?.[rigAsset]`, run
   `sanitizeRig` (memoised) and call `drawRigFile`; draw nothing when it is missing or invalid. When `rigAsset` is
   empty, the existing code path runs unchanged. Factor the built-in blink into a shared helper without changing
   its output.
-- [ ] T014 [US1] In `src/specValidator.ts`, next to the image check, drop a `rig` layer whose non-empty `rigAsset`
+- [X] T014 [US1] In `src/specValidator.ts`, next to the image check, drop a `rig` layer whose non-empty `rigAsset`
   is not a declared asset of kind `rig`, reporting `rig dropped (asset "<id>" is not a declared rig asset)`.
-- [ ] T015 [US1] Write the first original example, `examples/rigs/rabbit.json` (format 1), rewritten from
+- [X] T015 [US1] Write the first original example, `examples/rigs/rabbit.json` (format 1), rewritten from
   `research/040-vector-rig/rigs/clover.json`: a ginger-and-cream rabbit, floppy ear (rest 38°, sway), scarf end
   sway, tail, eyes and three mouths, `stretch` on the torso. Plus `examples/rigs/rabbit-spec.json` with the binds
   from `research/040-vector-rig/clover.json` mapped to the new params.
-- [ ] T016 [US1] In `cli/render.ts`, load each declared rig asset: `<id>.json` from `--assets` or the spec's folder,
+- [X] T016 [US1] In `cli/render.ts`, load each declared rig asset: `<id>.json` from `--assets` or the spec's folder,
   reject over 64 KiB, check the sha256 (same exit code and message form as PNG assets), `JSON.parse` (a failure is
   an asset error), pass the object in `assets`. List rig assets with their digests in the manifest.
-- [ ] T017 [US1] In `scripts/verify-cli.ts`, add checks: the rabbit spec renders; a wrong digest exits with the
+- [X] T017 [US1] In `scripts/verify-cli.ts`, add checks: the rabbit spec renders; a wrong digest exits with the
   asset code; a missing file and a file over 64 KiB fail with their messages.
-- [ ] T018 [US1] In `scripts/verify-determinism.ts`, render the rabbit for 120 frames twice (byte-identical) and
+- [X] T018 [US1] In `scripts/verify-determinism.ts`, render the rabbit for 120 frames twice (byte-identical) and
   frames 100–119 alone against the full render (SC-002, SC-003); check that across the 120 frames the arm's bone
   angle changes, at least one frame uses closed eyes and at least two mouth states appear (SC-001, rabbit half).
 
@@ -115,7 +115,7 @@ runner (Principle VI).
 **Goal**: a second character with different parts and bones plays the same spec.
 **Independent test**: two specs differing only in `rigAsset` both move arm, head and mouth.
 
-- [ ] T019 [P] [US2] Write the second original example, `examples/rigs/robot.json`, rewritten from
+- [X] T019 [P] [US2] Write the second original example, `examples/rigs/robot.json`, rewritten from
   `research/040-vector-rig/rigs/tinker.json`: a teal robot with screen face, glowing eyes, LED mouth states,
   antenna sway, claws; no `legL`/`legR` mapping if it has no legs to test unmapped controls. Plus
   `examples/rigs/robot-spec.json`, identical to the rabbit spec except `rigAsset`.
@@ -140,7 +140,7 @@ runner (Principle VI).
   problem reported, the kept bones and parts as expected; add unit cases for `checkPathData` (valid arcs, implicit
   repeats, exponents; invalid: no initial move, bad flag, stray letters). Add the validator drop of T014 (undeclared
   and image-kind `rigAsset`).
-- [ ] T024 [P] [US3] In `src/rigFile.ts`, write `rigFileSchema()`: a JSON Schema (draft 2020-12) of format 1 with
+- [X] T024 [P] [US3] In `src/rigFile.ts`, write `rigFileSchema()`: a JSON Schema (draft 2020-12) of format 1 with
   the caps from T003, generated from the same constants.
 - [ ] T025 [US3] Add a generated cap-sized rig (32 bones, 256 parts, 32,000 path characters, all groups and slots
   used) built by a deterministic function in `scripts/fixtures/rigs/capRig.ts`, and make it the `rig` primitive's

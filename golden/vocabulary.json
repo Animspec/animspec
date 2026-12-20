@@ -164,10 +164,15 @@
       "version": 33,
       "hash": "9884586601099767af1e3a343318ecfa58b3f525414835f4812cabfe3e905d71",
       "summary": "halftone, burst and the pop profile"
+    },
+    {
+      "version": 34,
+      "hash": "0748ec0a458eaa4c16acb00a3a67cf988ad06fad3e08f105163b60a73684ebef",
+      "summary": "rig gains rig files (spec 040): rigAsset names a declared rig asset; arm, forearm, hand, lean, leg, breathe and sway controls for rig files"
     }
   ],
   "current": {
-    "version": 33,
+    "version": 34,
     "primitives": [
       {
         "type": "grid",
@@ -1540,6 +1545,11 @@
             ],
             "default": "host"
           },
+          "rigAsset": {
+            "type": "string",
+            "maxLen": 16,
+            "default": ""
+          },
           "mouthOpen": {
             "type": "number",
             "min": 0,
@@ -1597,6 +1607,72 @@
               "amplitude"
             ],
             "default": "amplitude"
+          },
+          "armR": {
+            "type": "number",
+            "min": -180,
+            "max": 180,
+            "default": 0
+          },
+          "foreR": {
+            "type": "number",
+            "min": -180,
+            "max": 180,
+            "default": 0
+          },
+          "handR": {
+            "type": "number",
+            "min": -180,
+            "max": 180,
+            "default": 0
+          },
+          "armL": {
+            "type": "number",
+            "min": -180,
+            "max": 180,
+            "default": 0
+          },
+          "foreL": {
+            "type": "number",
+            "min": -180,
+            "max": 180,
+            "default": 0
+          },
+          "handL": {
+            "type": "number",
+            "min": -180,
+            "max": 180,
+            "default": 0
+          },
+          "lean": {
+            "type": "number",
+            "min": -30,
+            "max": 30,
+            "default": 0
+          },
+          "legR": {
+            "type": "number",
+            "min": -60,
+            "max": 60,
+            "default": 0
+          },
+          "legL": {
+            "type": "number",
+            "min": -60,
+            "max": 60,
+            "default": 0
+          },
+          "breathe": {
+            "type": "number",
+            "min": 0,
+            "max": 0.1,
+            "default": 0
+          },
+          "sway": {
+            "type": "number",
+            "min": 0,
+            "max": 2,
+            "default": 1
           }
         }
       },

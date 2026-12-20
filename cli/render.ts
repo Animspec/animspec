@@ -23,6 +23,7 @@ import {
   registerPlugin,
   registeredPlugins,
   VOCABULARY_VERSION,
+  RIG_MAX_BYTES,
 } from "../dist/index.js";
 
 const EXIT_OK = 0;
@@ -144,20 +145,34 @@ export async function main(argv: string[]): Promise<number> {
   if (!spec) return fail(EXIT_USAGE, "spec validated to nothing");
 
   // Assets (spec 022): `<id>.png` from --assets or the spec's folder, each
-  // checked against its declared sha256 before anything renders.
+  // checked against its declared sha256 before anything renders. Spec 040: a
+  // rig asset is `<id>.json`, at most RIG_MAX_BYTES, parsed as JSON; the
+  // library sanitises it when it draws.
   const assetDir = args.values.assets ?? path.dirname(specFile);
   const assetIds = Object.keys(spec.assets ?? {}).sort();
+  const isRig = (id: string) => (spec.assets![id] as { kind?: string }).kind === "rig";
   const assetBytes: Record<string, Uint8Array> = {};
   for (const id of assetIds) {
-    const file = path.join(assetDir, `${id}.png`);
+    const file = path.join(assetDir, `${id}.${isRig(id) ? "json" : "png"}`);
     if (!fs.existsSync(file)) return fail(EXIT_ASSET, `asset ${id}: missing ${file}`);
+    if (isRig(id) && fs.statSync(file).size > RIG_MAX_BYTES) return fail(EXIT_ASSET, `asset ${id}: rig file over ${RIG_MAX_BYTES} bytes`);
     assetBytes[id] = fs.readFileSync(file);
   }
   // Every file exists at this point, so a problem is a digest mismatch.
   const check = checkAssets(spec, assetBytes);
   if (!check.ok) return fail(EXIT_ASSET, `asset ${check.problems[0].replace(/ sha256 mismatch$/, "")}: sha256 mismatch`);
-  const assets: Record<string, Awaited<ReturnType<typeof loadImage>>> = {};
+  const assets: Record<string, object> = {};
   for (const id of assetIds) {
+    if (isRig(id)) {
+      try {
+        const rig: unknown = JSON.parse(Buffer.from(assetBytes[id]).toString("utf8"));
+        if (!rig || typeof rig !== "object" || Array.isArray(rig)) return fail(EXIT_ASSET, `asset ${id}: rig file is not a JSON object`);
+        assets[id] = rig;
+      } catch (e) {
+        return fail(EXIT_ASSET, `asset ${id}: rig file is not valid JSON (${(e as Error).message})`);
+      }
+      continue;
+    }
     try {
       assets[id] = await loadImage(Buffer.from(assetBytes[id]));
     } catch (e) {

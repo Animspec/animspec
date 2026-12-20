@@ -9,7 +9,7 @@
 import crypto from "crypto";
 
 type Layer = { type: string; [k: string]: unknown };
-type Spec = { background?: "black" | "white" | "transparent"; ink?: "light" | "dark"; accent?: string; roles?: Record<string, string>; assets?: Record<string, { sha256: string; width: number; height: number }>; sequence?: Array<{ from: number; to: number; layers: Layer[]; camera?: Record<string, unknown>; transition?: Record<string, unknown> }>; font?: string; camera?: Record<string, unknown>; pixelMode?: boolean; profile?: string; layers: Layer[] };
+type Spec = { background?: "black" | "white" | "transparent"; ink?: "light" | "dark"; accent?: string; roles?: Record<string, string>; assets?: Record<string, { sha256: string; width: number; height: number } | { kind: "rig"; sha256: string }>; sequence?: Array<{ from: number; to: number; layers: Layer[]; camera?: Record<string, unknown>; transition?: Record<string, unknown> }>; font?: string; camera?: Record<string, unknown>; pixelMode?: boolean; profile?: string; layers: Layer[] };
 type Frame = {
   index: number; t: number; values: Float64Array; spectrum: Float64Array;
   amplitude: number; energy: number; labels?: string[];

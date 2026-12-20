@@ -281,6 +281,17 @@ check("asset key order does not matter", JSON.stringify(imgSpec(Object.fromEntri
 const undeclared = imgSpec({ pic: { sha256: SHA, width: 16, height: 8 } }, "nope");
 check("an image naming an undeclared asset is dropped and reported", undeclared.errors.includes('image dropped (asset "nope" is not declared in assets)') && undeclared.dropped.includes("image") && (undeclared.spec as any).layers.length === 1);
 
+// Rig files (spec 040): a second asset kind, named by a rig layer's rigAsset.
+const rigSpecV = (assets: unknown, rigAsset: string) => validateAnimSpec({ background: "black", assets, layers: [{ type: "grid" }, { type: "rig", rigAsset }] });
+const rigOk = rigSpecV({ bun: { kind: "rig", sha256: SHA } }, "bun");
+check("a rig asset is declared with kind and sha256, no size", rigOk.errors.length === 0 && JSON.stringify((rigOk.spec as any).assets.bun) === JSON.stringify({ kind: "rig", sha256: SHA }) && (rigOk.spec as any).layers.length === 2, JSON.stringify(rigOk.errors));
+check("an asset of unknown kind is dropped and reported", rigSpecV({ bun: { kind: "movie", sha256: SHA } }, "bun").errors.includes("assets: bun dropped (kind must be image or rig)"));
+const rigUndeclared = rigSpecV({ bun: { kind: "rig", sha256: SHA } }, "nope");
+check("a rig layer naming an undeclared rig asset is dropped and reported", rigUndeclared.errors.includes('rig dropped (asset "nope" is not a declared rig asset)') && rigUndeclared.dropped.includes("rig") && (rigUndeclared.spec as any).layers.length === 1);
+check("a rig layer naming an image asset is dropped", rigSpecV({ pic: { sha256: SHA, width: 8, height: 8 } }, "pic").errors.includes('rig dropped (asset "pic" is not a declared rig asset)'));
+check("an image layer naming a rig asset is dropped", imgSpec({ bun: { kind: "rig", sha256: SHA } } as never, "bun").errors.includes('image dropped (asset "bun" is a rig file, not an image)'));
+check("a rig layer without rigAsset needs no asset", validateAnimSpec({ background: "black", layers: [{ type: "rig" }] }).errors.length === 0);
+
 // 14. Plugin layers (spec 024): declared, registered, version-matched, typed.
 registerPlugin(GOOD);
 const extSpec = (plugins: unknown, type = "ext:good/starfield") => validateAnimSpec({ ...(plugins !== undefined ? { plugins } : {}), layers: [{ type: "grid" }, { type, count: 999 }] });

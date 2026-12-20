@@ -1,0 +1,402 @@
+{
+ "format": 1,
+ "box": [
+  600,
+  800
+ ],
+ "ink": "ink",
+ "line": 5,
+ "colours": {
+  "ink": {
+   "hex": "#1e2a33",
+   "role": "fg"
+  },
+  "teal": {
+   "hex": "#3aa6a0",
+   "role": "bg"
+  },
+  "metal": {
+   "hex": "#b8c2cc",
+   "role": "bg"
+  },
+  "dark": {
+   "hex": "#3b4a57",
+   "role": "fg"
+  },
+  "orange": {
+   "hex": "#f08a3c",
+   "role": "accent"
+  },
+  "lime": {
+   "hex": "#9bd34c",
+   "role": "bg"
+  },
+  "glow": {
+   "hex": "#7ff3ff",
+   "role": "accent"
+  },
+  "screen": {
+   "hex": "#14212b",
+   "role": "fg"
+  }
+ },
+ "bones": [
+  {
+   "name": "hip",
+   "pivot": [
+    300,
+    600
+   ],
+   "control": "lean"
+  },
+  {
+   "name": "spine",
+   "pivot": [
+    300,
+    600
+   ],
+   "parent": "hip",
+   "stretch": true
+  },
+  {
+   "name": "head",
+   "pivot": [
+    300,
+    370
+   ],
+   "parent": "spine",
+   "control": "head"
+  },
+  {
+   "name": "antenna",
+   "pivot": [
+    300,
+    190
+   ],
+   "parent": "head",
+   "sway": {
+    "deg": 14,
+    "period": 1.7,
+    "phase": 0.4
+   }
+  },
+  {
+   "name": "armL",
+   "pivot": [
+    206,
+    404
+   ],
+   "parent": "spine",
+   "control": "armL"
+  },
+  {
+   "name": "foreL",
+   "pivot": [
+    182,
+    496
+   ],
+   "parent": "armL",
+   "control": "foreL"
+  },
+  {
+   "name": "handL",
+   "pivot": [
+    175,
+    580
+   ],
+   "parent": "foreL",
+   "control": "handL"
+  },
+  {
+   "name": "armR",
+   "pivot": [
+    394,
+    404
+   ],
+   "parent": "spine",
+   "control": "armR"
+  },
+  {
+   "name": "foreR",
+   "pivot": [
+    418,
+    496
+   ],
+   "parent": "armR",
+   "control": "foreR"
+  },
+  {
+   "name": "handR",
+   "pivot": [
+    425,
+    580
+   ],
+   "parent": "foreR",
+   "control": "handR"
+  },
+  {
+   "name": "legL",
+   "pivot": [
+    255,
+    600
+   ],
+   "parent": "hip",
+   "control": "legL"
+  },
+  {
+   "name": "legR",
+   "pivot": [
+    345,
+    600
+   ],
+   "parent": "hip",
+   "control": "legR"
+  }
+ ],
+ "parts": [
+  {
+   "bone": "legL",
+   "d": "M 234 600 L 276 600 L 272 690 L 238 690 Z",
+   "z": 10,
+   "fill": "metal"
+  },
+  {
+   "bone": "legL",
+   "d": "M 204 690 L 292 690 Q 298 722 286 730 L 210 730 Q 198 722 204 690 Z",
+   "z": 11,
+   "fill": "dark"
+  },
+  {
+   "bone": "legR",
+   "d": "M 366.0 600 L 324.0 600 L 328.0 690 L 362.0 690 Z",
+   "z": 10,
+   "fill": "metal"
+  },
+  {
+   "bone": "legR",
+   "d": "M 396.0 690 L 308.0 690 Q 302.0 722 314.0 730 L 390.0 730 Q 402.0 722 396.0 690 Z",
+   "z": 11,
+   "fill": "dark"
+  },
+  {
+   "bone": "antenna",
+   "d": "M 295 190 L 305 190 L 305 96 L 295 96 Z",
+   "z": 20,
+   "fill": "metal"
+  },
+  {
+   "bone": "antenna",
+   "d": "M 285 86 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0 Z",
+   "z": 21,
+   "fill": "orange"
+  },
+  {
+   "bone": "spine",
+   "d": "M 205 392 Q 205 374 224 374 L 376 374 Q 395 374 395 392 L 408 588 Q 408 612 384 612 L 216 612 Q 192 612 192 588 Z",
+   "z": 30,
+   "fill": "teal"
+  },
+  {
+   "bone": "spine",
+   "d": "M 238 428 L 362 428 L 362 548 L 238 548 Z",
+   "z": 31,
+   "fill": "dark",
+   "line": 4
+  },
+  {
+   "bone": "spine",
+   "d": "M 255 458 a 11 11 0 1 0 22 0 a 11 11 0 1 0 -22 0 Z",
+   "z": 32,
+   "fill": "orange",
+   "line": 3
+  },
+  {
+   "bone": "spine",
+   "d": "M 289 458 a 11 11 0 1 0 22 0 a 11 11 0 1 0 -22 0 Z",
+   "z": 32,
+   "fill": "lime",
+   "line": 3
+  },
+  {
+   "bone": "spine",
+   "d": "M 323 458 a 11 11 0 1 0 22 0 a 11 11 0 1 0 -22 0 Z",
+   "z": 32,
+   "fill": "glow",
+   "line": 3
+  },
+  {
+   "bone": "spine",
+   "d": "M 254 498 L 346 498 M 254 520 L 318 520",
+   "z": 33,
+   "line": 6
+  },
+  {
+   "bone": "spine",
+   "d": "M 214 580 L 386 580",
+   "z": 34,
+   "line": 3
+  },
+  {
+   "bone": "spine",
+   "d": "M 278 352 L 322 352 L 322 378 L 278 378 Z",
+   "z": 35,
+   "fill": "metal"
+  },
+  {
+   "bone": "head",
+   "d": "M 174 292 a 16 16 0 1 0 32 0 a 16 16 0 1 0 -32 0 Z",
+   "z": 40,
+   "fill": "metal"
+  },
+  {
+   "bone": "head",
+   "d": "M 394 292 a 16 16 0 1 0 32 0 a 16 16 0 1 0 -32 0 Z",
+   "z": 40,
+   "fill": "metal"
+  },
+  {
+   "bone": "head",
+   "d": "M 190 262 C 190 172 410 172 410 262 L 410 330 Q 410 362 378 362 L 222 362 Q 190 362 190 330 Z",
+   "z": 41,
+   "fill": "teal"
+  },
+  {
+   "bone": "head",
+   "d": "M 216 242 Q 216 222 236 222 L 364 222 Q 384 222 384 242 L 384 318 Q 384 340 364 340 L 236 340 Q 216 340 216 318 Z",
+   "z": 42,
+   "fill": "screen",
+   "line": 4
+  },
+  {
+   "bone": "head",
+   "d": "M 243 268 a 19 19 0 1 0 38 0 a 19 19 0 1 0 -38 0 Z M 319 268 a 19 19 0 1 0 38 0 a 19 19 0 1 0 -38 0 Z",
+   "z": 43,
+   "fill": "glow",
+   "line": 0,
+   "slot": "eyes",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 262 262 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z M 338 262 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z",
+   "z": 44,
+   "fill": "screen",
+   "line": 0,
+   "slot": "eyes",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 242 266 L 282 266 L 282 272 L 242 272 Z M 318 266 L 358 266 L 358 272 L 318 272 Z",
+   "z": 43,
+   "fill": "glow",
+   "line": 0,
+   "slot": "eyes",
+   "state": "closed"
+  },
+  {
+   "bone": "head",
+   "d": "M 268 304 Q 300 318 332 304 L 332 311 Q 300 326 268 311 Z",
+   "z": 45,
+   "fill": "glow",
+   "line": 0,
+   "slot": "mouth",
+   "state": "closed"
+  },
+  {
+   "bone": "head",
+   "d": "M 272 298 L 328 298 L 328 318 L 272 318 Z",
+   "z": 45,
+   "fill": "glow",
+   "line": 0,
+   "slot": "mouth",
+   "state": "open"
+  },
+  {
+   "bone": "head",
+   "d": "M 266 292 L 334 292 L 334 328 L 266 328 Z",
+   "z": 45,
+   "fill": "glow",
+   "line": 0,
+   "slot": "mouth",
+   "state": "wide"
+  },
+  {
+   "bone": "head",
+   "d": "M 280 292 L 280 328 M 300 292 L 300 328 M 320 292 L 320 328",
+   "z": 46,
+   "fill": "screen",
+   "line": 3,
+   "slot": "mouth",
+   "state": "wide"
+  },
+  {
+   "bone": "head",
+   "d": "M 232 200 L 250 186 M 368 200 L 350 186",
+   "z": 47,
+   "line": 4
+  },
+  {
+   "bone": "armL",
+   "d": "M 190 398 L 222 406 L 198 498 L 166 490 Z",
+   "z": 60,
+   "fill": "metal",
+   "group": "armL"
+  },
+  {
+   "bone": "foreL",
+   "d": "M 168 494 L 198 500 L 190 580 L 160 578 Z",
+   "z": 60,
+   "fill": "metal",
+   "group": "armL"
+  },
+  {
+   "bone": "foreL",
+   "d": "M 165 496 a 17 17 0 1 0 34 0 a 17 17 0 1 0 -34 0 Z",
+   "z": 60,
+   "fill": "orange",
+   "group": "armL"
+  },
+  {
+   "bone": "handL",
+   "d": "M 148 578 L 202 578 L 208 614 L 190 600 L 176 628 L 162 600 L 142 614 Z",
+   "z": 60,
+   "fill": "dark",
+   "group": "armL"
+  },
+  {
+   "bone": "armR",
+   "d": "M 410.0 398 L 378.0 406 L 402.0 498 L 434.0 490 Z",
+   "z": 60,
+   "fill": "metal",
+   "group": "armR"
+  },
+  {
+   "bone": "foreR",
+   "d": "M 432.0 494 L 402.0 500 L 410.0 580 L 440.0 578 Z",
+   "z": 60,
+   "fill": "metal",
+   "group": "armR"
+  },
+  {
+   "bone": "foreR",
+   "d": "M 435.0 496 a 17 17 0 1 1 -34.0 0 a 17 17 0 1 1 34.0 0 Z",
+   "z": 60,
+   "fill": "orange",
+   "group": "armR"
+  },
+  {
+   "bone": "handR",
+   "d": "M 452.0 578 L 398.0 578 L 392.0 614 L 410.0 600 L 424.0 628 L 438.0 600 L 458.0 614 Z",
+   "z": 60,
+   "fill": "dark",
+   "group": "armR"
+  },
+  {
+   "bone": "spine",
+   "d": "M 188 404 a 18 18 0 1 0 36 0 a 18 18 0 1 0 -36 0 Z M 376 404 a 18 18 0 1 0 36 0 a 18 18 0 1 0 -36 0 Z",
+   "z": 61,
+   "fill": "orange"
+  }
+ ]
+}

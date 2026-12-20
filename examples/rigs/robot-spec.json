@@ -1,0 +1,83 @@
+{
+  "background": "white",
+  "assets": {
+    "robot": {
+      "kind": "rig",
+      "sha256": "9ec46a1af2a9f1e2b3d98084cad745f331e6ba9118e8568efaa900545d0b7af1"
+    }
+  },
+  "layers": [
+    {
+      "type": "rig",
+      "rigAsset": "robot",
+      "x": 0.5,
+      "y": 0.95,
+      "scale": 0.9,
+      "bind": {
+        "breathe": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 2,
+          "out": [
+            0,
+            0.025
+          ]
+        },
+        "headAngle": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 4,
+          "out": [
+            -8,
+            8
+          ]
+        },
+        "armR": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 2,
+          "out": [
+            -120,
+            0
+          ]
+        },
+        "foreR": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 2,
+          "out": [
+            -40,
+            0
+          ]
+        },
+        "handR": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 0.5,
+          "out": [
+            -25,
+            20
+          ]
+        },
+        "armL": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 4,
+          "out": [
+            0,
+            15
+          ]
+        },
+        "legR": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 1,
+          "out": [
+            -4,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

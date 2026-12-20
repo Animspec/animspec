@@ -10,6 +10,7 @@ and supplied by the host as the parsed object. Field rules: data-model.md. `sani
   "format": 1,
   "box": [200, 300],
   "ink": "ink",
+  "line": 4,
   "colours": {
     "ink":  { "hex": "#2b2118", "role": "fg" },
     "body": { "hex": "#e8a15c", "role": "bg" },
@@ -52,7 +53,9 @@ as the built-in rigs). Units are the box's.
 | present | −60 | −20 | 60 | 20 |
 | reach | −120 | 10 | 0 | 0 |
 
-Presets assume arms hanging down at rest; the right arm is on the viewer's left (on the viewer's right with `flip`).
+Presets assume arms hanging down at rest. "R" is the arm on the viewer's right in the rest drawing, as in the built-in
+rigs (`wave` raises the arm on the viewer's right); raising it is negative, raising the left arm positive. With
+`flip`, the same arm is drawn on the viewer's left.
 Angles are in the character's own frame; `flip` mirrors the drawn result, so a mirrored character's positive angle
 turns anticlockwise on screen. Values are confirmed against the
 test rigs during implementation and recorded here.

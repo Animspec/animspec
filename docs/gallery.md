@@ -7,7 +7,7 @@ same fixed seed while the signal sweeps quiet to loud and back. The
 [vocabulary page](/vocabulary) carries the full param tables: each card here
 is a picture and a name, the vocabulary is the reference.
 
-Vocabulary version 33 · 57 primitives ·
+Vocabulary version 34 · 57 primitives ·
 rendered with `npm run loops:generate`
 
 <div class="cards">
@@ -260,10 +260,10 @@ rendered with `npm run loops:generate`
     </figcaption>
   </figure>
   <figure class="card">
-    <img src="/loops/rig.gif" alt="rig: a layered cut-out character (head, eyes, mouth, torso, arms) in a built-in vector rig — host, bot or cel — posed by named scalars, with the mouth driven by the signal for talking hosts and characters" loading="lazy">
+    <img src="/loops/rig.gif" alt="rig: a layered cut-out character posed by named scalars, with the mouth driven by the signal for talking hosts and characters: a built-in vector rig (host, bot or cel), or any vector character drawn as data in a declared rig file (rigAsset) that blinks, talks, sways and breathes and moves its arms, head, lean and legs" loading="lazy">
     <figcaption>
       <h3>rig<span class="tier">contrib</span></h3>
-      <p>a layered cut-out character (head, eyes, mouth, torso, arms) in a built-in vector rig — host, bot or cel — posed by named scalars, with the mouth driven by the signal for talking hosts and characters</p>
+      <p>a layered cut-out character posed by named scalars, with the mouth driven by the signal for talking hosts and characters: a built-in vector rig (host, bot or cel), or any vector character drawn as data in a declared rig file (rigAsset) that blinks, talks, sways and breathes and moves its arms, head, lean and legs</p>
       <p class="meta">sprite · <a href="https://github.com/tosin2013/animspec/blob/main/src/primitives/registry.ts">source</a></p>
     </figcaption>
   </figure>

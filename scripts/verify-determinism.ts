@@ -1528,6 +1528,49 @@ const CROSS_TYPE_TOLERANCE = 8;
   check("pose: 14 actions repeat on their listed cycle", offCycle.length === 0, offCycle.join(", "));
 }
 
+// ---- rig files (spec 040) ----------------------------------------------------
+// A character drawn from a rig file: repeat renders identical, frames rendered
+// alone equal the full render, and the shared motion (arm, blink, mouth) acts.
+{
+  console.log("\nrig files (spec 040)");
+  const RW = 320, RH = 320;
+  const rigFile = (name: string) => JSON.parse(fs.readFileSync(new URL(`../examples/rigs/${name}.json`, import.meta.url), "utf8")) as object;
+  const specFor = (name: string) => JSON.parse(fs.readFileSync(new URL(`../examples/rigs/${name}-spec.json`, import.meta.url), "utf8")) as Record<string, any>;
+  // A syllable-like level, closed form in the frame index.
+  const level = (i: number) => Math.min(1, Math.max(0, Math.sin(2 * Math.PI * 3.1 * (i / 30)) * (0.55 + 0.45 * Math.sin(2 * Math.PI * 0.4 * (i / 30) + 1))));
+  const frameAt = (i: number): SignalFrame => ({ index: i, t: i / 30, values: new Float64Array(16).fill(level(i)), spectrum: new Float64Array(16).fill(level(i) / 2), amplitude: level(i), energy: level(i) } as SignalFrame);
+  const renderRig = (spec: unknown, assets: Record<string, object>, i: number, creative = true, validate = true): string => {
+    const c = createCanvas(RW, RH);
+    const ctx = c.getContext("2d");
+    const drawn = validate ? validateAnimSpec(spec).spec : spec;
+    drawSpec(ctx as never, { width: RW, height: RH }, frameAt(i), drawn as never, { reducedFlicker: true, creative, seed: 0, assets } as never);
+    return crypto.createHash("sha256").update(ctx.getImageData(0, 0, RW, RH).data).digest("hex");
+  };
+  for (const name of ["rabbit", "robot"]) {
+    const spec = specFor(name);
+    const full1 = Array.from({ length: 120 }, (_, i) => renderRig(spec, { [name]: rigFile(name) }, i));
+    const full2 = Array.from({ length: 120 }, (_, i) => renderRig(spec, { [name]: rigFile(name) }, i));
+    check(`rig ${name}: 120 frames render identically twice`, full1.every((h, i) => h === full2[i]));
+    // Frames 100..119 alone, from a freshly parsed rig file and a fresh spec.
+    const alone = Array.from({ length: 20 }, (_, k) => renderRig(specFor(name), { [name]: rigFile(name) }, 100 + k));
+    check(`rig ${name}: frames 100-119 rendered alone match the full render`, alone.every((h, k) => h === full1[100 + k]));
+    check(`rig ${name}: the clip moves (at least 100 distinct frames of 120)`, new Set(full1).size >= 100, `${new Set(full1).size}`);
+    // The shared motion, each mechanism alone (no binds, no signal drive).
+    const still = (extra: Record<string, unknown>, i = 10) => renderRig({ ...spec, layers: [{ type: "rig", rigAsset: name, x: 0.5, y: 0.95, scale: 0.9, drive: "none", ...extra }] }, { [name]: rigFile(name) }, i);
+    check(`rig ${name}: the right arm control moves the character`, still({}) !== still({ armR: -120 }));
+    check(`rig ${name}: a pose preset moves the character`, still({}) !== still({ pose: "wave" }));
+    check(`rig ${name}: the seeded blink closes the eyes (frame 55 differs from frame 10)`, still({ sway: 0 }, 55) !== still({ sway: 0 }, 10));
+    const mouths = new Set([0, 0.3, 0.8].map((m) => still({ mouthOpen: m, sway: 0 })));
+    check(`rig ${name}: three mouth values give three mouth shapes`, mouths.size === 3, `${mouths.size}`);
+    check(`rig ${name}: palette mode differs from creative mode`, renderRig(spec, { [name]: rigFile(name) }, 10, false) !== full1[10]);
+  }
+  // A rig layer naming a rig the host did not supply draws nothing; so does a malformed rig.
+  const empty = renderRig({ background: "white", layers: [] }, {}, 0, true, false);
+  const spec = specFor("rabbit");
+  check("rig: a missing rig object draws nothing", renderRig(spec, {}, 0) === empty);
+  check("rig: a malformed rig object draws nothing and does not throw", renderRig(spec, { rabbit: { format: 7 } }, 0) === empty);
+}
+
 if (failures > 0) {
   console.error(`\ndeterminism gate FAILED (${failures} check(s))`);
   process.exit(1);
