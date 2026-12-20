@@ -27,9 +27,9 @@ export default puppet;
   "plugins": { "puppet": { "version": "0.1.0" } },
   "layers": [{
     "type": "ext:puppet/mesh", "asset": "hero", "x": 0.5, "y": 0.55, "size": 0.9,
-    "bones": "spine 0.5 0.62 0.5 0.38 0.18 -;neck 0.5 0.38 0.5 0.3 0.08 spine;head 0.5 0.3 0.5 0.12 0.14 neck;arm 0.62 0.36 0.74 0.5 0.08 spine;fore 0.74 0.5 0.8 0.64 0.07 arm",
+    "bones": "spine 0.5 0.62 0.5 0.38 0.18 -;neck 0.5 0.38 0.5 0.3 0.08 spine;head 0.5 0.3 0.5 0.12 0.14 neck;arm 0.62 0.36 0.74 0.5 0.045 spine;fore 0.74 0.5 0.8 0.64 0.04 arm",
     "sway": 0.4, "sway2": 0.9, "swayFrom": 0.62,
-    "bind": { "r3": { "from": "osc", "wave": "sine", "period": 3, "out": [-10, 60] }, "r2": { "from": "band:2", "out": [-4, 4] } }
+    "bind": { "r3": { "from": "osc", "wave": "sine", "period": 3, "out": [-55, 5] }, "r2": { "from": "band:2", "out": [-4, 4] } }
   }]
 }
 ```

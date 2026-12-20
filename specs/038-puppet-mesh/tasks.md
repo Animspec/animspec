@@ -115,7 +115,7 @@ more further down.
 **Independent Test**: `docs/user-guide.md` "Plugins" names the sixth argument, its asset map, creative mode and the
 per-layer seed, with an example.
 
-- [ ] T028 [P] [US4] Add the "What `draw` receives" bullet and its example (at most six lines) to the "Plugins" section of `docs/user-guide.md` (line 397), exactly as contracts/plugin-docs.md specifies; change no code
+- [x] T028 [P] [US4] Add the "What `draw` receives" bullet and its example (at most six lines) to the "Plugins" section of `docs/user-guide.md` (line 397), exactly as contracts/plugin-docs.md specifies; change no code
 - [ ] T029 [US4] Run `npm run site:check` and `npm run check` in animspec to confirm the documentation change breaks nothing
 
 **Checkpoint**: all four stories are done.
