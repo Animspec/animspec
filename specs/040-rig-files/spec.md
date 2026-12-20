@@ -162,7 +162,7 @@ only palette colours there, and the built-in rigs draw exactly as before.
 - **FR-008**: All motion (controls, sway, breathing, blinking, talking) MUST be a closed form of the frame's time,
   the signal values and the layer's params, so any frame renders alone and repeat renders are byte-identical.
 - **FR-009**: Outside creative mode, and in pixel mode, every shape MUST use its colour's palette role; in creative
-  mode it MUST use the creative colour.
+  mode it MUST use the creative colour (the Principle III exception for declared rig assets, Boundaries).
 - **FR-010**: Validation MUST skip, never fail on: a joint with a missing or later-listed parent (with its
   descendants), a shape on a missing joint, a shape whose path does not parse, a colour name not defined (it
   falls back to the foreground role), and entries of the wrong type. A diagnostic MUST name each skipped entry.
@@ -205,6 +205,63 @@ only palette colours there, and the built-in rigs draw exactly as before.
 - **SC-007**: The recorded reference frames for `host`, `bot` and `cel` are unchanged.
 - **SC-008**: A model given only the documentation writes a third original character as a rig file that renders
   and moves on its first or second attempt.
+
+## Boundaries *(mandatory, constitution Principle VII)*
+
+### Outcome
+
+- **For a model or person writing a spec**: any vector character they draw as a rig file talks, blinks, moves, sways
+  and breathes, with no animation code, within the frame budget and byte-identical on repeat.
+- **For animspec**: characters are vector by default; bitmap characters stay with the puppet plugin (item 038).
+
+### In scope
+
+- The rig-file format (version 1), its validation and caps, and its documentation for authors and models.
+- A second kind of declared asset, a rig file, beside image assets: declared by id with its sha256, supplied by the
+  host already parsed, and checked by digest in the command-line renderer.
+- New params on the existing `rig` primitive that name a rig asset and drive the shared controls; `host`, `bot` and
+  `cel` unchanged.
+- The vocabulary change, its reference cases and `golden/CHANGES.md` row, and the prompt and schema text.
+- Two original example characters (a rabbit and a robot) as test rigs and gallery examples.
+
+**Boundary changes** (each amended in the constitution in the same change):
+
+1. *Principle III exception*: in creative mode, shapes of a declared, sha256-pinned rig asset keep the rig's own
+   colours, as image assets keep theirs; outside creative mode every rig colour resolves to its palette role.
+   Decided by the maintainer on 2026-12-20.
+2. *Principle IV*: a `rig` layer may name a declared rig asset; a rig file, like a bitmap, is never named by path or
+   URL and is supplied by the host, never read by `draw`.
+3. *Scope baseline, command-line renderer*: the renderer also loads the rig files a spec declares (`<id>.json`
+   beside the spec or in `--assets`), checked by sha256 before rendering.
+
+No new primitive, runtime dependency, external service or platform.
+
+### Out of scope
+
+- **Changing `host`, `bot` or `cel`**: they keep their drawing and reference frames; any change is a normal `rig`
+  change with its own reference log entry.
+- **Bitmap and AI-generated characters**: held by the puppet plugin (item 038, `Animspec/puppet`).
+- **Pixel characters**: held by `sprite` and `stickman`.
+- **Grouping separate layers**: held by item 039 (group layer).
+- **Four-legged, winged or other non-biped control sets, attachments and lag chains**: a later step (Issues #254,
+  #255); a non-biped rig maps only the controls it has.
+- **Gradients, textures and filters inside rig files**: shapes are flat colours.
+- **Writing rig files for users**: models and people write them; animspec-skills may offer a builder later.
+
+### External dependencies
+
+- None. Vector paths are drawn by the pinned `@napi-rs/canvas`, already the only runtime dependency.
+
+### Non-negotiable constraints
+
+- **Principle I**: every frame is a closed form of the spec, the signal and the seed; parsing a rig is pure.
+- **Principle II**: the new params are registry params with types, bounds and defaults; prompt and schema stay
+  generated.
+- **Principle III**: CPU software rasteriser only; palette roles outside creative mode; `draw` does no file access.
+- **Principle IV**: rig files are untrusted data, sanitised with caps, never executed.
+- **Principle V**: no existing reference frame moves; the vocabulary version is bumped.
+- **Principle VI**: `npm run verify` covers the new cases and the malformed-rig set offline.
+- **Budget**: 3,000 counted operations and 50 ms per frame at 1920 × 1080 for a rig at every cap.
 
 ## Assumptions
 
