@@ -1,0 +1,20 @@
+{
+  "background": "white",
+  "plugins": { "vecspike": { "version": "0.0.1" } },
+  "layers": [
+    {
+      "type": "ext:vecspike/character",
+      "x": 0.5, "y": 0.5, "size": 1,
+      "sway": 0.6, "swayHz": 0.5,
+      "bind": {
+        "breathe": { "from": "osc", "wave": "sine", "period": 2, "out": [0, 0.02] },
+        "head": { "from": "osc", "wave": "sine", "period": 4, "out": [-6, 6] },
+        "armR": { "from": "osc", "wave": "sine", "period": 2, "out": [-55, 0] },
+        "foreR": { "from": "osc", "wave": "sine", "period": 2, "out": [-50, 0] },
+        "handR": { "from": "osc", "wave": "sine", "period": 0.5, "out": [-25, 15] },
+        "armL": { "from": "osc", "wave": "sine", "period": 4, "out": [0, 8] },
+        "spread": { "from": "osc", "wave": "sine", "period": 2, "out": [0.2, 1] }
+      }
+    }
+  ]
+}
