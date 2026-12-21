@@ -394,12 +394,14 @@ A spec can be a shot list (0.8.0, spec 025): a `sequence` of clips in place of t
     `iris` reveal the new clip with each pixel taken from one clip.
   - `fade` mixes them.
   - After a gap, a transition blends from the background.
-- **Rendering**: any frame renders alone identically, so chunked renders match.
+- **Rendering**: any frame renders alone identically, so chunked renders match. Without
+  `--end`, `animspec render` stops at the last clip's `to` instead of the end of the signal
+  track (issue #200); give `--end` to render further.
 - **Budget**: a transition frame renders two clips off-screen. The drawing-operation count
   doesn't see that work, but the 200 ms per 1080p frame limit still bounds it.
 - **Validation**: invalid clips (overlapping, out of order, empty) are dropped and reported
   as `sequence[i]: …`. Top-level `layers` and `camera` beside a sequence are ignored and
-  reported.
+  reported, except an empty `layers: []`, which the validator itself returns (issue #243).
 
 #### Plugins
 

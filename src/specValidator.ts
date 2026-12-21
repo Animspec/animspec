@@ -164,7 +164,9 @@ export function validateAnimSpec(input: unknown): ValidationResult {
   // Sequence (spec 025): the spec's layers live in its clips; top-level layers
   // and camera beside a sequence are ignored and reported.
   if (obj.sequence !== undefined) {
-    if (obj.layers !== undefined) errors.push("layers ignored (the spec has a sequence)");
+    // An empty `layers` beside a sequence is what this validator returns, so it
+    // must validate cleanly again (issue #243); a non-empty one is still reported.
+    if (obj.layers !== undefined && !(Array.isArray(obj.layers) && obj.layers.length === 0)) errors.push("layers ignored (the spec has a sequence)");
     if (obj.camera !== undefined) errors.push("camera ignored (the spec has a sequence)");
     const sequence = sanitizeSequence(obj.sequence, { plugins, assets }, errors, dropped);
     if (sequence.length === 0) {

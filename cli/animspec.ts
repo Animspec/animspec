@@ -9,7 +9,8 @@
  * stdout in --raw mode carries only concatenated RGBA bytes, one
  * width × height × 4 block per frame in index order — a clean pipe into an
  * encoder. Everything else (progress, dropped layers, the validator's errors,
- * the final manifest) is JSON lines on stderr. --strict exits 2 when the spec
+ * the final manifest) is JSON lines on stderr. --end defaults to the end of
+ * the track, or for a sequence spec to its last clip's end. --strict exits 2 when the spec
  * has any validation error or dropped layer. Exit codes: 0 success, 2 usage or file
  * error, 3 corrupt signal track, 4 range outside the track, 5 a missing or
  * mismatched asset (spec 022).

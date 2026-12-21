@@ -306,6 +306,23 @@ for (const c of MALFORMED_RIGS) {
   check(`malformed rig (${c.name}): reported, never thrown`, !threw && !!r && r.problems.includes(c.problem) && !!kept, threw || JSON.stringify({ problems: r?.problems.slice(0, 4), bones: r?.rig?.bones.length, parts: r?.rig?.parts.length }));
 }
 check("at least 10 malformed rigs are checked", MALFORMED_RIGS.length >= 10);
+
+// Issue #243: the validator's output validates cleanly again, sequences included.
+{
+  const a = validateAnimSpec({ background: "black", sequence: [{ from: 0, to: 30, layers: [{ type: "grid" }] }] });
+  const b = validateAnimSpec(a.spec);
+  check("a validated sequence spec validates again with no errors", a.errors.length === 0 && b.errors.length === 0 && JSON.stringify(b.spec) === JSON.stringify(a.spec), JSON.stringify(b.errors));
+  const c = validateAnimSpec({ background: "black", layers: [{ type: "grid" }], sequence: [{ from: 0, to: 30, layers: [{ type: "grid" }] }] });
+  check("non-empty layers beside a sequence are still reported", c.errors.includes("layers ignored (the spec has a sequence)"));
+}
+// Issue #244: multi-line params keep their line breaks; other strings still flatten.
+{
+  const r = validateAnimSpec({ background: "black", layers: [{ type: "type-reveal", mode: "line", text: "ONE\r\nTWO\nTHREE" }, { type: "code-block", code: "a = 1\nb = 2" }, { type: "quote-card", quote: "A\nB" }] });
+  const [tr, cb, qc] = r.spec?.layers ?? [];
+  check("type-reveal text keeps its line breaks (CRLF normalised)", tr?.text === "ONE\nTWO\nTHREE", JSON.stringify(tr?.text));
+  check("code-block code keeps its line breaks", cb?.code === "a = 1\nb = 2", JSON.stringify(cb?.code));
+  check("a single-line string param still turns line breaks into spaces", qc?.quote === "A B", JSON.stringify(qc?.quote));
+}
 const capped = sanitizeRig(capRig());
 check("the cap rig is at every cap and clean", capped.problems.length === 0 && capped.rig?.bones.length === 32 && capped.rig?.parts.length === 256 && capped.rig?.parts.reduce((a, q) => a + q.d.length, 0) === 32000, JSON.stringify(capped.problems.slice(0, 3)));
 check("the example rigs are clean", ["rabbit", "robot"].every((n) => sanitizeRig(JSON.parse(fs.readFileSync(new URL(`../examples/rigs/${n}.json`, import.meta.url), "utf8"))).problems.length === 0));
