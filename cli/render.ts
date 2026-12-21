@@ -196,7 +196,13 @@ export async function main(argv: string[]): Promise<number> {
     return fail(EXIT_TRACK, `signal track: ${(e as Error).message}`);
   }
 
-  const end = args.values.end === undefined ? header.frameCount : intArg("--end", args.values.end, header.frameCount);
+  // Without --end a sequence spec stops at its last clip's end (issue #200):
+  // frames past it would only show the background. An explicit --end, or a
+  // --start at or past that end, keeps the whole track.
+  const seq = (spec as { sequence?: Array<{ to: number }> }).sequence;
+  const seqEnd = seq && seq.length > 0 ? seq[seq.length - 1].to : undefined;
+  const defaultEnd = seqEnd !== undefined && seqEnd > start ? Math.min(seqEnd, header.frameCount) : header.frameCount;
+  const end = args.values.end === undefined ? defaultEnd : intArg("--end", args.values.end, header.frameCount);
   if (!(Number.isSafeInteger(start) && Number.isSafeInteger(end)) || start > end || end > header.frameCount) {
     return fail(EXIT_RANGE, `range [${start}, ${end}) outside the track (${header.frameCount} frames)`);
   }

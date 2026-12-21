@@ -168,7 +168,7 @@
     {
       "version": 34,
       "hash": "a1758784c43a765b614d4e1f81b9e08842c092d59351ca2809e3aac67eea863e",
-      "summary": "rig gains rig files (spec 040): rigAsset names a declared rig asset; arm, forearm, hand, lean, leg, breathe and sway controls for rig files; flip mirrors any rig"
+      "summary": "rig gains rig files (spec 040): rigAsset names a declared rig asset; arm, forearm, hand, lean, leg, breathe and sway controls for rig files; flip mirrors any rig. String params may be multi-line: type-reveal text and code-block code keep their line breaks (issue #244)"
     }
   ],
   "current": {

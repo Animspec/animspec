@@ -327,6 +327,21 @@ export default { id: "good", version: "1.0.0", licence: "Apache-2.0", primitives
     const rigBigRun = run(imgArgs(rigBigPath));
     check("a rig file over 64 KiB exits 5", rigBigRun.status === 5 && rigBigRun.stderr.includes("asset bun: rig file over 65536 bytes"), `exit ${rigBigRun.status}: ${rigBigRun.stderr.slice(-200)}`);
 
+    // Sequences (issues #200 and #243): without --end the render stops at the
+    // last clip's end; --strict accepts a spec written from the validator's output.
+    const seqPath = path.join(tmp, "seq.spec.json");
+    fs.writeFileSync(seqPath, JSON.stringify(validateAnimSpec({ background: "black", sequence: [{ from: 0, to: 2, layers: [{ type: "grid" }] }, { from: 2, to: 3, layers: [{ type: "wave" }] }] }).spec));
+    const seqArgs = (...extra: string[]) => ["render", seqPath, "--signal", trackPath, "--seed", String(SEED), "--width", String(DIMS.width), "--height", String(DIMS.height), "--raw", ...extra];
+    const frameBytes = DIMS.width * DIMS.height * 4;
+    const seqDefault = run(seqArgs());
+    check("a sequence render without --end stops at the last clip (3 of 8 frames)", seqDefault.status === 0 && seqDefault.stdout.byteLength === 3 * frameBytes, `exit ${seqDefault.status}, ${seqDefault.stdout.byteLength / frameBytes} frames: ${seqDefault.stderr.slice(-200)}`);
+    const seqEndArg = run(seqArgs("--end", String(FRAMES)));
+    check("an explicit --end past the sequence still renders the whole range", seqEndArg.status === 0 && seqEndArg.stdout.byteLength === FRAMES * frameBytes);
+    const seqLate = run(seqArgs("--start", "5"));
+    check("a --start past the sequence end renders to the end of the track", seqLate.status === 0 && seqLate.stdout.byteLength === (FRAMES - 5) * frameBytes, `exit ${seqLate.status}: ${seqLate.stderr.slice(-200)}`);
+    const seqStrict = run(seqArgs("--strict"));
+    check("--strict accepts a sequence spec written from the validator's output", seqStrict.status === 0, `exit ${seqStrict.status}: ${seqStrict.stderr.slice(-200)}`);
+
     // ---- 5. exit codes ------------------------------------------------------
 
     const noSignal = run(["render", specPath, "--raw"]);

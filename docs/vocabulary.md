@@ -45,7 +45,7 @@ Current version: **34**
 | 31 | table-reveal x/w/y/h/fontSize and ellipsis cells, stat-callout captionWidth with a two-line wrap (#222); type-reveal fit none/shrink/wrap (#202); defaults reproduce every existing frame |
 | 32 | image loop repeat/once/pingpong for sprite sheets (#173); the default reproduces every existing frame |
 | 33 | halftone, burst and the pop profile |
-| 34 | rig gains rig files (spec 040): rigAsset names a declared rig asset; arm, forearm, hand, lean, leg, breathe and sway controls for rig files; flip mirrors any rig |
+| 34 | rig gains rig files (spec 040): rigAsset names a declared rig asset; arm, forearm, hand, lean, leg, breathe and sway controls for rig files; flip mirrors any rig. String params may be multi-line: type-reveal text and code-block code keep their line breaks (issue #244) |
 
 **57 primitives**: 25 core, 5 extended, 27 contrib, 0 legacy
 
@@ -566,7 +566,7 @@ No params.
 
 | Param | Type | Range / values | Default | Description |
 | --- | --- | --- | --- | --- |
-| `text` | string | up to 500 characters | (empty) | the text to reveal — the spec carries its own words; the active label when empty |
+| `text` | string | up to 500 characters | (empty) | the text to reveal — the spec carries its own words; the active label when empty. In line mode each line (a line break, or a typed \n) is one step |
 | `mode` | enum | `word`, `line` | `word` | reveal one word or one line per step |
 | `startFrame` | number | 0 – 1000000 | `0` | frame the first unit appears |
 | `framesPerUnit` | number | 1 – 600 | `12` | frames between units |
@@ -756,7 +756,7 @@ No params.
 
 | Param | Type | Range / values | Default | Description |
 | --- | --- | --- | --- | --- |
-| `code` | string | up to 1200 characters | (empty) | the code, lines separated by \n (in JSON write \\n: validation turns real line breaks into spaces), at most 24 lines, a tab drawn as 4 spaces; empty means the frame's labels, one line each |
+| `code` | string | up to 1200 characters | (empty) | the code, one line per line break (a typed \\n also works), at most 24 lines, a tab drawn as 4 spaces; empty means the frame's labels, one line each |
 | `startFrame` | number | 0 – 100000 | `0` | frame on which the first line appears |
 | `framesPerLine` | number | 0 – 600 | `6` | frames between one line appearing and the next; 0 shows every line at once |
 | `highlight` | number | -1 – 23 | `-1` | the line (from 0) marked with an accent bar and tint; -1 for none |

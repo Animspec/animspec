@@ -28,7 +28,18 @@ before; no reference frame moved. Constitution 6.7.0.
   `RIG_POSE_PRESETS` and `RIG_MAX_BYTES`.
 - **Examples and docs**: two original characters, `examples/rigs/rabbit.json` and `robot.json`, with specs and a
   two-character dialogue (`examples/rigs/dialogue.json`); the [Rig files](docs/rig-files.md) guide.
-- **Reference frames**: 15 added (`rig:file-*`, `rig:host-flip`); none moved.
+- **Reference frames**: 15 added (`rig:file-*`, `rig:host-flip`); 3 moved by the #244 fix below.
+
+Fixes:
+
+- **#243**: a sequence spec written from `validateAnimSpec`'s own output validates cleanly again, so `--strict` no
+  longer rejects it. A non-empty `layers` beside a sequence is still reported.
+- **#244**: `type-reveal` line mode works from a validated spec. String params can be multi-line, and
+  `type-reveal`'s `text` and `code-block`'s `code` now keep their line breaks (a typed `\n` still works); every other
+  string param still turns line breaks into spaces. `type-reveal:lines-left` was the one reference case that moved:
+  its two lines now draw on two rows.
+- **#200**: `animspec render` without `--end` stops at a sequence's last clip instead of rendering the whole signal
+  track.
 
 ## 1.0.0 — 2026-12-07 (vocabulary 33)
 

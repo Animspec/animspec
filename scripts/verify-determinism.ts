@@ -1616,6 +1616,22 @@ const CROSS_TYPE_TOLERANCE = 8;
   check("dialogue: in the second clip the robot talks and the rabbit listens", half(80, 0, false) !== half(80, 0.9, false) && half(80, 0, true) === half(80, 0.9, true));
 }
 
+// ---- type-reveal line mode from a validated spec (issue #244) -----------------
+{
+  console.log("\ntype-reveal line mode (issue #244)");
+  const W = 320, H = 180;
+  const at = (text: string, i: number) => {
+    const v = validateAnimSpec({ background: "black", layers: [{ type: "type-reveal", mode: "line", text, framesPerUnit: 10, fontSize: 24 }] });
+    const c = createCanvas(W, H);
+    const ctx = c.getContext("2d");
+    drawSpec(ctx as never, { width: W, height: H }, { index: i, t: i / 30, values: new Float64Array(8), spectrum: new Float64Array(8), amplitude: 0, energy: 0 } as SignalFrame, v.spec as never, { reducedFlicker: true, creative: false, seed: 0 } as never);
+    return crypto.createHash("sha256").update(ctx.getImageData(0, 0, W, H).data).digest("hex");
+  };
+  const lines = [at("ONE\nTWO\nTHREE", 2), at("ONE\nTWO\nTHREE", 12), at("ONE\nTWO\nTHREE", 40)];
+  check("type-reveal: a validated three-line text reveals in three steps", new Set(lines).size === 3);
+  check("type-reveal: a typed \\n is a line break too", at("ONE\\nTWO\\nTHREE", 12) === lines[1]);
+}
+
 if (failures > 0) {
   console.error(`\ndeterminism gate FAILED (${failures} check(s))`);
   process.exit(1);

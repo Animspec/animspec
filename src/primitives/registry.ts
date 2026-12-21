@@ -96,7 +96,8 @@ export type ParamSpec =
   | { type: "boolean"; default: boolean; desc?: string }
   | { type: "enum"; values: readonly string[]; default: string; desc?: string }
   // `example`: a valid sample value the gates probe instead of icon names (spec 018).
-  | { type: "string"; default: string; maxLen: number; desc?: string; example?: string };
+  // `multiline`: validation keeps line breaks (as \n) instead of turning them into spaces (issue #244).
+  | { type: "string"; default: string; maxLen: number; desc?: string; example?: string; multiline?: boolean };
 
 export type Category = "structure" | "signal-line" | "signal-bars" | "geometry" | "motion" | "text" | "sprite";
 
@@ -2909,7 +2910,7 @@ export const PRIMITIVES: PrimitiveDef[] = [
     description:
       "kinetic text reveal: the layer's own words (or lines) appear one by one on a frame schedule and then hold, with an optional accent emphasis span",
     params: {
-      text: { type: "string", maxLen: 500, default: "", desc: "the text to reveal — the spec carries its own words; the active label when empty" },
+      text: { type: "string", maxLen: 500, default: "", multiline: true, desc: "the text to reveal — the spec carries its own words; the active label when empty. In line mode each line (a line break, or a typed \\n) is one step" },
       mode: { type: "enum", values: ["word", "line"], default: "word", desc: "reveal one word or one line per step" },
       startFrame: { type: "number", min: 0, max: 1000000, default: 0, desc: "frame the first unit appears" },
       framesPerUnit: { type: "number", min: 1, max: 600, default: 12, desc: "frames between units" },
@@ -2926,7 +2927,7 @@ export const PRIMITIVES: PrimitiveDef[] = [
       const raw = str(l, "text", "") || (x.text ?? "").replace(/\s+/g, " ").trim();
       if (!raw.trim()) return;
       const mode = str(l, "mode", "word");
-      const units = mode === "line" ? raw.split("\n").map((s) => s.trim()).filter(Boolean) : raw.replace(/\s+/g, " ").trim().split(" ");
+      const units = mode === "line" ? raw.split(/\r\n|\r|\n|\\n/).map((s) => s.trim()).filter(Boolean) : raw.replace(/\\n/g, " ").replace(/\s+/g, " ").trim().split(" ");
       if (!units.length) return;
 
       const startFrame = num(l, "startFrame", 0);
@@ -4134,7 +4135,7 @@ export const PRIMITIVES: PrimitiveDef[] = [
     description:
       "a block of monospaced code: the layer's `code` split into lines on \\n (or the frame's labels, one line each, when empty), revealed one line at a time on a frame schedule or all at once, with an optional line-number gutter and one line or a range marked by an accent bar and tint; lines never wrap: a long line is clipped with … at the block's width, and lines past the frame's bottom are not drawn",
     params: {
-      code: { type: "string", maxLen: 1200, default: "", example: "function add(a, b) {\\n  return a + b;\\n}\\n\\nconst total = add(2, 3) + aVeryLongIdentifierThatRunsPastTheRightEdgeOfTheBlock;", desc: "the code, lines separated by \\n (in JSON write \\\\n: validation turns real line breaks into spaces), at most 24 lines, a tab drawn as 4 spaces; empty means the frame's labels, one line each" },
+      code: { type: "string", maxLen: 1200, default: "", multiline: true, example: "function add(a, b) {\\n  return a + b;\\n}\\n\\nconst total = add(2, 3) + aVeryLongIdentifierThatRunsPastTheRightEdgeOfTheBlock;", desc: "the code, one line per line break (a typed \\\\n also works), at most 24 lines, a tab drawn as 4 spaces; empty means the frame's labels, one line each" },
       startFrame: { type: "number", min: 0, max: 100000, default: 0, desc: "frame on which the first line appears" },
       framesPerLine: { type: "number", min: 0, max: 600, default: 6, desc: "frames between one line appearing and the next; 0 shows every line at once" },
       highlight: { type: "number", min: -1, max: 23, default: -1, desc: "the line (from 0) marked with an accent bar and tint; -1 for none" },
@@ -4425,7 +4426,7 @@ export function sanitizeLayer(raw: unknown): Record<string, unknown> | null {
     if (spec.type === "number") { const n = typeof v === "number" && Number.isFinite(v) ? v : spec.default; out[k] = Math.min(spec.max, Math.max(spec.min, n)); }
     else if (spec.type === "boolean") out[k] = typeof v === "boolean" ? v : spec.default;
     else if (spec.type === "enum") out[k] = spec.values.includes(v as string) ? v : spec.default;
-    else out[k] = typeof v === "string" ? v.replace(/[\r\n]+/g, " ").slice(0, spec.maxLen) : spec.default;
+    else out[k] = typeof v === "string" ? (spec.multiline ? v.replace(/\r\n?/g, "\n") : v.replace(/[\r\n]+/g, " ")).slice(0, spec.maxLen) : spec.default;
   }
   if (l.bind !== undefined) {
     // A well-formed bind map is part of the sanitized layer (spec 013); a
