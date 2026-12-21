@@ -8,16 +8,16 @@ before you write a spec, and again whenever a draft looks flat.
 
 Spend a minute on the three pages. They are drawn by the library itself.
 
-- **Showcase**: https://tosin2013.github.io/animspec/showcase.html
+- **Showcase**: https://animspec.github.io/animspec/showcase.html
   Finished looks, each with **its full spec under the picture**: retro
   profiles (Game Boy, Genesis, DOS, SNES), arcade HUDs (versus stage,
   vertical shooter, attract mode), camera moves (pan, shake, parallax), a
   `sequence` shot list, sprite sheets, print-exact bars, and the stickman
   presenter, fight and dancing crowd.
-- **Gallery**: https://tosin2013.github.io/animspec/gallery.html
+- **Gallery**: https://animspec.github.io/animspec/gallery.html
   One looping card per primitive. Use it to see what each layer looks like
   before you pick it.
-- **Vocabulary**: https://tosin2013.github.io/animspec/vocabulary.html
+- **Vocabulary**: https://animspec.github.io/animspec/vocabulary.html
   Every primitive and, from 0.12.0, every param with its range and default.
 
 **Start from a showcase spec when one is close.** Copy the spec under the

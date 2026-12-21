@@ -27,7 +27,7 @@ A model can only use what you show it. Three things, in this order:
    const schema = buildJsonSchema(subset);         // JSON schema for structured output
    ```
 
-   Browsing [VOCABULARY.md](../VOCABULARY.md) and the [gallery](https://tosin2013.github.io/animspec/gallery) helps you *choose* the kit; the generated prompt is what the model should *see*.
+   Browsing [VOCABULARY.md](../VOCABULARY.md) and the [gallery](https://animspec.github.io/animspec/gallery) helps you *choose* the kit; the generated prompt is what the model should *see*.
 
 2. **The public API** — `drawSpec`, `validateAnimSpec`, the SignalFrame track
    (`encodeSignalTrack` / `decodeSignalTrack`, and the per-frame reader

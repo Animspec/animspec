@@ -87,4 +87,4 @@ choosing fonts.
 - [Vocabulary](/vocabulary): every primitive, its params, its tier
 - [Design document](/DESIGN_DOC): the architecture, the ADRs, the gates
 - [npm](https://www.npmjs.com/package/animspec) and
-  [GitHub](https://github.com/tosin2013/animspec)
+  [GitHub](https://github.com/Animspec/animspec)

@@ -8,7 +8,7 @@ head tilt a host can drive per frame.
 
 See it working — a 3-second deterministic demo (synthetic speech envelope, seeded blink,
 talk → point → cheer pose sweep), rendered by
-[`scripts/demo-rig.ts`](https://github.com/tosin2013/animspec/blob/main/scripts/demo-rig.ts):
+[`scripts/demo-rig.ts`](https://github.com/Animspec/animspec/blob/main/scripts/demo-rig.ts):
 
 ![rig talking demo](/demo/rig-talking.gif)
 

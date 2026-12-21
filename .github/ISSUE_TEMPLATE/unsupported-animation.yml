@@ -1,5 +1,5 @@
 # Field IDs are a stable contract for host apps, which pre-fill them via:
-#   https://github.com/tosin2013/animspec/issues/new?template=unsupported-animation.yml&title=...&wanted=...&expected=...&actual=...&renderer=...&spec_hash=...&range=...&content_type=...&dropped=...&versions=...&host=...&reference=...
+#   https://github.com/Animspec/animspec/issues/new?template=unsupported-animation.yml&title=...&wanted=...&expected=...&actual=...&renderer=...&spec_hash=...&range=...&content_type=...&dropped=...&versions=...&host=...&reference=...
 # Renaming a field ID breaks pre-filled links; treat a rename as a compatibility change.
 name: Unsupported animation
 description: Something you wanted a spec to draw that the AnimSpec vocabulary can't draw today.
@@ -10,7 +10,7 @@ body:
     attributes:
       value: |
         Thanks for reporting a gap. You don't need to design a primitive: describe what you wanted, and a maintainer will decide whether it is already possible, a new param on an existing primitive, a new primitive, or out of scope.
-        Please check the [vocabulary](https://github.com/tosin2013/animspec/blob/main/docs/vocabulary.md) first. Don't paste private specs: a spec hash is enough to correlate reports.
+        Please check the [vocabulary](https://github.com/Animspec/animspec/blob/main/docs/vocabulary.md) first. Don't paste private specs: a spec hash is enough to correlate reports.
   - type: textarea
     id: wanted
     attributes:

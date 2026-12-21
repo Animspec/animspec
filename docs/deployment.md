@@ -4,7 +4,7 @@
 **Risk Level:** Medium
 **Last Updated:** 2026-10-09
 **Last Tested:** 2026-10-09
-**Runbook version:** 1.0.0 (this runbook's own revision, not the animspec release; the release steps are in [RELEASING.md](https://github.com/tosin2013/animspec/blob/main/RELEASING.md))
+**Runbook version:** 1.0.0 (this runbook's own revision, not the animspec release; the release steps are in [RELEASING.md](https://github.com/Animspec/animspec/blob/main/RELEASING.md))
 
 ---
 
@@ -44,7 +44,7 @@ A tag `v<version>` maps one-to-one to a published npm version, reproducible from
 
 ### Required access
 
-- [ ] Maintainer rights on `github.com/tosin2013/animspec`
+- [ ] Maintainer rights on `github.com/Animspec/animspec`
 - [ ] Permission to push tags to the repository
 - [ ] npm trusted publishing configured for the repository (OIDC)
 

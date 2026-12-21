@@ -159,11 +159,11 @@ maximum that includes zero, and say what the maximum is in a label or caption.
 
 **Find a look before you write — be a little creative.** Before step 3, spend
 a minute on the
-[showcase](https://tosin2013.github.io/animspec/showcase.html) (finished looks,
+[showcase](https://animspec.github.io/animspec/showcase.html) (finished looks,
 each with its full spec under the picture),
-the [gallery](https://tosin2013.github.io/animspec/gallery.html) (every
+the [gallery](https://animspec.github.io/animspec/gallery.html) (every
 primitive, moving) and the
-[vocabulary](https://tosin2013.github.io/animspec/vocabulary.html) (every
+[vocabulary](https://animspec.github.io/animspec/vocabulary.html) (every
 param). Write the piece's direction in one sentence, and when a showcase spec
 is close, start from it and adapt it rather than writing from a blank page.
 The levers (layered composition, camera moves, signal binds, clips with
@@ -378,7 +378,7 @@ order:
 
 ## Reference
 
-- User guide: https://github.com/tosin2013/animspec/blob/main/docs/user-guide.md
+- User guide: https://github.com/Animspec/animspec/blob/main/docs/user-guide.md
   (its header names the package version; a registry check keeps them equal
   from 0.12.0)
 - Signal track format quickstart: the repo's

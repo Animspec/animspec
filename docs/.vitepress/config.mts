@@ -48,7 +48,7 @@ export default withMermaid(
           { text: "Contributing", link: "/contributing" },
         ],
       },
-      { text: "GitHub", link: "https://github.com/tosin2013/animspec" },
+      { text: "GitHub", link: "https://github.com/Animspec/animspec" },
     ],
     sidebar: [
       {
