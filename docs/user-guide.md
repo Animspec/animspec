@@ -1,7 +1,7 @@
 # animspec User Guide
 
-**Version:** 1.1.0
-**Last Updated:** 2026-12-20
+**Version:** 1.1.1
+**Last Updated:** 2026-12-21
 **Audience:** developers who render deterministic animation from Node.js
 
 ---
@@ -874,7 +874,7 @@ The determinism promise is per processor type: byte-identical frames on the same
 The command-line renderer writes this manifest for you, as the last JSON line on stderr:
 
 ```json
-{"manifest":{"version":"1.1.0","vocabulary":34,"canvas":"1.0.11","arch":"arm64","width":1280,"height":720,
+{"manifest":{"version":"1.1.1","vocabulary":34,"canvas":"1.0.11","arch":"arm64","width":1280,"height":720,
   "start":0,"end":300,"seed":42,"frames":300,"fps":30,
   "specSha256":"…","signalSha256":"…","creative":false}}
 ```
@@ -1144,6 +1144,7 @@ The full list of changes in each release is in [CHANGELOG.md](https://github.com
 | 0.8.2 | 2026-10-28 | Reporting fixes: layers past 12 are reported (#155); the CLI prints the validator's errors and gains `--strict` (#154); the asset-id rule is stated; `type-reveal`'s wrap box is documented and reported off-frame (#156); `decodeSignalTrack` accepts raw file bytes (#157) |
 | 0.9.0 | 2026-10-28 | Vocabulary 19: `pixelMode` (whole-pixel, palette-exact `bars`, `hbars`, `rings`, `emitter`, `particles` and `image`, and rounded camera offsets; #111, #159) `tone2` on `bars` and `rings` (#158); the `versus-bars` and `hud-score` arcade HUD and the CPS II and tate style profiles (#105, #106); the `ticker` primitive (#139) |
 | 0.10.0 | 2026-10-28 | Vocabulary 22: palette profiles `gameboy-dmg` and `genesis` (#102, #104), `dither` `matrix: "2"`, `tetris` in pixel mode; the `fighter` character with `sprite` `pose` and `variant`; the `line-chart` primitive (#133); Game Boy, Genesis and horizontal arcade style profiles |
+| 1.1.1 | 2026-12-21 | No change to what is drawn: the repository moved to the Animspec org (github.com/Animspec/animspec), the package links there, the site is at animspec.github.io/animspec, and releases publish from the new home. |
 | 1.1.0 | 2026-12-20 | Vocabulary 34: rig files (spec 040), any vector character drawn from data with the shared poses, talking, blinking, sway and breathing; `flip` on `rig`; multi-line `type-reveal` and `code-block` text (#244); a validated sequence spec validates again (#243); the CLI stops at a sequence's end (#200). Constitution 6.7.0 |
 | 1.0.0 | 2026-12-07 | The stickman's motion exported (spec 034): `STICK_ACTIONS`, `STICK_TARGET_ACTIONS`, `STICK_CYCLES`, `stickPose`, `stickBones` and their types; no frame changes. v1.0 is characters that move and talk on a stable public surface and spec format; from here a breaking change is a major version |
 | 0.18.0 | 2026-12-06 | Vocabulary 33: print-art styles (spec 033, #143): the `pop` profile, `halftone` and `burst` |
