@@ -6,11 +6,11 @@ package version ships is listed because a render manifest that records the packa
 also pins the vocabulary it was drawn with. Intended changes to the reference frames are
 logged separately in [golden/CHANGES.md](golden/CHANGES.md).
 
-## Unreleased (vocabulary 34)
+## 1.1.0 — 2026-12-20 (vocabulary 34)
 
-Any vector character from a rig file. The `rig` primitive draws a character described as data, so a model can draw
+Any vector character from a rig file: the `rig` primitive draws a character described as data, so a model can draw
 the character it wants while animspec supplies the motion. The built-in `host`, `bot` and `cel` rigs draw exactly as
-before; no reference frame moved. Constitution 6.7.0.
+before. Three bug fixes ride along (#243, #244, #200); the #244 fix moved one reference case. Constitution 6.7.0.
 
 - **Rig files (spec 040)**: a spec declares a rig file as an asset (`{ "kind": "rig", "sha256": … }`) and a `rig`
   layer names it with `rigAsset`. Format 1: a design box, colours (a creative hex and a palette role each), bones

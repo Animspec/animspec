@@ -216,7 +216,7 @@ runner (Principle VI).
   answered in docs/rig-files.md.*
 - [X] T041 Run `npm run verify` (at most 3 failed attempts, then stop and report); confirm against T001 that no
   existing reference hash moved; run `spec status --color=never`.
-- [ ] T042 Roadmap: through `/speckit.roadmap.write`, move item 040 to `in-progress` when implementation starts and
+- [X] T042 Roadmap: through `/speckit.roadmap.write`, move item 040 to `in-progress` when implementation starts and
   to `implemented` with the release in Notes when it ships; `verified` only on a maintainer decision.
 
 ---
