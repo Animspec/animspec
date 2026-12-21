@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tosin2013/animspec.git"
+    "url": "git+https://github.com/Animspec/animspec.git"
   },
   "type": "module",
   "engines": {

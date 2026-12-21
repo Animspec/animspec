@@ -255,7 +255,7 @@ async function closingIssue(prNumber: number, repo: string, body: string, token:
 async function guard(prNumber: number): Promise<number> {
   const token = process.env.GH_TOKEN;
   if (!token) throw new Error("GH_TOKEN is required for --pr");
-  const repo = process.env.GITHUB_REPOSITORY ?? "tosin2013/animspec";
+  const repo = process.env.GITHUB_REPOSITORY ?? "Animspec/animspec";
   const problems: string[] = [];
 
   const pr = await api<PullRequest>(`/repos/${repo}/pulls/${prNumber}`, token);

@@ -31,18 +31,18 @@ Read them with their full context in [CONTRIBUTING](/contributing).
 ## The path in, five steps
 
 1. **Open a proposal issue** from the
-   [primitive proposal template](https://github.com/tosin2013/animspec/issues/new?template=primitive-proposal.md&labels=good+first+primitive),
+   [primitive proposal template](https://github.com/Animspec/animspec/issues/new?template=primitive-proposal.md&labels=good+first+primitive),
    labelled `good first primitive`. The proposal is where the style questions
    get answered early.
 2. **Implement one registry entry** in
-   [`src/primitives/registry.ts`](https://github.com/tosin2013/animspec/blob/main/src/primitives/registry.ts):
+   [`src/primitives/registry.ts`](https://github.com/Animspec/animspec/blob/main/src/primitives/registry.ts):
    `type`, `category`, `description`, `tier`, `params` and `draw`. A
    contribution starts as tier `contrib`.
 3. **Run `npm run verify`** and make it green. That one offline command is the
    whole quality bar: registry, validator, determinism, the four vetting gates
    (purity, palette, reactivity, budget) and package parity. A primitive that
    fails any gate is not merged.
-4. **Sign the [CLA](https://github.com/tosin2013/animspec/blob/main/CLA.md).**
+4. **Sign the [CLA](https://github.com/Animspec/animspec/blob/main/CLA.md).**
    Outside contributions merge only with a signed Contributor Licence
    Agreement on record, and the CLA check enforces it automatically.
 5. **Open the pull request.** CI runs the same `npm run verify` plus a secret
@@ -66,6 +66,6 @@ someone playing with a spec that could not draw what they wanted.
 
 Hit something the vocabulary can't draw, and don't yet know whether it is a new
 primitive or a new param? Open an [unsupported animation
-report](https://github.com/tosin2013/animspec/issues/new?template=unsupported-animation.yml&labels=unsupported+animation)
+report](https://github.com/Animspec/animspec/issues/new?template=unsupported-animation.yml&labels=unsupported+animation)
 — you describe the gap, and a maintainer triages it (already possible, a param
 change, a new primitive, or out of scope).

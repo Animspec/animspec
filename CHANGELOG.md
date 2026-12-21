@@ -371,7 +371,7 @@ Designed grids, a showcase page, and stricter gallery checks. No existing refere
   as quilts, mosaics and boards can be authored (#96). A `breaks` param turns or shifts
   single cells, for example `"3,2 r15; 0,4 dx0.25"` (#101). Both default to empty, so no
   existing frame moved. Problems are reported by the validator, and the layer still renders.
-- Site: a [showcase page](https://tosin2013.github.io/animspec/showcase) for the params and
+- Site: a [showcase page](https://animspec.github.io/animspec/showcase) for the params and
   spec options the default-layer gallery cannot show (0.4.0 and 0.5.0 additions), generated
   by `npm run showcase:generate`.
 - `npm run verify` now fails when a committed gallery thumbnail or showcase still is stale,

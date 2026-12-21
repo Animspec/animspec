@@ -1112,7 +1112,7 @@ A: The vocabulary version the spec was written against. The validator writes it.
 
 ### Community resources
 
-- Repository: https://github.com/tosin2013/animspec
+- Repository: https://github.com/Animspec/animspec
 - Issues: use the issue templates in the repository
 
 ---
@@ -1133,7 +1133,7 @@ A: The vocabulary version the spec was written against. The validator writes it.
 
 ### Version history
 
-The full list of changes in each release is in [CHANGELOG.md](https://github.com/tosin2013/animspec/blob/main/CHANGELOG.md).
+The full list of changes in each release is in [CHANGELOG.md](https://github.com/Animspec/animspec/blob/main/CHANGELOG.md).
 
 | Version | Date | Changes |
 |---------|------|---------|

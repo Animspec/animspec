@@ -96,7 +96,7 @@ function galleryPage(): string {
       `    <figcaption>`,
       `      <h3>${escapeHtml(p.type)}<span class="tier">${escapeHtml(p.tier)}</span></h3>`,
       `      <p>${description}</p>`,
-      `      <p class="meta">${escapeHtml(p.category)}${replacement} · <a href="https://github.com/tosin2013/animspec/blob/main/src/primitives/registry.ts">source</a></p>`,
+      `      <p class="meta">${escapeHtml(p.category)}${replacement} · <a href="https://github.com/Animspec/animspec/blob/main/src/primitives/registry.ts">source</a></p>`,
       `    </figcaption>`,
       `  </figure>`,
     ].join("\n");
