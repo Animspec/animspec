@@ -76,7 +76,7 @@
     "spdx-exceptions": "2.5.0",
     "spdx-license-ids": "3.0.24",
     "tsx": "4.23.16",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitepress": "1.6.4",
     "vitepress-plugin-mermaid": "2.0.17",
     "vue": "3.5.47"
