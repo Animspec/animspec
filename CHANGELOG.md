@@ -6,6 +6,17 @@ package version ships is listed because a render manifest that records the packa
 also pins the vocabulary it was drawn with. Intended changes to the reference frames are
 logged separately in [golden/CHANGES.md](golden/CHANGES.md).
 
+## 1.1.1 — 2026-12-21 (vocabulary 34)
+
+No change to what is drawn: every reference frame and the vocabulary are unchanged.
+
+### Changed
+
+- The repository moved to the Animspec org: github.com/Animspec/animspec. The old address redirects. The package's
+  `repository` field points there, and releases publish from there with provenance.
+- The documentation site moved to https://animspec.github.io/animspec/.
+- Development only: TypeScript 7.1.2.
+
 ## 1.1.0 — 2026-12-20 (vocabulary 34)
 
 Any vector character from a rig file: the `rig` primitive draws a character described as data, so a model can draw
