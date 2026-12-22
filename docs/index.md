@@ -80,6 +80,7 @@ choosing fonts.
 ## Where to go
 
 - [Gallery](/gallery): every primitive in the vocabulary, animating
+- [Character field guide](https://animspec.github.io/character-guide/) — watch five characters move, place bones on a PNG and render your first loop with `@animspec/puppet`
 - [Showcase](/showcase): params and spec options the gallery's defaults hide, release by release
 - [AI prompting](/ai-prompts/): prompts that get an AI to build an animspec host, by use case
 - [Contribute](/contribute): the rule, the style rubric, the gates, and the path to a first pull request
