@@ -27,6 +27,7 @@ are assumed to agree and are not verified.
 | Document | What it covers |
 | --- | --- |
 | [Website](https://animspec.github.io/animspec/) | the promise, an animated gallery of every primitive, a showcase of options beyond the defaults, and the contribution path |
+| [Character field guide](https://animspec.github.io/character-guide/) | animate a painted PNG with `@animspec/puppet`, explore five performances and download runnable examples |
 | [User guide](https://github.com/Animspec/animspec/blob/main/docs/user-guide.md) | install the library, write a spec, render frames, validate model output, bind params to the signal, add a camera, choose fonts, troubleshoot |
 | [AI prompting](https://github.com/Animspec/animspec/tree/main/docs/ai-prompts) | worked recipes for prompting an AI to build a host page around the library |
 | [llms.txt](https://animspec.github.io/animspec/llms.txt) | the machine-readable site map for AI agents |

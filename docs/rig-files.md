@@ -9,6 +9,10 @@ breathing. Spec 040, vocabulary 34.
 *Both characters are rig files in `examples/rigs/`: `rabbit.json` and `robot.json`. Every pose preset, left to right:
 idle, talk, point, shrug, cheer, wave, present, reach.*
 
+Already have a painted PNG? The [Character field guide](https://animspec.github.io/character-guide/)
+shows how to bend one illustration with the separate `@animspec/puppet` plugin.
+For a character that needs independent eye and mouth shapes, keep reading about vector rig files.
+
 ## Use one in a spec
 
 Declare the rig file as an asset with its sha256, as you would an image, and name it on a `rig` layer with
